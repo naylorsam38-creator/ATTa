@@ -1,0 +1,25 @@
+{
+  "id": "mcp_bridge",
+  "name": "MCP bridge",
+  "version": "0.1.0",
+  "description": "Plug any MCP server (remote HTTP/SSE or sandboxed stdio) into the Hub with sealed credentials, per-tool off/ask/allow, owner approval, audit and rate limits. Off until the owner enables it.",
+  "type": "instant",
+  "register_rows": [
+    "X95"
+  ],
+  "registration_status": "registered",
+  "implementation_status": "implemented",
+  "schema_version": "1",
+  "cost": {
+    "model": "free"
+  },
+  "secrets": [
+    "MCP_BRIDGE_ENABLE",
+    "MCP_BRIDGE_SEAL_KEY",
+    "MCP_BRIDGE_OWNER_KEY"
+  ],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 300
+}

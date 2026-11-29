@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "add_schedule",
+        "remove_schedule",
+        "remove_watcher",
+        "list",
+        "add_watcher",
+        "tick",
+        "due",
+        "ack",
+        "check_watchers",
+        "ack_watcher",
+        "parse_request"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

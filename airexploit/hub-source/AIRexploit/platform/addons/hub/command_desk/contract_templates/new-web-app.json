@@ -1,0 +1,256 @@
+{
+ "id": "new-web-app",
+ "label": "New web app",
+ "kind": "ui",
+ "description": "A small stand-alone web app (its own folder, its own routes). Three slices: skeleton + health route, the main journey, persistence.",
+ "guidance": "Build in a new folder; never edit existing apps. Slice 1 proves the app starts and answers a health route; slice 2 the one main journey end to end; slice 3 saving data and the empty/failed states. Name the folder in every allowed_files entry. Prefer api_check and regex over manual.",
+ "skeleton": {
+  "title": "TODO app name",
+  "kind": "ui",
+  "goal": "TODO: who uses it and what they can do when it is finished.",
+  "scope": [
+   "TODO main journey"
+  ],
+  "out_of_scope": [
+   "Accounts, payments and anything not listed in the slices"
+  ],
+  "inputs_needed": [],
+  "screens": [
+   {
+    "id": "S1",
+    "name": "TODO main screen",
+    "route_hash": "#TODO",
+    "controls": [
+     {
+      "id": "S1.C1",
+      "label": "TODO primary action",
+      "kind": "button",
+      "calls": {
+       "method": "POST",
+       "path": "/api/TODO"
+      },
+      "nav": "",
+      "static": false,
+      "states": [
+       "empty",
+       "error"
+      ]
+     }
+    ]
+   }
+  ],
+  "routes": [
+   {
+    "id": "R1",
+    "method": "GET",
+    "path": "/health",
+    "purpose": "The app is up",
+    "creates": true
+   },
+   {
+    "id": "R2",
+    "method": "POST",
+    "path": "/api/TODO",
+    "purpose": "TODO",
+    "creates": true
+   }
+  ],
+  "journeys": [
+   {
+    "id": "J1",
+    "name": "TODO main journey",
+    "steps": [
+     "Open the app",
+     "Do the primary action",
+     "See and keep the result"
+    ],
+    "failure_states": [
+     "The route fails: the screen shows the error text"
+    ],
+    "not_configured_states": [
+     "A needed key is missing: the screen says which one"
+    ],
+    "screens": [
+     "S1"
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "api_check",
+    "title": "The app answers /health",
+    "slice": "L1",
+    "covers": [
+     "R1"
+    ],
+    "blocking": true,
+    "spec": {
+     "method": "GET",
+     "path": "/health",
+     "expect_status": 200,
+     "expect_contains": "ok"
+    }
+   },
+   {
+    "id": "A2",
+    "type": "file_exists",
+    "title": "The entry file exists",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "TODO-app/index.html"
+    }
+   },
+   {
+    "id": "A3",
+    "type": "api_check",
+    "title": "The primary action posts and returns the new item",
+    "slice": "L2",
+    "covers": [
+     "R2",
+     "S1.C1"
+    ],
+    "blocking": true,
+    "spec": {
+     "method": "POST",
+     "path": "/api/TODO",
+     "body": {
+      "TODO": "x"
+     },
+     "expect_status": 201,
+     "expect_shape": {
+      "id": "int"
+     }
+    }
+   },
+   {
+    "id": "A4",
+    "type": "ui_click",
+    "title": "Clicking the primary action shows the new item",
+    "slice": "L2",
+    "covers": [
+     "S1.C1",
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "control": "S1.C1",
+     "expect_request": {
+      "method": "POST",
+      "path": "/api/TODO"
+     },
+     "expect_text": "TODO visible text",
+     "outcome": "request"
+    }
+   },
+   {
+    "id": "A5",
+    "type": "file_exists",
+    "title": "The item is still there after a restart (data file exists)",
+    "slice": "L3",
+    "covers": [
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "path": "TODO-app/data/TODO.json"
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "Skeleton and health route",
+    "goal": "TODO: folder, entry file and /health.",
+    "owner_agent": "builder",
+    "depends_on": [],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "TODO-app/**"
+    ],
+    "check_ids": [
+     "A1",
+     "A2"
+    ],
+    "creates_routes": [
+     "GET /health"
+    ],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   },
+   {
+    "id": "L2",
+    "title": "Main journey",
+    "goal": "TODO: the primary action end to end.",
+    "owner_agent": "builder",
+    "depends_on": [
+     "L1"
+    ],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "TODO-app/**"
+    ],
+    "check_ids": [
+     "A3",
+     "A4"
+    ],
+    "creates_routes": [
+     "POST /api/TODO"
+    ],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   },
+   {
+    "id": "L3",
+    "title": "Persistence and states",
+    "goal": "TODO: save the data, empty and error states.",
+    "owner_agent": "builder",
+    "depends_on": [
+     "L2"
+    ],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "TODO-app/**"
+    ],
+    "check_ids": [
+     "A5"
+    ],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   }
+  ]
+ }
+}

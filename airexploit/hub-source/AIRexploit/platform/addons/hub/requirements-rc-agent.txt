@@ -1,0 +1,4 @@
+# Optional but needed for the full recorder/player. Without it the agent still runs and says exactly what is missing.
+# Windows only. Python 3.10+.
+uiautomation>=2.0.18      # UI Automation: password-field detection (IsPassword), element name/id/bounds, target re-resolution
+comtypes>=1.2.0           # pulled in by uiautomation; listed so the dependency is explicit

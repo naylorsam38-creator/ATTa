@@ -1,0 +1,5 @@
+{
+  "valid_input": {"action": "forge_scaffold", "args": {"kind": "skill", "name": "release-notes", "purpose": "Turn a list of merged changes into release notes"}},
+  "other_valid_input": {"action": "mind_build", "args": {"items": [{"id": "1", "text": "Prefers short answers"}, {"id": "2", "text": "Prefers short answers in chat"}]}},
+  "invalid_input": {"action": "__not_an_action__"}
+}

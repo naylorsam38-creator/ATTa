@@ -1,0 +1,157 @@
+{
+ "id": "integration",
+ "label": "Integration with an outside service",
+ "kind": "non_ui",
+ "description": "A connector to an outside service (mail, calendar, a payment or chat API). Built against a mock first; real keys are only names in the config; missing keys give an honest not-configured state.",
+ "guidance": "Never put a secret value in the contract or in code: list env var NAMES under inputs_needed. Slice 1: client against a mock with api_check/unit_test. Slice 2: the gateway route and the not-configured state (api_check must expect the honest status, e.g. 501 or 409, when no key is set). Slice 3 (optional): the screen. Real-account calls need an approval and are not part of the checks.",
+ "skeleton": {
+  "title": "TODO integration name",
+  "kind": "non_ui",
+  "goal": "TODO: what the owner can do with this service once the keys are added.",
+  "scope": [
+   "TODO"
+  ],
+  "out_of_scope": [
+   "Calling the real service in any check",
+   "Storing secrets anywhere but the environment"
+  ],
+  "inputs_needed": [
+   "TODO_API_KEY (environment variable name only)"
+  ],
+  "screens": [],
+  "routes": [
+   {
+    "id": "R1",
+    "method": "GET",
+    "path": "/api/TODO/status",
+    "purpose": "Reports configured / not configured",
+    "creates": true
+   }
+  ],
+  "journeys": [],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "unit_test",
+    "title": "The client's mock tests pass",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "command": "python3 -m pytest tests/test_TODO_client.py -q"
+    }
+   },
+   {
+    "id": "A2",
+    "type": "regex",
+    "title": "The client reads its key from the environment only",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "gateway/app/TODO_client.py",
+     "pattern": "os\\.environ|config\\.env",
+     "min_matches": 1
+    }
+   },
+   {
+    "id": "A3",
+    "type": "api_check",
+    "title": "With no key the status route says not configured (no fake success)",
+    "slice": "L2",
+    "covers": [
+     "R1"
+    ],
+    "blocking": true,
+    "spec": {
+     "method": "GET",
+     "path": "/api/TODO/status",
+     "expect_status": 200,
+     "expect_shape": {
+      "configured": "bool"
+     },
+     "expect_contains": "false"
+    }
+   },
+   {
+    "id": "A4",
+    "type": "model_judge",
+    "title": "An independent reader confirms no secret value appears in the changed files",
+    "slice": "L2",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "rubric": "Pass only if none of the changed files contains a literal key, token or password (names of environment variables are fine). Quote each place you looked.",
+     "files": [
+      "gateway/app/TODO_client.py"
+     ]
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "Client against a mock",
+    "goal": "TODO: write the client and mock tests.",
+    "owner_agent": "builder",
+    "depends_on": [],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "gateway/app/TODO_client.py",
+     "tests/test_TODO_client.py"
+    ],
+    "check_ids": [
+     "A1",
+     "A2"
+    ],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   },
+   {
+    "id": "L2",
+    "title": "Route and not-configured state",
+    "goal": "TODO: the status route and honest states.",
+    "owner_agent": "builder",
+    "depends_on": [
+     "L1"
+    ],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "gateway/app/TODO_client.py",
+     "gateway/app/TODO_routes.py",
+     "tests/test_TODO_routes.py"
+    ],
+    "check_ids": [
+     "A3",
+     "A4"
+    ],
+    "creates_routes": [
+     "GET /api/TODO/status"
+    ],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "id": "script-tool",
+ "label": "Script / tool",
+ "kind": "non_ui",
+ "description": "A command-line script or small library. Checks are unit tests, files, patterns and one independent judge.",
+ "guidance": "No screens. Give the exact command and the exact expected output in the checks. Use unit_test commands from the allow-list only (python3 -m pytest, python3 -m py_compile, node --check, bash -n). Add a bad-input check that expects a clear message and a non-zero exit. Keep the script in one new folder.",
+ "skeleton": {
+  "title": "TODO tool name",
+  "kind": "non_ui",
+  "goal": "TODO: what running the tool does, with one concrete example input and output.",
+  "scope": [
+   "TODO"
+  ],
+  "out_of_scope": [
+   "Writing outside the tool's own output folder"
+  ],
+  "inputs_needed": [],
+  "screens": [],
+  "routes": [],
+  "journeys": [],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "file_exists",
+    "title": "The script file exists",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "tools/TODO/TODO.py"
+    }
+   },
+   {
+    "id": "A2",
+    "type": "unit_test",
+    "title": "The script compiles",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "command": "python3 -m py_compile tools/TODO/TODO.py"
+    }
+   },
+   {
+    "id": "A3",
+    "type": "unit_test",
+    "title": "The example input gives the exact expected output",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "command": "python3 -m pytest tests/test_TODO_tool.py -q"
+    }
+   },
+   {
+    "id": "A4",
+    "type": "regex",
+    "title": "Bad input gives a clear message, not a stack trace",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "tools/TODO/TODO.py",
+     "pattern": "sys\\.exit\\(2\\)|raise SystemExit\\(2\\)",
+     "min_matches": 1
+    }
+   },
+   {
+    "id": "A5",
+    "type": "model_judge",
+    "title": "The README line shows how to run it and an independent reader agrees it is complete",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "rubric": "Pass only if README.md in the tool folder (1) names the exact command to run, (2) shows one example input and the exact output, (3) names the exit code on bad input. Quote the lines that show each.",
+     "files": [
+      "tools/TODO/README.md"
+     ]
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "The tool",
+    "goal": "TODO: write the tool and its test.",
+    "owner_agent": "builder",
+    "depends_on": [],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "tools/TODO/**",
+     "tests/test_TODO_tool.py"
+    ],
+    "check_ids": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5"
+    ],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   }
+  ]
+ }
+}

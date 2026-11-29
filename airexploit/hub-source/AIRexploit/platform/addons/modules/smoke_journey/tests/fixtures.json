@@ -1,0 +1,7 @@
+{
+  "valid_input": {"action": "run", "args": {"config": {"mode": "dry", "dry_steps": 2, "dry_delay_s": 0.01}}},
+  "other_valid_input": {"action": "hold", "args": {"max_s": 1}},
+  "invalid_input": {"action": "__not_an_action__"},
+  "long_input": {"action": "hold", "args": {"max_s": 120}},
+  "recovery_input": {"action": "run", "args": {"config": {"mode": "dry", "dry_steps": 7, "dry_delay_s": 0.4}}}
+}

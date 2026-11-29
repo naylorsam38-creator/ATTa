@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "validate_plan",
+        "ready_steps",
+        "mark_step",
+        "compact_context",
+        "lifecycle",
+        "check_transition",
+        "map_hub_state",
+        "verify_outcome",
+        "plan_status"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

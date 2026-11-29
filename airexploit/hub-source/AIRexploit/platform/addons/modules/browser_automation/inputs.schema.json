@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "grant_agent",
+        "revoke_agent",
+        "allow_site",
+        "approve_first_use",
+        "check_access",
+        "goto",
+        "audit",
+        "session_open",
+        "session_steps",
+        "session_resume",
+        "session_status",
+        "session_close",
+        "session_reconnect",
+        "session_handoff",
+        "session_release",
+        "session_list",
+        "stop",
+        "session_observe"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

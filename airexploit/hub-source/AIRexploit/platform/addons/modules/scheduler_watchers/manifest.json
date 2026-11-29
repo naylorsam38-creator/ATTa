@@ -1,0 +1,26 @@
+{
+  "id": "scheduler_watchers",
+  "name": "Scheduler and watchers",
+  "version": "0.4.0",
+  "description": "Daily, weekly and one-time schedules, reminders, text and price page watchers (SSRF-safe, owner-gated); each fires only once",
+  "type": "instant",
+  "register_rows": [
+    "C25",
+    "C40",
+    "X5",
+    "X19",
+    "X20"
+  ],
+  "registration_status": "adapted",
+  "implementation_status": "implemented",
+  "schema_version": "1",
+  "cost": {
+    "model": "free"
+  },
+  "secrets": [],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 60,
+  "adapter_note": "Replaces the hub's in-memory scheduler and watcher loops (remote/s19-mcp-auth.sh) with persistent state; 0.2.0 adds the two-phase due/ack and check_watchers/ack_watcher actions the Hub's dispatcher (Item 0) uses; 0.4.0 adds price-threshold watchers, natural-language watcher parsing (parse_request), pinned-address fetches (safe_fetch.py) and approval/window/cooldown delivery gating (watch_logic.py)"
+}

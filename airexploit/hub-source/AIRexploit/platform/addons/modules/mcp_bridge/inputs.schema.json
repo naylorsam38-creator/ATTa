@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "status",
+        "catalogue",
+        "servers",
+        "tools",
+        "call_tool",
+        "approval_status",
+        "audit",
+        "server_save",
+        "server_delete",
+        "server_enable",
+        "tool_set",
+        "tools_bulk_set",
+        "settings_save",
+        "settings_get",
+        "servers_detail",
+        "tools_detail",
+        "test_server",
+        "health_check",
+        "reconnect",
+        "approvals_list",
+        "approval_decide",
+        "owner_call",
+        "audit_detail"
+      ]
+    },
+    "args": {
+      "type": "object"
+    },
+    "auth": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

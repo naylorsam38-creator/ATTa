@@ -1,0 +1,5 @@
+{
+  "valid_input": {"action": "consolidate", "args": {"title": "t", "sources": [{"label": "a", "kind": "text", "text": "One fact.\n\nAnother fact."}, {"label": "b", "kind": "text", "text": "One fact.\n\nA third fact."}]}},
+  "other_valid_input": {"action": "available", "args": {}},
+  "invalid_input": {"action": "__not_an_action__"}
+}

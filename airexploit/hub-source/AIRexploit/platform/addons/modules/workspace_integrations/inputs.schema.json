@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "catalogue",
+        "check_scope",
+        "grant_scopes",
+        "revoke_scopes",
+        "idem_status",
+        "call",
+        "github"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

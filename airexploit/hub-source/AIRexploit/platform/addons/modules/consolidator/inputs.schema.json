@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {"type": "string", "enum": ["consolidate", "available"]},
+    "args": {"type": "object"}
+  },
+  "required": ["action"],
+  "additionalProperties": false
+}

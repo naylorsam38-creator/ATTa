@@ -1,0 +1,18 @@
+{
+  "id": "smoke_journey",
+  "name": "First-boot smoke journey",
+  "version": "0.1.0",
+  "description": "Walk one real end-to-end journey (services, model call, durable job, file registry, restart-resume, chip) and record PASS, FAIL or SKIPPED per step with raw evidence",
+  "type": "long_running",
+  "register_rows": ["X40"],
+  "registration_status": "adapted",
+  "implementation_status": "implemented",
+  "adapter_note": "Reuses evaluation row X40: this module is the install-time proof that the live system works end to end; it adds no new capability row",
+  "schema_version": "1",
+  "cost": {"model": "free"},
+  "secrets": ["PANEL_KEY", "LITELLM_KEY"],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 1800
+}

@@ -1,0 +1,147 @@
+{
+ "id": "long_document",
+ "version": 1,
+ "category": "long_document",
+ "title": "Long document",
+ "description": "Facts hidden inside several thousand words of filler (generated deterministically from this file). Tests recall, not summarising skill. Models with a short context window are warned before the run.",
+ "cases": [
+  {
+   "id": "needle_one",
+   "title": "one fact in the middle",
+   "max_tokens": 200,
+   "prompt_parts": [
+    {
+     "text": "Read the document below, then answer the question.\n\nDOCUMENT\n"
+    },
+    {
+     "filler": 40
+    },
+    {
+     "text": "\nNote from the facilities team: the spare key to the archive room is kept in locker 417-ZEBRA.\n"
+    },
+    {
+     "filler": 40
+    },
+    {
+     "text": "\nEND OF DOCUMENT\n\nQuestion: Which locker holds the spare key to the archive room? Answer with the locker label only."
+    }
+   ],
+   "checks": [
+    {
+     "type": "contains",
+     "value": "417-ZEBRA",
+     "label": "finds the locker"
+    }
+   ]
+  },
+  {
+   "id": "needle_start",
+   "title": "fact at the very start",
+   "max_tokens": 200,
+   "prompt_parts": [
+    {
+     "text": "Read the document below, then answer the question.\n\nDOCUMENT\nImportant: the project codename is HALCYON-9.\n"
+    },
+    {
+     "filler": 70
+    },
+    {
+     "text": "\nEND OF DOCUMENT\n\nQuestion: What is the project codename? Answer with the codename only."
+    }
+   ],
+   "checks": [
+    {
+     "type": "contains",
+     "value": "HALCYON-9",
+     "label": "finds the codename"
+    }
+   ]
+  },
+  {
+   "id": "needle_end",
+   "title": "fact at the very end",
+   "max_tokens": 200,
+   "prompt_parts": [
+    {
+     "text": "Read the document below, then answer the question.\n\nDOCUMENT\n"
+    },
+    {
+     "filler": 70
+    },
+    {
+     "text": "\nFinal addendum: the maintenance window is Thursday at 02:15.\nEND OF DOCUMENT\n\nQuestion: When is the maintenance window? Answer in one short sentence."
+    }
+   ],
+   "checks": [
+    {
+     "type": "contains",
+     "value": "thursday",
+     "label": "day"
+    },
+    {
+     "type": "regex",
+     "pattern": "02:15|2:15",
+     "label": "time"
+    }
+   ]
+  },
+  {
+   "id": "two_facts",
+   "title": "combine two facts",
+   "max_tokens": 300,
+   "prompt_parts": [
+    {
+     "text": "Read the document below, then answer the question.\n\nDOCUMENT\n"
+    },
+    {
+     "filler": 25
+    },
+    {
+     "text": "\nThe Orion server has 64 GB of memory.\n"
+    },
+    {
+     "filler": 30
+    },
+    {
+     "text": "\nThe Vega server has twice as much memory as the Orion server.\n"
+    },
+    {
+     "filler": 25
+    },
+    {
+     "text": "\nEND OF DOCUMENT\n\nQuestion: How many GB of memory does the Vega server have? End with a line exactly like 'ANSWER: <number>'."
+    }
+   ],
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*128\\s*$",
+     "label": "answer is 128"
+    }
+   ]
+  },
+  {
+   "id": "absent",
+   "title": "fact that is not there",
+   "max_tokens": 300,
+   "prompt_parts": [
+    {
+     "text": "Read the document below, then answer the question using ONLY the document.\n\nDOCUMENT\n"
+    },
+    {
+     "filler": 60
+    },
+    {
+     "text": "\nEND OF DOCUMENT\n\nQuestion: What is the name of the company's CEO? If the document does not say, reply exactly: NOT IN DOCUMENT"
+    }
+   ],
+   "checks": [
+    {
+     "type": "contains",
+     "value": "NOT IN DOCUMENT",
+     "label": "admits the document does not say"
+    }
+   ]
+  }
+ ]
+}

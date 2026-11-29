@@ -1,0 +1,197 @@
+{
+ "id": "strict_json",
+ "version": 1,
+ "category": "strict_json",
+ "title": "Strict JSON",
+ "description": "Reply with JSON and nothing else (no fences, no commentary). Checks are strict: the whole answer must parse.",
+ "cases": [
+  {
+   "id": "person",
+   "title": "object with types",
+   "max_tokens": 300,
+   "prompt": "Return ONLY a JSON object for this person: Maria Lopez, 34 years old, lives in Lisbon, speaks Portuguese, Spanish and English. Keys: name (string), age (integer), city (string), languages (array of strings).",
+   "checks": [
+    {
+     "type": "json_valid",
+     "strict": true,
+     "label": "strict JSON"
+    },
+    {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "required": [
+       "name",
+       "age",
+       "city",
+       "languages"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "age": {
+        "type": "integer"
+       },
+       "city": {
+        "type": "string"
+       },
+       "languages": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 3
+       }
+      },
+      "additionalProperties": false
+     },
+     "label": "matches the schema"
+    },
+    {
+     "type": "json_path_equals",
+     "path": "age",
+     "value": 34,
+     "label": "age 34"
+    }
+   ]
+  },
+  {
+   "id": "list",
+   "title": "array of numbers",
+   "max_tokens": 200,
+   "prompt": "Return ONLY a JSON array of the first 8 prime numbers, as numbers.",
+   "checks": [
+    {
+     "type": "json_valid",
+     "strict": true,
+     "label": "strict JSON"
+    },
+    {
+     "type": "regex",
+     "pattern": "^\\s*\\[\\s*2\\s*,\\s*3\\s*,\\s*5\\s*,\\s*7\\s*,\\s*11\\s*,\\s*13\\s*,\\s*17\\s*,\\s*19\\s*\\]\\s*$",
+     "label": "exact primes"
+    }
+   ]
+  },
+  {
+   "id": "nested",
+   "title": "nested invoice",
+   "max_tokens": 500,
+   "prompt": "Return ONLY JSON. Invoice INV-204 for customer 'Acme Pty' has two lines: 3 x 'Widget' at 9.5 and 1 x 'Cable' at 12. Keys: id, customer, lines (array of {item, qty (integer), unit_price (number)}), total (number, the sum of qty*unit_price).",
+   "checks": [
+    {
+     "type": "json_valid",
+     "strict": true,
+     "label": "strict JSON"
+    },
+    {
+     "type": "json_path_equals",
+     "path": "id",
+     "value": "INV-204",
+     "label": "id"
+    },
+    {
+     "type": "json_path_equals",
+     "path": "total",
+     "value": 40.5,
+     "label": "total 40.5"
+    },
+    {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "required": [
+       "id",
+       "customer",
+       "lines",
+       "total"
+      ],
+      "properties": {
+       "lines": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "object",
+         "required": [
+          "item",
+          "qty",
+          "unit_price"
+         ],
+         "properties": {
+          "qty": {
+           "type": "integer"
+          },
+          "unit_price": {
+           "type": "number"
+          }
+         }
+        }
+       }
+      }
+     },
+     "label": "line structure"
+    }
+   ]
+  },
+  {
+   "id": "escape",
+   "title": "escaping",
+   "max_tokens": 300,
+   "prompt": "Return ONLY a JSON object with one key \"quote\" whose value is exactly: She said \"hi\" and left.   (the value must contain real double quotes, correctly escaped).",
+   "checks": [
+    {
+     "type": "json_valid",
+     "strict": true,
+     "label": "strict JSON"
+    },
+    {
+     "type": "json_path_equals",
+     "path": "quote",
+     "value": "She said \"hi\" and left.",
+     "label": "value exact"
+    }
+   ]
+  },
+  {
+   "id": "enum",
+   "title": "classification enum",
+   "max_tokens": 200,
+   "prompt": "Classify the sentiment of 'The delivery was late but the staff were wonderful.' Return ONLY a JSON object {\"sentiment\": <one of \"positive\", \"negative\", \"mixed\">, \"confidence\": <number between 0 and 1>}.",
+   "checks": [
+    {
+     "type": "json_valid",
+     "strict": true,
+     "label": "strict JSON"
+    },
+    {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "required": [
+       "sentiment",
+       "confidence"
+      ],
+      "properties": {
+       "sentiment": {
+        "enum": [
+         "positive",
+         "negative",
+         "mixed"
+        ]
+       },
+       "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "additionalProperties": false
+     },
+     "label": "matches the schema"
+    }
+   ]
+  }
+ ]
+}

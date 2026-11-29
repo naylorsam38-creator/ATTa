@@ -1,0 +1,24 @@
+{
+  "id": "artifact_workspace",
+  "name": "Artifact workspace",
+  "version": "0.1.0",
+  "description": "Save generated artifacts as numbered versions with undo/redo and checkpoints, make real Word/Excel/PDF/PowerPoint/CSV/Markdown/zip files, read them back, and draw SVG charts",
+  "type": "instant",
+  "register_rows": [
+    "C21",
+    "C22",
+    "X32"
+  ],
+  "registration_status": "registered",
+  "implementation_status": "implemented",
+  "schema_version": "1",
+  "cost": {
+    "model": "free"
+  },
+  "secrets": [],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 60,
+  "website_route": "/panel/ui#artifact_workspace"
+}

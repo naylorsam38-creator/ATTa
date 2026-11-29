@@ -1,0 +1,1481 @@
+{
+  "source": "governance/requirements/CAPABILITY_CHECKLIST_EDITION2.md",
+  "rows": [
+    {
+      "number": 1,
+      "id": "G1",
+      "name": "Log in at airexploit.com",
+      "target": "session"
+    },
+    {
+      "number": 2,
+      "id": "G2",
+      "name": "Pick Team normal or Team abliterated",
+      "target": "team_picker"
+    },
+    {
+      "number": 3,
+      "id": "G3",
+      "name": "Team works alone in a throwaway sandbox",
+      "target": "tasks"
+    },
+    {
+      "number": 4,
+      "id": "G4",
+      "name": "Every tool wired and proven",
+      "target": "capability_directory"
+    },
+    {
+      "number": 5,
+      "id": "G5",
+      "name": "Model assignments and abliterated twins",
+      "target": "model_control"
+    },
+    {
+      "number": 6,
+      "id": "G6",
+      "name": "GPUs start and stop on their own",
+      "target": "gpu"
+    },
+    {
+      "number": 7,
+      "id": "G7",
+      "name": "Both teams get exactly the same tools, prompts, settings and limits",
+      "target": "team_picker"
+    },
+    {
+      "number": 8,
+      "id": "G8",
+      "name": "Owner tests by giving both teams the same task",
+      "target": "compare"
+    },
+    {
+      "number": 9,
+      "id": "G9",
+      "name": "Hard limits, not approvals",
+      "target": "limits"
+    },
+    {
+      "number": 10,
+      "id": "G10",
+      "name": "Abliterated team locked behind its own password",
+      "target": "team_picker"
+    },
+    {
+      "number": 11,
+      "id": "G11",
+      "name": "One button per feature in one sidebar column",
+      "target": "control_centre"
+    },
+    {
+      "number": 12,
+      "id": "G12",
+      "name": "Reach it by phone, Telegram, synced Windows folder and voice",
+      "target": "mobile"
+    },
+    {
+      "number": 13,
+      "id": "G13",
+      "name": "Every coverage row PASS with evidence",
+      "target": "page_qualify"
+    },
+    {
+      "number": 14,
+      "id": "G14",
+      "name": "No step or time limit per task",
+      "target": "orchestration"
+    },
+    {
+      "number": 15,
+      "id": "C1",
+      "name": "A strong model to talk to",
+      "target": "model_control"
+    },
+    {
+      "number": 16,
+      "id": "C2",
+      "name": "Pick between models",
+      "target": "model_control"
+    },
+    {
+      "number": 17,
+      "id": "C3",
+      "name": "Hide internal models from the menu",
+      "target": "model_control"
+    },
+    {
+      "number": 18,
+      "id": "C4",
+      "name": "Memory across chats",
+      "target": "memory_projects"
+    },
+    {
+      "number": 19,
+      "id": "C5",
+      "name": "Search past chats",
+      "target": "memory_projects"
+    },
+    {
+      "number": 20,
+      "id": "C6",
+      "name": "Projects with their own instructions and files",
+      "target": "memory_projects"
+    },
+    {
+      "number": 21,
+      "id": "C7",
+      "name": "Hands work out to sub-agents",
+      "target": "orchestration"
+    },
+    {
+      "number": 22,
+      "id": "C8",
+      "name": "Workers actually do the task",
+      "target": "tasks"
+    },
+    {
+      "number": 23,
+      "id": "C9",
+      "name": "Web search with sources",
+      "target": "web_research"
+    },
+    {
+      "number": 24,
+      "id": "C10",
+      "name": "Read a web page",
+      "target": "web_research"
+    },
+    {
+      "number": 25,
+      "id": "C11",
+      "name": "Search your uploaded files",
+      "target": "file_knowledge"
+    },
+    {
+      "number": 26,
+      "id": "C12",
+      "name": "Run code in a sandbox",
+      "target": "code_sandbox"
+    },
+    {
+      "number": 27,
+      "id": "C13",
+      "name": "Multi-step research on its own",
+      "target": "web_research"
+    },
+    {
+      "number": 28,
+      "id": "C14",
+      "name": "Understand images",
+      "target": "multimodal"
+    },
+    {
+      "number": 29,
+      "id": "C15",
+      "name": "Text, markdown, CSV files",
+      "target": "page_files"
+    },
+    {
+      "number": 30,
+      "id": "C16",
+      "name": "Word documents",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 31,
+      "id": "C17",
+      "name": "Excel spreadsheets",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 32,
+      "id": "C18",
+      "name": "PDFs",
+      "target": "document_extraction"
+    },
+    {
+      "number": 33,
+      "id": "C19",
+      "name": "PowerPoint slides",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 34,
+      "id": "C20",
+      "name": "Zip files, making and opening",
+      "target": "archive_scanner"
+    },
+    {
+      "number": 35,
+      "id": "C21",
+      "name": "Charts, diagrams and dashboards",
+      "target": "page_visual"
+    },
+    {
+      "number": 36,
+      "id": "C22",
+      "name": "Download link for finished work in the chat",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 37,
+      "id": "C23",
+      "name": "Keeps working when you close the page",
+      "target": "page_jobs"
+    },
+    {
+      "number": 38,
+      "id": "C24",
+      "name": "Result waiting when you come back, no rerun",
+      "target": "page_jobs"
+    },
+    {
+      "number": 39,
+      "id": "C25",
+      "name": "Scheduled and recurring jobs",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 40,
+      "id": "C26",
+      "name": "Notifications when a job is done or fails",
+      "target": "page_notify"
+    },
+    {
+      "number": 41,
+      "id": "C27",
+      "name": "Stop or cancel a running job",
+      "target": "page_jobs"
+    },
+    {
+      "number": 42,
+      "id": "C28",
+      "name": "Retry failed parts automatically",
+      "target": "page_jobs"
+    },
+    {
+      "number": 43,
+      "id": "C29",
+      "name": "Survives a restart mid-job",
+      "target": "page_jobs"
+    },
+    {
+      "number": 44,
+      "id": "C30",
+      "name": "Speech to text",
+      "target": "voice_language"
+    },
+    {
+      "number": 45,
+      "id": "C31",
+      "name": "Read-aloud",
+      "target": "voice_language"
+    },
+    {
+      "number": 46,
+      "id": "C32",
+      "name": "Full voice conversation",
+      "target": "voice_language"
+    },
+    {
+      "number": 47,
+      "id": "C33",
+      "name": "Email",
+      "target": "connectors"
+    },
+    {
+      "number": 48,
+      "id": "C34",
+      "name": "Calendar",
+      "target": "connectors"
+    },
+    {
+      "number": 49,
+      "id": "C35",
+      "name": "Google Drive",
+      "target": "connectors"
+    },
+    {
+      "number": 50,
+      "id": "C36",
+      "name": "GitHub",
+      "target": "connectors"
+    },
+    {
+      "number": 51,
+      "id": "C37",
+      "name": "Slack",
+      "target": "connectors"
+    },
+    {
+      "number": 52,
+      "id": "C38",
+      "name": "Control a web browser",
+      "target": "browser_automation"
+    },
+    {
+      "number": 53,
+      "id": "C39",
+      "name": "Control your own computer",
+      "target": "remote"
+    },
+    {
+      "number": 54,
+      "id": "C40",
+      "name": "Reminders",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 55,
+      "id": "C41",
+      "name": "Skills packs for repeat jobs",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 56,
+      "id": "C42",
+      "name": "Knows what it can and can't do",
+      "target": "capabilities"
+    },
+    {
+      "number": 57,
+      "id": "C43",
+      "name": "Builds its own new tools",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 58,
+      "id": "C44",
+      "name": "Daily spending cap",
+      "target": "limits"
+    },
+    {
+      "number": 59,
+      "id": "C45",
+      "name": "GPUs switch off when idle",
+      "target": "gpu"
+    },
+    {
+      "number": 60,
+      "id": "C46",
+      "name": "Live spend display in the site",
+      "target": "limits"
+    },
+    {
+      "number": 61,
+      "id": "C47",
+      "name": "Login blocks strangers",
+      "target": "session"
+    },
+    {
+      "number": 62,
+      "id": "C48",
+      "name": "Risky server work not done by the teams",
+      "target": "page_admin"
+    },
+    {
+      "number": 63,
+      "id": "C49",
+      "name": "Approve risky actions from your phone",
+      "target": "page_phone"
+    },
+    {
+      "number": 64,
+      "id": "C50",
+      "name": "Log of every command agents run",
+      "target": "page_admin"
+    },
+    {
+      "number": 65,
+      "id": "C51",
+      "name": "Alerts when something breaks",
+      "target": "page_notify"
+    },
+    {
+      "number": 66,
+      "id": "C52",
+      "name": "Disk clean-up",
+      "target": "infrastructure_operations"
+    },
+    {
+      "number": 67,
+      "id": "C53",
+      "name": "Undo through version history",
+      "target": "version_recovery"
+    },
+    {
+      "number": 68,
+      "id": "C54",
+      "name": "Nightly backups",
+      "target": "page_backup"
+    },
+    {
+      "number": 69,
+      "id": "C55",
+      "name": "Proven restore from backup",
+      "target": "page_backup"
+    },
+    {
+      "number": 70,
+      "id": "C56",
+      "name": "Spare Elastic IP released",
+      "target": "infrastructure_operations"
+    },
+    {
+      "number": 71,
+      "id": "C57",
+      "name": "Job screen: queued, running, done, failed",
+      "target": "page_jobs"
+    },
+    {
+      "number": 72,
+      "id": "X1",
+      "name": "Reading whole uploaded files",
+      "target": "page_files"
+    },
+    {
+      "number": 73,
+      "id": "X2",
+      "name": "Browser control",
+      "target": "browser_automation"
+    },
+    {
+      "number": 74,
+      "id": "X3",
+      "name": "Best full voice conversation",
+      "target": "voice_language"
+    },
+    {
+      "number": 75,
+      "id": "X4",
+      "name": "Image generation",
+      "target": "generate"
+    },
+    {
+      "number": 76,
+      "id": "X5",
+      "name": "Scheduled and recurring jobs",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 77,
+      "id": "X6",
+      "name": "Email, calendar, Google Drive, GitHub",
+      "target": "connectors"
+    },
+    {
+      "number": 78,
+      "id": "X7",
+      "name": "Reading images and screenshots",
+      "target": "multimodal"
+    },
+    {
+      "number": 79,
+      "id": "X8",
+      "name": "Job screen with a stop button",
+      "target": "page_jobs"
+    },
+    {
+      "number": 80,
+      "id": "X9",
+      "name": "Skills for repeat jobs",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 81,
+      "id": "X10",
+      "name": "Phone app with notifications",
+      "target": "mobile"
+    },
+    {
+      "number": 82,
+      "id": "X11a",
+      "name": "Chat through Telegram",
+      "target": "connectors"
+    },
+    {
+      "number": 83,
+      "id": "X11b",
+      "name": "Chat through WhatsApp",
+      "target": "connectors"
+    },
+    {
+      "number": 84,
+      "id": "X12",
+      "name": "Understanding video and audio",
+      "target": "multimodal"
+    },
+    {
+      "number": 85,
+      "id": "X13",
+      "name": "Scanned documents and handwriting",
+      "target": "document_extraction"
+    },
+    {
+      "number": 86,
+      "id": "X14",
+      "name": "Password vault for browser logins",
+      "target": "connectors"
+    },
+    {
+      "number": 87,
+      "id": "X15",
+      "name": "Build and publish websites",
+      "target": "publish"
+    },
+    {
+      "number": 88,
+      "id": "X16",
+      "name": "Databases",
+      "target": "database_tools"
+    },
+    {
+      "number": 89,
+      "id": "X17",
+      "name": "Auto-picking the right model",
+      "target": "model_control"
+    },
+    {
+      "number": 90,
+      "id": "X18",
+      "name": "Translation, text and voice",
+      "target": "voice_language"
+    },
+    {
+      "number": 91,
+      "id": "X19",
+      "name": "Website and price watchers",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 92,
+      "id": "X20",
+      "name": "Daily briefing",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 93,
+      "id": "X21",
+      "name": "Smart home control",
+      "target": null
+    },
+    {
+      "number": 94,
+      "id": "X22",
+      "name": "Social media posting, with your approval",
+      "target": "publish"
+    },
+    {
+      "number": 95,
+      "id": "X23",
+      "name": "Making videos and music",
+      "target": "generate"
+    },
+    {
+      "number": 96,
+      "id": "X24",
+      "name": "Synced folder on your laptop",
+      "target": "device_control"
+    },
+    {
+      "number": 97,
+      "id": "X25",
+      "name": "Live meeting notes",
+      "target": "page_meetings"
+    },
+    {
+      "number": 98,
+      "id": "X26",
+      "name": "Training a model on your own data",
+      "target": "training"
+    },
+    {
+      "number": 99,
+      "id": "X27",
+      "name": "Cost per job",
+      "target": "limits"
+    },
+    {
+      "number": 100,
+      "id": "X28",
+      "name": "Prompt library",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 101,
+      "id": "Item M",
+      "name": "Coverage reconciliation",
+      "target": "page_coverage"
+    },
+    {
+      "number": 102,
+      "id": "Item 0",
+      "name": "Dispatch loop",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 103,
+      "id": "Item 1",
+      "name": "Model invocation (model_invoke)",
+      "target": "model_invoke"
+    },
+    {
+      "number": 104,
+      "id": "Item 2",
+      "name": "Document extraction and OCR (document_extraction)",
+      "target": "document_extraction"
+    },
+    {
+      "number": 105,
+      "id": "Item 3",
+      "name": "Archive and file scanning (archive_scanner)",
+      "target": "archive_scanner"
+    },
+    {
+      "number": 106,
+      "id": "Item 4",
+      "name": "Gmail, Calendar and Drive (workspace_integrations)",
+      "target": "connectors"
+    },
+    {
+      "number": 107,
+      "id": "Item 5",
+      "name": "Slack (workspace_integrations)",
+      "target": "connectors"
+    },
+    {
+      "number": 108,
+      "id": "Item 6",
+      "name": "WhatsApp (whatsapp_business, locked)",
+      "target": "connectors"
+    },
+    {
+      "number": 109,
+      "id": "Item 7",
+      "name": "Social publishing providers (social_publishing)",
+      "target": "publish"
+    },
+    {
+      "number": 110,
+      "id": "Item 8",
+      "name": "Device agent (device_agent, locked)",
+      "target": "device_control"
+    },
+    {
+      "number": 111,
+      "id": "Item 9",
+      "name": "Live meeting capture (meeting_capture)",
+      "target": "page_meetings"
+    },
+    {
+      "number": 112,
+      "id": "Item 10",
+      "name": "Live two-way voice (voice_live)",
+      "target": "voice_language"
+    },
+    {
+      "number": 113,
+      "id": "Item 11",
+      "name": "Model training pipeline (model_training, locked)",
+      "target": "training"
+    },
+    {
+      "number": 114,
+      "id": "Item 12",
+      "name": "Video and music backends (video_music_generation)",
+      "target": "generate"
+    },
+    {
+      "number": 115,
+      "id": "Item 13",
+      "name": "Daily briefing (daily_briefing)",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 116,
+      "id": "Item 14",
+      "name": "Backup and recovery (infrastructure_operations)",
+      "target": "page_backup"
+    },
+    {
+      "number": 117,
+      "id": "Item 15",
+      "name": "Cost collection and enforcement (cost_budget)",
+      "target": "limits"
+    },
+    {
+      "number": 118,
+      "id": "Item 16",
+      "name": "Multi-page sites, DNS and Caddy (website_builder)",
+      "target": "publish"
+    },
+    {
+      "number": 119,
+      "id": "S1",
+      "name": "Group S: live progress (job_console)",
+      "target": "page_jobs"
+    },
+    {
+      "number": 120,
+      "id": "S2",
+      "name": "Group S: job and file screens",
+      "target": "page_files"
+    },
+    {
+      "number": 121,
+      "id": "S3",
+      "name": "Group S: API and webhook endpoints (api_webhook_service)",
+      "target": "api_webhook_service"
+    },
+    {
+      "number": 122,
+      "id": "S4",
+      "name": "Group S: evaluation and journeys (release_regression)",
+      "target": "page_qualify"
+    },
+    {
+      "number": 123,
+      "id": "S5",
+      "name": "Group S: agent tool access (hub_agent_task)",
+      "target": "hub_agent_task"
+    },
+    {
+      "number": 124,
+      "id": "P1",
+      "name": "Smooth streaming and a stop button that works",
+      "target": "model_control"
+    },
+    {
+      "number": 125,
+      "id": "P2",
+      "name": "Edit a message, regenerate, branch a conversation",
+      "target": "memory_projects"
+    },
+    {
+      "number": 126,
+      "id": "P3",
+      "name": "Projects with their own files and instructions",
+      "target": "memory_projects"
+    },
+    {
+      "number": 127,
+      "id": "P4",
+      "name": "Memory that carries across chats",
+      "target": "memory_projects"
+    },
+    {
+      "number": 128,
+      "id": "P5",
+      "name": "File and image upload with reading of PDFs and scans",
+      "target": "page_files"
+    },
+    {
+      "number": 129,
+      "id": "P6",
+      "name": "Web search with cited sources",
+      "target": "web_research"
+    },
+    {
+      "number": 130,
+      "id": "P7",
+      "name": "Artifacts beside the chat",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 131,
+      "id": "P8",
+      "name": "Tools and connectors with an on/off list",
+      "target": "connectors"
+    },
+    {
+      "number": 132,
+      "id": "P9",
+      "name": "Long tasks continue in the background and report back",
+      "target": "page_jobs"
+    },
+    {
+      "number": 133,
+      "id": "P10",
+      "name": "Voice conversation",
+      "target": "voice_language"
+    },
+    {
+      "number": 134,
+      "id": "P11",
+      "name": "Model picker shows which model answered",
+      "target": "model_control"
+    },
+    {
+      "number": 135,
+      "id": "P12",
+      "name": "Share, export and delete conversations",
+      "target": "privacy"
+    },
+    {
+      "number": 136,
+      "id": "P13",
+      "name": "Works on a phone",
+      "target": "mobile"
+    },
+    {
+      "number": 137,
+      "id": "P-R1",
+      "name": "Robustness 1: No lost input",
+      "target": "page_jobs"
+    },
+    {
+      "number": 138,
+      "id": "P-R2",
+      "name": "Robustness 2: Generation survives the browser",
+      "target": "page_jobs"
+    },
+    {
+      "number": 139,
+      "id": "P-R3",
+      "name": "Robustness 3: Background tasks are server-owned",
+      "target": "page_jobs"
+    },
+    {
+      "number": 140,
+      "id": "P-R4",
+      "name": "Robustness 4: Every failure is visible",
+      "target": "page_jobs"
+    },
+    {
+      "number": 141,
+      "id": "P-R5",
+      "name": "Robustness 5: No silent waiting",
+      "target": "page_jobs"
+    },
+    {
+      "number": 142,
+      "id": "P-R6",
+      "name": "Robustness 6: Timeouts at every hop",
+      "target": "page_admin"
+    },
+    {
+      "number": 143,
+      "id": "P-R7",
+      "name": "Robustness 7: Degrade, don't die",
+      "target": "page_admin"
+    },
+    {
+      "number": 144,
+      "id": "P-R8",
+      "name": "Robustness 8: Model fallback with disclosure",
+      "target": "model_control"
+    },
+    {
+      "number": 145,
+      "id": "P-R9",
+      "name": "Robustness 9: Safe tool use",
+      "target": "page_admin"
+    },
+    {
+      "number": 146,
+      "id": "P-R10",
+      "name": "Robustness 10: Long conversations don't fail quietly",
+      "target": "memory_projects"
+    },
+    {
+      "number": 147,
+      "id": "P-R11",
+      "name": "Robustness 11: Files fail loudly",
+      "target": "page_files"
+    },
+    {
+      "number": 148,
+      "id": "P-R12",
+      "name": "Robustness 12: Performance budgets",
+      "target": "page_admin"
+    },
+    {
+      "number": 149,
+      "id": "P-R13",
+      "name": "Robustness 13: Reconnect cleanly",
+      "target": "page_jobs"
+    },
+    {
+      "number": 150,
+      "id": "P-R14",
+      "name": "Robustness 14: Sessions",
+      "target": "session"
+    },
+    {
+      "number": 151,
+      "id": "P-R15",
+      "name": "Robustness 15: Data safety",
+      "target": "page_backup"
+    },
+    {
+      "number": 152,
+      "id": "P-R16",
+      "name": "Robustness 16: Observability",
+      "target": "page_admin"
+    },
+    {
+      "number": 153,
+      "id": "P-R17",
+      "name": "Robustness 17: Accessibility and mobile",
+      "target": "mobile"
+    },
+    {
+      "number": 154,
+      "id": "P-R18",
+      "name": "Robustness 18: Honest labels",
+      "target": "page_qualify"
+    },
+    {
+      "number": 155,
+      "id": "P-T",
+      "name": "Chaos and soak tests",
+      "target": "page_acceptance"
+    },
+    {
+      "number": 156,
+      "id": "Q1",
+      "name": "Agent loop",
+      "target": "orchestration"
+    },
+    {
+      "number": 157,
+      "id": "Q2",
+      "name": "Visible task list",
+      "target": "orchestration"
+    },
+    {
+      "number": 158,
+      "id": "Q3",
+      "name": "Sub-agents",
+      "target": "orchestration"
+    },
+    {
+      "number": 159,
+      "id": "Q4",
+      "name": "Context management",
+      "target": "agent_orchestrator"
+    },
+    {
+      "number": 160,
+      "id": "Q5",
+      "name": "Tools and connectors",
+      "target": "connectors"
+    },
+    {
+      "number": 161,
+      "id": "Q6",
+      "name": "Skills",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 162,
+      "id": "Q7",
+      "name": "Memory and projects",
+      "target": "memory_projects"
+    },
+    {
+      "number": 163,
+      "id": "Q8",
+      "name": "Code and file work in a sandbox",
+      "target": "code_sandbox"
+    },
+    {
+      "number": 164,
+      "id": "Q9",
+      "name": "Browser use",
+      "target": "browser_automation"
+    },
+    {
+      "number": 165,
+      "id": "Q10",
+      "name": "Device and computer control",
+      "target": "remote"
+    },
+    {
+      "number": 166,
+      "id": "Q11",
+      "name": "Persistent documents, pages and artifacts",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 167,
+      "id": "Q12",
+      "name": "Scheduled and background work",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 168,
+      "id": "Q13",
+      "name": "Approvals before risky actions",
+      "target": "approvals"
+    },
+    {
+      "number": 169,
+      "id": "Q14",
+      "name": "Checkpoints and undo for agent work",
+      "target": "version_recovery"
+    },
+    {
+      "number": 170,
+      "id": "Q15",
+      "name": "Self-checking",
+      "target": "orchestration"
+    },
+    {
+      "number": 171,
+      "id": "Q16",
+      "name": "Evaluation: the 50-task set",
+      "target": "continuous_evaluation"
+    },
+    {
+      "number": 172,
+      "id": "R1",
+      "name": "Prompt-injection defence",
+      "target": "injection"
+    },
+    {
+      "number": 173,
+      "id": "R2",
+      "name": "Vision",
+      "target": "multimodal"
+    },
+    {
+      "number": 174,
+      "id": "R3",
+      "name": "Deep research",
+      "target": "web_research"
+    },
+    {
+      "number": 175,
+      "id": "R4",
+      "name": "Computer use",
+      "target": "remote"
+    },
+    {
+      "number": 176,
+      "id": "R5",
+      "name": "Search across past chats and files",
+      "target": "file_knowledge"
+    },
+    {
+      "number": 177,
+      "id": "R6",
+      "name": "Installable app and notifications",
+      "target": "mobile"
+    },
+    {
+      "number": 178,
+      "id": "R7",
+      "name": "Data analysis and charts",
+      "target": "page_visual"
+    },
+    {
+      "number": 179,
+      "id": "R8",
+      "name": "Accounts and sharing",
+      "target": "sharing"
+    },
+    {
+      "number": 180,
+      "id": "R9",
+      "name": "Quality telemetry",
+      "target": "page_admin"
+    },
+    {
+      "number": 181,
+      "id": "R10",
+      "name": "Prompt-cost control",
+      "target": "limits"
+    },
+    {
+      "number": 182,
+      "id": "N1",
+      "name": "Inline visuals",
+      "target": "page_visual"
+    },
+    {
+      "number": 183,
+      "id": "N2",
+      "name": "Typed artifacts",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 184,
+      "id": "N3",
+      "name": "Making real files in chat",
+      "target": "page_artifacts"
+    },
+    {
+      "number": 185,
+      "id": "N4",
+      "name": "Visible reasoning and effort setting",
+      "target": "model_control"
+    },
+    {
+      "number": 186,
+      "id": "N5",
+      "name": "Memory control",
+      "target": "privacy"
+    },
+    {
+      "number": 187,
+      "id": "N6",
+      "name": "Skills created from chat",
+      "target": "skills_prompt_library"
+    },
+    {
+      "number": 188,
+      "id": "N7",
+      "name": "Connector directory",
+      "target": "connectors"
+    },
+    {
+      "number": 189,
+      "id": "N8",
+      "name": "Scheduled tasks in plain language",
+      "target": "scheduler_watchers"
+    },
+    {
+      "number": 190,
+      "id": "N9",
+      "name": "Continue the same session on another device",
+      "target": "page_jobs"
+    },
+    {
+      "number": 191,
+      "id": "N10",
+      "name": "Fetching a given URL, PDF or image link",
+      "target": "web_research"
+    },
+    {
+      "number": 192,
+      "id": "N11",
+      "name": "Persistent code workspace",
+      "target": "code_sandbox"
+    },
+    {
+      "number": 193,
+      "id": "N12",
+      "name": "Image search and image generation inline",
+      "target": "web_research"
+    },
+    {
+      "number": 194,
+      "id": "N13",
+      "name": "Response preferences and styles",
+      "target": "page_admin"
+    },
+    {
+      "number": 195,
+      "id": "N14",
+      "name": "Feedback on replies",
+      "target": "page_admin"
+    },
+    {
+      "number": 196,
+      "id": "N15",
+      "name": "Rich answer cards",
+      "target": "page_visual"
+    },
+    {
+      "number": 197,
+      "id": "N16",
+      "name": "Collaborative documents",
+      "target": "sharing"
+    },
+    {
+      "number": 198,
+      "id": "T1",
+      "name": "Hub phone endpoints",
+      "target": "mobile"
+    },
+    {
+      "number": 199,
+      "id": "T2",
+      "name": "Device router",
+      "target": "mobile"
+    },
+    {
+      "number": 200,
+      "id": "T3",
+      "name": "Phone-side integration without a native app",
+      "target": "mobile"
+    },
+    {
+      "number": 201,
+      "id": "T4",
+      "name": "Phone actions",
+      "target": "mobile"
+    },
+    {
+      "number": 202,
+      "id": "T5",
+      "name": "Approval and audit centre",
+      "target": "page_phone"
+    },
+    {
+      "number": 203,
+      "id": "T6",
+      "name": "Generic approved-action calls",
+      "target": "mobile"
+    },
+    {
+      "number": 204,
+      "id": "T7",
+      "name": "Native iOS app and Android control",
+      "target": null
+    },
+    {
+      "number": 205,
+      "id": "SVC1",
+      "name": "Open WebUI",
+      "target": "control_centre"
+    },
+    {
+      "number": 206,
+      "id": "SVC2",
+      "name": "LiteLLM gateway",
+      "target": "model_control"
+    },
+    {
+      "number": 207,
+      "id": "SVC3",
+      "name": "OpenHands (two teams)",
+      "target": "team_picker"
+    },
+    {
+      "number": 208,
+      "id": "SVC4",
+      "name": "Hub",
+      "target": "page_admin"
+    },
+    {
+      "number": 209,
+      "id": "SVC5",
+      "name": "llama.cpp and llama-swap",
+      "target": "model_control"
+    },
+    {
+      "number": 210,
+      "id": "SVC6",
+      "name": "Qwen model pairs",
+      "target": "model_control"
+    },
+    {
+      "number": 211,
+      "id": "SVC7",
+      "name": "PostgreSQL and Redis",
+      "target": "page_admin"
+    },
+    {
+      "number": 212,
+      "id": "SVC8",
+      "name": "Langfuse",
+      "target": "page_admin"
+    },
+    {
+      "number": 213,
+      "id": "SVC9",
+      "name": "SearXNG",
+      "target": "web_research"
+    },
+    {
+      "number": 214,
+      "id": "SVC10",
+      "name": "Kokoro",
+      "target": "voice_language"
+    },
+    {
+      "number": 215,
+      "id": "SVC11",
+      "name": "Speaches (speech recognition)",
+      "target": "voice_language"
+    },
+    {
+      "number": 216,
+      "id": "SVC12",
+      "name": "ClamAV",
+      "target": "archive_scanner"
+    },
+    {
+      "number": 217,
+      "id": "SVC13",
+      "name": "Tika",
+      "target": "document_extraction"
+    },
+    {
+      "number": 218,
+      "id": "SVC14",
+      "name": "Vaultwarden",
+      "target": "connectors"
+    },
+    {
+      "number": 219,
+      "id": "SVC15",
+      "name": "Browser worker",
+      "target": "browser_automation"
+    },
+    {
+      "number": 220,
+      "id": "SVC16",
+      "name": "Media worker",
+      "target": "generate"
+    },
+    {
+      "number": 221,
+      "id": "SVC17",
+      "name": "Caddy",
+      "target": "publish"
+    },
+    {
+      "number": 222,
+      "id": "SVC18",
+      "name": "Smiling Assassin (command service)",
+      "target": "page_admin"
+    },
+    {
+      "number": 223,
+      "id": "SVC19",
+      "name": "S3 file storage",
+      "target": "page_files"
+    },
+    {
+      "number": 224,
+      "id": "SVC20",
+      "name": "Backups and restore",
+      "target": "page_backup"
+    },
+    {
+      "number": 225,
+      "id": "H100-0",
+      "name": "Stage H100-0",
+      "target": "page_admin"
+    },
+    {
+      "number": 226,
+      "id": "H100-1",
+      "name": "Stage H100-1",
+      "target": "page_qualify"
+    },
+    {
+      "number": 227,
+      "id": "H100-2",
+      "name": "Stage H100-2",
+      "target": "page_admin"
+    },
+    {
+      "number": 228,
+      "id": "H100-3",
+      "name": "Stage H100-3",
+      "target": "page_admin"
+    },
+    {
+      "number": 229,
+      "id": "H100-4",
+      "name": "Stage H100-4",
+      "target": "page_qualify"
+    },
+    {
+      "number": 230,
+      "id": "H100-5",
+      "name": "Stage H100-5",
+      "target": "page_qualify"
+    },
+    {
+      "number": 231,
+      "id": "D1",
+      "name": "Amazon Q and Kiro replaced by Claude Code",
+      "target": "page_admin"
+    },
+    {
+      "number": 232,
+      "id": "D2",
+      "name": "Named placeholders",
+      "target": "page_admin"
+    },
+    {
+      "number": 233,
+      "id": "D3",
+      "name": "Agent GPU and chat GPU roles",
+      "target": "gpu"
+    },
+    {
+      "number": 234,
+      "id": "D4",
+      "name": "GPU auto-detection and tiers",
+      "target": "gpu"
+    },
+    {
+      "number": 235,
+      "id": "D5.1",
+      "name": "Weak-model: small steps",
+      "target": "orchestration"
+    },
+    {
+      "number": 236,
+      "id": "D5.2",
+      "name": "Weak-model: structured output",
+      "target": "agent_orchestrator"
+    },
+    {
+      "number": 237,
+      "id": "D5.3",
+      "name": "Weak-model: tool help per step",
+      "target": "orchestration"
+    },
+    {
+      "number": 238,
+      "id": "D5.4",
+      "name": "Weak-model: checklists",
+      "target": "page_coverage"
+    },
+    {
+      "number": 239,
+      "id": "D5.5",
+      "name": "Weak-model: independent verification",
+      "target": "page_qualify"
+    },
+    {
+      "number": 240,
+      "id": "D5.6",
+      "name": "Weak-model: retry with correction",
+      "target": "orchestration"
+    },
+    {
+      "number": 241,
+      "id": "D5.7",
+      "name": "Weak-model: escalate within local models",
+      "target": "model_control"
+    },
+    {
+      "number": 242,
+      "id": "D5.8",
+      "name": "Weak-model: stall and loop detector",
+      "target": "orchestration"
+    },
+    {
+      "number": 243,
+      "id": "D5.9",
+      "name": "Weak-model: retrieval",
+      "target": "memory_projects"
+    },
+    {
+      "number": 244,
+      "id": "D5.10",
+      "name": "Weak-model: results on disk",
+      "target": "page_jobs"
+    },
+    {
+      "number": 245,
+      "id": "D5.11",
+      "name": "Weak-model: honest status",
+      "target": "page_qualify"
+    },
+    {
+      "number": 246,
+      "id": "D6",
+      "name": "Coverage guard",
+      "target": "page_coverage"
+    }
+  ]
+}

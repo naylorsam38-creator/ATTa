@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "decide",
+        "enqueue_while_asleep",
+        "drain_on_wake",
+        "status",
+        "claim_on_wake",
+        "ack_delivery",
+        "release_delivery",
+        "delivery_status"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

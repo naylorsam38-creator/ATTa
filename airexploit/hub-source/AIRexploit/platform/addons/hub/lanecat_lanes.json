@@ -1,0 +1,1911 @@
+{
+ "cross_cutting": [
+  "ext_approvals",
+  "ext_governance",
+  "ext_security_boundary",
+  "ext_injection",
+  "ext_drift_guard"
+ ],
+ "lanes": {
+  "agent_collaboration": {
+   "approvals": {
+    "kinds": [
+     "plan",
+     "other"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.orchestrator",
+     "operation": "POST /orch/tasks"
+    },
+    {
+     "capability_id": "cap.agentchat",
+     "operation": "POST /panel/agents/report"
+    },
+    {
+     "capability_id": "cap.task_links",
+     "operation": "POST /tasks/{tid}/collect-files"
+    },
+    {
+     "capability_id": "cap.handoff",
+     "operation": "POST /panel/handoff"
+    },
+    {
+     "capability_id": "cap.lanes_exec",
+     "operation": "POST /lanes/workflows/plan"
+    }
+   ],
+   "capabilities": [
+    "cap.orchestrator",
+    "cap.agentchat",
+    "cap.task_links",
+    "cap.handoff",
+    "cap.lanes_exec",
+    "cap.module_agent_orchestrator",
+    "cap.module_hub_agent_task",
+    "cap.module_skills_prompt_library"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_chatloop",
+    "ext_command_desk_hub",
+    "ext_governance",
+    "ext_injection",
+    "ext_projectmem",
+    "ext_sandbox_exec"
+   ],
+   "description": "Orchestrator, agent chat, hand-offs and task links.",
+   "id": "agent_collaboration",
+   "name": "Agent collaboration",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Create the child task linked to the parent, wait for its terminal result, return it to the parent conversation.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "child result recorded against the parent task id"
+    }
+   ],
+   "result_handling": "child result recorded against the parent task id",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_ISOLATED (Master Architecture vocabulary)",
+     "real: chat-loop sub-turns (depth-limited)"
+    ]
+   },
+   "supported_tasks": [
+    "delegate to another agent",
+    "hand off a task",
+    "report progress to the chat"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "child result recorded against the parent task id"
+   }
+  },
+  "android_control": {
+   "approvals": {
+    "kinds": [
+     "device"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.mobile",
+     "operation": "POST /mobile/pairing-code/cancel"
+    },
+    {
+     "capability_id": "cap.devbridge",
+     "operation": "POST /devbridge/hello"
+    },
+    {
+     "capability_id": "cap.device_control",
+     "operation": "POST /device-agent/enroll"
+    },
+    {
+     "capability_id": "cap.device_security",
+     "operation": "POST /device-security/pair"
+    },
+    {
+     "capability_id": "cap.deviceplane",
+     "operation": "POST /rc/v1/pair"
+    },
+    {
+     "capability_id": "cap.remote",
+     "operation": "POST /panel/rc/run"
+    },
+    {
+     "capability_id": "cap.devices",
+     "operation": "POST /panel/devices/pair-code"
+    },
+    {
+     "capability_id": "cap.device_tools",
+     "operation": "POST /device-agent/grants"
+    },
+    {
+     "capability_id": "cap.library",
+     "operation": "POST /panel/lib/approve"
+    }
+   ],
+   "capabilities": [
+    "cap.mobile",
+    "cap.devbridge",
+    "cap.device_control",
+    "cap.device_security",
+    "cap.deviceplane",
+    "cap.remote",
+    "cap.devices",
+    "cap.device_tools",
+    "cap.library",
+    "cap.module_device_control",
+    "cap.module_device_security"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_bbplan",
+    "ext_device_control",
+    "ext_device_security",
+    "ext_files",
+    "ext_notify",
+    "ext_remote_desktop"
+   ],
+   "description": "Control and record the paired Android phone through the universal device plane and the phone controller.",
+   "id": "android_control",
+   "name": "Android control",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Resolve the device, check the manifest (accessibility/capture permission), submit one action, wait for the result.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "device result + frame; permission_missing/protected_screen reported honestly"
+    }
+   ],
+   "result_handling": "device result + frame; permission_missing/protected_screen reported honestly",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: universal device plane + Android controller code; only simulated phones were available to the tests (never physically verified)"
+    ]
+   },
+   "supported_tasks": [
+    "see the phone screen",
+    "tap/swipe/type",
+    "open an app",
+    "record or replay a task"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "device result + frame; permission_missing/protected_screen reported honestly"
+   }
+  },
+  "big_builds": {
+   "approvals": {
+    "kinds": [
+     "plan",
+     "exec",
+     "file_write"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.bigbuild",
+     "operation": "POST /panel/bigbuild/classify"
+    },
+    {
+     "capability_id": "cap.bbplan",
+     "operation": "POST /panel/bbplan/intakes"
+    },
+    {
+     "capability_id": "cap.bbcomplete",
+     "operation": "POST /panel/bbcomplete/runs/{rid}/does"
+    },
+    {
+     "capability_id": "cap.qualify",
+     "operation": "POST /qualify/coverage/{rid}/status"
+    },
+    {
+     "capability_id": "cap.release",
+     "operation": "POST /release/run"
+    },
+    {
+     "capability_id": "cap.evaluation",
+     "operation": "POST /eval/run"
+    },
+    {
+     "capability_id": "cap.smoke",
+     "operation": "POST /smoke/run"
+    }
+   ],
+   "capabilities": [
+    "cap.bigbuild",
+    "cap.bbplan",
+    "cap.bbcomplete",
+    "cap.qualify",
+    "cap.release",
+    "cap.evaluation",
+    "cap.smoke"
+   ],
+   "dependencies": [
+    "ext_bbplan",
+    "ext_command_desk_hub",
+    "ext_notify"
+   ],
+   "description": "The existing Planner/Coder/independent Tester pipeline, qualification and Playwright final walk.",
+   "id": "big_builds",
+   "name": "Big Builds",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Use the existing intake contract, planner, coder workers and independent tester; completion only through the existing qualification/receipt path.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "independent tester verdict + signed receipt; never self-reported completion"
+    }
+   ],
+   "result_handling": "independent tester verdict + signed receipt; never self-reported completion",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "inspect + gate only: starting a build still needs the guided intake in the Desk; completion stays with the existing independent tester and signed receipt"
+    ]
+   },
+   "supported_tasks": [
+    "plan a build",
+    "run the build slices",
+    "qualify and complete a build"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "independent tester verdict + signed receipt; never self-reported completion"
+   }
+  },
+  "browser_automation": {
+   "approvals": {
+    "kinds": [
+     "egress",
+     "other"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.browser",
+     "operation": "POST /browser/gw/approval/request"
+    }
+   ],
+   "capabilities": [
+    "cap.browser",
+    "cap.module_browser_automation"
+   ],
+   "dependencies": [
+    "ext_approvals"
+   ],
+   "description": "The Hub-side browser worker gateway (navigate, read, act) with approvals, credentials and evidence.",
+   "id": "browser_automation",
+   "name": "Browser automation",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Open session via the browser gateway, perform one step at a time, capture evidence per step.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "page text/screenshot evidence references; journey is verified by observed state, not by a click"
+    }
+   ],
+   "result_handling": "page text/screenshot evidence references; journey is verified by observed state, not by a click",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "real browser worker status and observation only; live actions remain controlled by the existing module and approval system"
+    ]
+   },
+   "supported_tasks": [
+    "open a page and read it",
+    "perform a click-through journey"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "page text/screenshot evidence references; journey is verified by observed state, not by a click"
+   }
+  },
+  "coding_scripts": {
+   "approvals": {
+    "kinds": [
+     "exec",
+     "file_write",
+     "egress"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.sandbox_exec",
+     "operation": "POST /sandbox/submit"
+    },
+    {
+     "capability_id": "cap.scripts",
+     "operation": "POST /panel/scripts/runs/{run_id}/cancel"
+    },
+    {
+     "capability_id": "cap.github",
+     "operation": "POST /github/clone"
+    },
+    {
+     "capability_id": "cap.patch",
+     "operation": "POST /patch/record"
+    }
+   ],
+   "capabilities": [
+    "cap.sandbox_exec",
+    "cap.scripts",
+    "cap.github",
+    "cap.patch",
+    "cap.module_code_sandbox",
+    "cap.module_hub_agent_task"
+   ],
+   "dependencies": [
+    "ext_approvals"
+   ],
+   "description": "Write, run and review code in the sandbox; owner-approved scripts; GitHub clone/commit.",
+   "id": "coding_scripts",
+   "name": "Coding and scripts",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Prepare code, run via the sandbox execution boundary, capture stdout/exit code, check against the success criteria.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "exit code + captured output + files produced are evidence; a non-zero exit is a failed step"
+    }
+   ],
+   "result_handling": "exit code + captured output + files produced are evidence; a non-zero exit is a failed step",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: workspace files + the code sandbox container when ready, else the local runner only when LANES_LOCAL_CODE_RUN=1 (development)"
+    ]
+   },
+   "supported_tasks": [
+    "run code in the sandbox",
+    "run an approved script",
+    "clone or commit a repository"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "exit code + captured output + files produced are evidence; a non-zero exit is a failed step"
+   }
+  },
+  "conversation_reasoning": {
+   "approvals": {
+    "kinds": [
+     "spend"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.model_routing",
+     "operation": "POST /models/select"
+    },
+    {
+     "capability_id": "cap.menu",
+     "operation": "POST /models/menu/clean"
+    },
+    {
+     "capability_id": "cap.workspace",
+     "operation": "POST /workspace/index"
+    },
+    {
+     "capability_id": "cap.features",
+     "operation": "GET /panel/features"
+    },
+    {
+     "capability_id": "cap.modelintel",
+     "operation": "POST /modelintel/choose"
+    },
+    {
+     "capability_id": "cap.abl_nolock",
+     "operation": "GET /abliterated/timer"
+    },
+    {
+     "capability_id": "cap.localmodels",
+     "operation": "GET /panel/localmodels"
+    },
+    {
+     "capability_id": "cap.uipolish",
+     "operation": "POST /panel/status/wake"
+    },
+    {
+     "capability_id": "cap.desk",
+     "operation": "POST /panel/desk/chat"
+    },
+    {
+     "capability_id": "cap.ideas",
+     "operation": "POST /panel/ideas/propose"
+    },
+    {
+     "capability_id": "cap.voicetalk",
+     "operation": "POST /panel/voicetalk/turn"
+    },
+    {
+     "capability_id": "cap.chatloop",
+     "operation": "POST /panel/desk/chat2"
+    }
+   ],
+   "capabilities": [
+    "cap.model_routing",
+    "cap.menu",
+    "cap.workspace",
+    "cap.features",
+    "cap.modelintel",
+    "cap.abl_nolock",
+    "cap.localmodels",
+    "cap.uipolish",
+    "cap.desk",
+    "cap.ideas",
+    "cap.voicetalk",
+    "cap.chatloop",
+    "cap.context",
+    "cap.durablechat",
+    "cap.fallback",
+    "cap.model_registry",
+    "cap.models_embed",
+    "cap.module_model_gateway"
+   ],
+   "dependencies": [
+    "ext_limits"
+   ],
+   "description": "Chat, model selection/routing and reasoning modes through the existing Hub model gateway.",
+   "id": "conversation_reasoning",
+   "name": "Conversation and reasoning",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Select model via model routing, send one focused prompt, return the answer to the same conversation.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "response arrives in the originating conversation id; token/spend metered by ext_limits"
+    }
+   ],
+   "result_handling": "response arrives in the originating conversation id; token/spend metered by ext_limits",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: chat loop + model gateway + project memory; model quality with the real Qwen is not proven (model simulated in tests)"
+    ]
+   },
+   "supported_tasks": [
+    "answer a question",
+    "continue a multi-turn chat",
+    "switch the model for a conversation"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "response arrives in the originating conversation id; token/spend metered by ext_limits"
+   }
+  },
+  "external_integrations": {
+   "approvals": {
+    "kinds": [
+     "egress",
+     "other"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.connectors",
+     "operation": "POST /connectors/{name}/probe"
+    },
+    {
+     "capability_id": "cap.integrations",
+     "operation": "POST /integrations/endpoints"
+    },
+    {
+     "capability_id": "cap.google",
+     "operation": "POST /google/gmail/send"
+    },
+    {
+     "capability_id": "cap.credentials",
+     "operation": "POST /integrations/{name}/verify"
+    },
+    {
+     "capability_id": "cap.github",
+     "operation": "POST /github/clone"
+    },
+    {
+     "capability_id": "cap.cost_feed",
+     "operation": "POST /cost/sync"
+    }
+   ],
+   "capabilities": [
+    "cap.connectors",
+    "cap.integrations",
+    "cap.google",
+    "cap.credentials",
+    "cap.github",
+    "cap.cost_feed",
+    "cap.module_api_webhook_service",
+    "cap.module_database_tools",
+    "cap.module_workspace_integrations"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_google",
+    "ext_integrations",
+    "ext_notify"
+   ],
+   "description": "Connectors, Google, GitHub, integrations hub and credential board.",
+   "id": "external_integrations",
+   "name": "External integrations",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Look up the connector, check its credential, call one operation, validate the response schema.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "provider response status/body; credential failure is blocked, not retried"
+    }
+   ],
+   "result_handling": "provider response status/body; credential failure is blocked, not retried",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "read-only existing integration and credential readiness endpoints; no provider action"
+    ]
+   },
+   "supported_tasks": [
+    "call a connected service",
+    "check a credential works"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "provider response status/body; credential failure is blocked, not retried"
+   }
+  },
+  "files_artifacts": {
+   "approvals": {
+    "kinds": [
+     "file_write",
+     "send"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.files",
+     "operation": "POST /files/upload"
+    },
+    {
+     "capability_id": "cap.artifacts",
+     "operation": "POST /artifacts/{aid}"
+    },
+    {
+     "capability_id": "cap.attach",
+     "operation": "POST /panel/attach"
+    },
+    {
+     "capability_id": "cap.sharing",
+     "operation": "POST /sharing/users"
+    }
+   ],
+   "capabilities": [
+    "cap.files",
+    "cap.artifacts",
+    "cap.attach",
+    "cap.sharing",
+    "cap.module_artifact_workspace",
+    "cap.module_chat_file_attach",
+    "cap.module_file_knowledge"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_files",
+    "ext_privacy"
+   ],
+   "description": "File manager, attachments, artifacts and sharing.",
+   "id": "files_artifacts",
+   "name": "Files and artifacts",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Resolve path inside the allowed roots, perform one file operation, read back the hash.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "sha256 of the written/read file recorded as evidence"
+    }
+   ],
+   "result_handling": "sha256 of the written/read file recorded as evidence",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "real Files and artifact listing, read-only; any mutation stays in the existing owner UI"
+    ]
+   },
+   "supported_tasks": [
+    "read or write a file",
+    "attach a file to a chat",
+    "create or share an artifact"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "sha256 of the written/read file recorded as evidence"
+   }
+  },
+  "memory_knowledge": {
+   "approvals": {
+    "kinds": [
+     "delete",
+     "other"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.memory_bridge",
+     "operation": "POST /memory/projects"
+    },
+    {
+     "capability_id": "cap.memory2",
+     "operation": "POST /panel/memory/prune"
+    },
+    {
+     "capability_id": "cap.projectmem",
+     "operation": "POST /projectmem/entries"
+    },
+    {
+     "capability_id": "cap.knowledge",
+     "operation": "POST /knowledge/index"
+    },
+    {
+     "capability_id": "cap.privacy",
+     "operation": "POST /privacy/policy"
+    },
+    {
+     "capability_id": "cap.syncstatus",
+     "operation": "GET /panel/sync/status"
+    }
+   ],
+   "capabilities": [
+    "cap.memory_bridge",
+    "cap.memory2",
+    "cap.projectmem",
+    "cap.knowledge",
+    "cap.privacy",
+    "cap.syncstatus",
+    "cap.module_file_knowledge",
+    "cap.module_memory_projects"
+   ],
+   "dependencies": [
+    "ext_approvals"
+   ],
+   "description": "Chat memory, project memory, knowledge search and privacy/deletion.",
+   "id": "memory_knowledge",
+   "name": "Memory and knowledge",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Query or write one memory item with its scope, return only the relevant items.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "read-back of the stored/deleted item; deletion verified gone"
+    }
+   ],
+   "result_handling": "read-back of the stored/deleted item; deletion verified gone",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: project memory routes; deletion is not exposed to the model"
+    ]
+   },
+   "supported_tasks": [
+    "remember a fact",
+    "search memory/knowledge",
+    "delete memory"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "read-back of the stored/deleted item; deletion verified gone"
+   }
+  },
+  "messaging_telegram": {
+   "approvals": {
+    "kinds": [
+     "send"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.channels",
+     "operation": "GET /panel/channels/inbox"
+    },
+    {
+     "capability_id": "cap.connect",
+     "operation": "GET /panel/connect-links"
+    },
+    {
+     "capability_id": "cap.notify",
+     "operation": "POST /notify/test"
+    },
+    {
+     "capability_id": "cap.lanes",
+     "operation": "POST /panel/lanes/approve"
+    }
+   ],
+   "capabilities": [
+    "cap.channels",
+    "cap.connect",
+    "cap.notify",
+    "cap.lanes",
+    "cap.module_notifications"
+   ],
+   "dependencies": [
+    "ext_bbplan",
+    "ext_channels",
+    "ext_library"
+   ],
+   "description": "Telegram, WhatsApp and notification delivery through the existing channel connectors.",
+   "id": "messaging_telegram",
+   "name": "Telegram and messaging",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Check the channel is connected, file the send approval when required, send once with an idempotency key, confirm provider acknowledgement.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "provider message id recorded; a request accepted by the Hub is not delivery"
+    }
+   ],
+   "result_handling": "provider message id recorded; a request accepted by the Hub is not delivery",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: the existing channel connectors; Telegram/WhatsApp provider endpoints were simulated outside the Hub in the tests (no real provider verified)"
+    ]
+   },
+   "supported_tasks": [
+    "send a message",
+    "read incoming messages",
+    "check channel status"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "provider message id recorded; a request accepted by the Hub is not delivery"
+   }
+  },
+  "monitoring_admin": {
+   "approvals": {
+    "kinds": [
+     "install",
+     "cloud",
+     "delete"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.admin",
+     "operation": "POST /admin/locks/{mid}/unlock"
+    },
+    {
+     "capability_id": "cap.canary",
+     "operation": "POST /canary/run-now"
+    },
+    {
+     "capability_id": "cap.infra",
+     "operation": "POST /infra/observe"
+    },
+    {
+     "capability_id": "cap.backup",
+     "operation": "POST /backup/drill"
+    },
+    {
+     "capability_id": "cap.restore",
+     "operation": "POST /restore-drill/report"
+    },
+    {
+     "capability_id": "cap.emergency",
+     "operation": "POST /emergency/stop-all"
+    },
+    {
+     "capability_id": "cap.capabilities",
+     "operation": "POST /capabilities/register"
+    },
+    {
+     "capability_id": "cap.sidebar",
+     "operation": "POST /panel/job/{jid}/cancel"
+    },
+    {
+     "capability_id": "cap.gpu_manager",
+     "operation": "POST /gpu/borrow"
+    },
+    {
+     "capability_id": "cap.consolidation",
+     "operation": "POST /consolidation/{area}/undo"
+    },
+    {
+     "capability_id": "cap.owner_ops",
+     "operation": "POST /owner-ops/requests"
+    },
+    {
+     "capability_id": "cap.verify",
+     "operation": "POST /panel/verify/impact"
+    }
+   ],
+   "capabilities": [
+    "cap.admin",
+    "cap.canary",
+    "cap.infra",
+    "cap.backup",
+    "cap.restore",
+    "cap.emergency",
+    "cap.capabilities",
+    "cap.sidebar",
+    "cap.gpu_manager",
+    "cap.consolidation",
+    "cap.owner_ops",
+    "cap.verify",
+    "cap.lanes_catalog",
+    "cap.limits",
+    "cap.abuse",
+    "cap.command_desk",
+    "cap.command_desk_hub",
+    "cap.guardrails",
+    "cap.snapshots",
+    "cap.staging",
+    "cap.module_audit_observability",
+    "cap.module_capability_registry",
+    "cap.module_continuous_evaluation",
+    "cap.module_cost_budget",
+    "cap.module_data_governance",
+    "cap.module_gpu_resource_manager",
+    "cap.module_infrastructure_operations",
+    "cap.module_release_regression",
+    "cap.module_responsive_user_interface",
+    "cap.module_version_recovery"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_command_desk_hub",
+    "ext_notify"
+   ],
+   "description": "Owner console, backups, infrastructure status, emergency stop, limits and the capability register.",
+   "id": "monitoring_admin",
+   "name": "Monitoring and administration",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Read the status route, report real values; any change goes through the central approval boundary.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "status values from the live route; emergency stop verified by observing halted work"
+    }
+   ],
+   "result_handling": "status values from the live route; emergency stop verified by observing halted work",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "read-only; stop/backup/limit changes are deliberately not offered to the model"
+    ]
+   },
+   "supported_tasks": [
+    "check system status",
+    "take or verify a backup",
+    "stop everything"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "status values from the live route; emergency stop verified by observing halted work"
+   }
+  },
+  "publishing": {
+   "approvals": {
+    "kinds": [
+     "publish",
+     "dns"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.publish",
+     "operation": "POST /publish/sites"
+    },
+    {
+     "capability_id": "cap.social",
+     "operation": "POST /social/bridge"
+    },
+    {
+     "capability_id": "cap.sharing",
+     "operation": "POST /sharing/users"
+    },
+    {
+     "capability_id": "cap.artifacts",
+     "operation": "POST /artifacts/{aid}"
+    }
+   ],
+   "capabilities": [
+    "cap.publish",
+    "cap.social",
+    "cap.sharing",
+    "cap.artifacts",
+    "cap.module_social_publishing",
+    "cap.module_website_builder"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_files",
+    "ext_limits",
+    "ext_privacy"
+   ],
+   "description": "Website builder, database connectors, social publishing and artifact publishing.",
+   "id": "publishing",
+   "name": "Publishing",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Build into a staging area, hold for owner approval, publish once, read the live result back.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "published URL fetched and compared; owner approval id recorded"
+    }
+   ],
+   "result_handling": "published URL fetched and compared; owner approval id recorded",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "read-only inventory; existing test-and-owner-approval workflow is the only deploy path"
+    ]
+   },
+   "supported_tasks": [
+    "build and publish a site",
+    "publish an artifact"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "published URL fetched and compared; owner approval id recorded"
+   }
+  },
+  "remote_desktop_streaming": {
+   "approvals": {
+    "kinds": [
+     "device"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.remote_desktop",
+     "operation": "POST /rd/sessions"
+    },
+    {
+     "capability_id": "cap.remote",
+     "operation": "POST /panel/rc/run"
+    },
+    {
+     "capability_id": "cap.deviceplane",
+     "operation": "POST /rc/v1/pair"
+    }
+   ],
+   "capabilities": [
+    "cap.remote_desktop",
+    "cap.remote",
+    "cap.deviceplane"
+   ],
+   "dependencies": [
+    "ext_approvals"
+   ],
+   "description": "Live screen viewing and remote-desktop sessions.",
+   "id": "remote_desktop_streaming",
+   "name": "Remote desktop and streaming",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Request a stream token, start the stream, confirm frames are arriving, stop on request.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "frames observed (count/age) - an open stream with no frames is not success"
+    }
+   ],
+   "result_handling": "frames observed (count/age) - an open stream with no frames is not success",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "one-frame capture only; opening or stopping a live stream is a Desk viewer action, not a lane tool"
+    ]
+   },
+   "supported_tasks": [
+    "open a live view",
+    "stop a live view"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "frames observed (count/age) - an open stream with no frames is not success"
+   }
+  },
+  "research": {
+   "approvals": {
+    "kinds": [
+     "egress"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.research",
+     "operation": "POST /research"
+    },
+    {
+     "capability_id": "cap.knowledge",
+     "operation": "POST /knowledge/index"
+    }
+   ],
+   "capabilities": [
+    "cap.research",
+    "cap.knowledge",
+    "cap.module_web_research"
+   ],
+   "dependencies": [],
+   "description": "Research tasks and knowledge-base search.",
+   "id": "research",
+   "name": "Research",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Plan queries, run searches through the sanctioned egress path, collect sources, write findings with references.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "each claim carries a source reference"
+    }
+   ],
+   "result_handling": "each claim carries a source reference",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "read-only verified report lookup; existing research MCP is separate, new web egress not in this lane"
+    ]
+   },
+   "supported_tasks": [
+    "research a question",
+    "search the knowledge base"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "each claim carries a source reference"
+   }
+  },
+  "scheduling_background": {
+   "approvals": {
+    "kinds": [
+     "schedule"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.dispatcher",
+     "operation": "POST /gpu/wake/tasks"
+    },
+    {
+     "capability_id": "cap.jobs",
+     "operation": "POST /jobs/schedules"
+    },
+    {
+     "capability_id": "cap.autosched",
+     "operation": "POST /panel/autosched/enable"
+    },
+    {
+     "capability_id": "cap.automations",
+     "operation": "POST /panel/auto/recordings"
+    },
+    {
+     "capability_id": "cap.brief",
+     "operation": "POST /panel/brief/run"
+    },
+    {
+     "capability_id": "cap.progress",
+     "operation": "GET /panel/progress"
+    },
+    {
+     "capability_id": "cap.automation",
+     "operation": "GET /panel/automation/overview"
+    },
+    {
+     "capability_id": "cap.task_links",
+     "operation": "POST /tasks/{tid}/collect-files"
+    }
+   ],
+   "capabilities": [
+    "cap.dispatcher",
+    "cap.jobs",
+    "cap.autosched",
+    "cap.automations",
+    "cap.brief",
+    "cap.progress",
+    "cap.automation",
+    "cap.task_links",
+    "cap.module_job_console",
+    "cap.module_scheduler_watchers"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_bigbuild",
+    "ext_command_desk_hub",
+    "ext_deviceplane",
+    "ext_notify",
+    "ext_remote",
+    "ext_remote_plus",
+    "ext_scripts"
+   ],
+   "description": "Schedules, reminders, watchers, jobs and long-running progress.",
+   "id": "scheduling_background",
+   "name": "Scheduling and background work",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "File the schedule (approval where required), register with the dispatcher, track via the job store.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "job record reaches a terminal state; next-run time is persisted"
+    }
+   ],
+   "result_handling": "job record reaches a terminal state; next-run time is persisted",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "read-only listing"
+    ]
+   },
+   "supported_tasks": [
+    "schedule a task",
+    "list or cancel a job",
+    "report job progress"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "job record reaches a terminal state; next-run time is persisted"
+   }
+  },
+  "social_facebook": {
+   "approvals": {
+    "kinds": [
+     "publish",
+     "send"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.social",
+     "operation": "POST /social/bridge"
+    },
+    {
+     "capability_id": "cap.channels",
+     "operation": "GET /panel/channels/inbox"
+    },
+    {
+     "capability_id": "cap.lanes",
+     "operation": "POST /panel/lanes/approve"
+    }
+   ],
+   "capabilities": [
+    "cap.social",
+    "cap.channels",
+    "cap.lanes",
+    "cap.module_social_publishing"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_bbplan",
+    "ext_channels",
+    "ext_library"
+   ],
+   "description": "Facebook Page posting and social publishing through the existing authorised connector.",
+   "id": "social_facebook",
+   "name": "Facebook and social operations",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Draft, hold for owner approval, publish once with an idempotency key, read the post back.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "returned post id read back from the provider; unknown outcome is 'uncertain', never retried blindly"
+    }
+   ],
+   "result_handling": "returned post id read back from the provider; unknown outcome is 'uncertain', never retried blindly",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "Messenger replies only; Page post publishing (ext_social + social_publishing module) is not available in this pack, so publishing is NOT executed by this lane"
+    ]
+   },
+   "supported_tasks": [
+    "draft a post",
+    "publish a post",
+    "read page status"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "returned post id read back from the provider; unknown outcome is 'uncertain', never retried blindly"
+   }
+  },
+  "training_models": {
+   "approvals": {
+    "kinds": [
+     "spend",
+     "cloud"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.training",
+     "operation": "POST /training/registry/s3-config"
+    },
+    {
+     "capability_id": "cap.model_mgmt",
+     "operation": "POST /modelmgmt/register"
+    },
+    {
+     "capability_id": "cap.gpu_manager",
+     "operation": "POST /gpu/borrow"
+    },
+    {
+     "capability_id": "cap.modelintel",
+     "operation": "POST /modelintel/choose"
+    },
+    {
+     "capability_id": "cap.ownerrun",
+     "operation": "POST /training/runs/{rid}/report"
+    }
+   ],
+   "capabilities": [
+    "cap.training",
+    "cap.model_mgmt",
+    "cap.gpu_manager",
+    "cap.modelintel",
+    "cap.ownerrun",
+    "cap.module_gpu_resource_manager",
+    "cap.module_model_training"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_gpu_manager",
+    "ext_limits",
+    "ext_notify"
+   ],
+   "description": "Model registry, owner-run training reports and GPU/model management.",
+   "id": "training_models",
+   "name": "Training and model management",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Query the registry; training is owner-run, the Hub only records reports.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "report/registry entry read back; no training is started by the Hub"
+    }
+   ],
+   "result_handling": "report/registry entry read back; no training is started by the Hub",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "owner-run training remains approval-gated outside this lane"
+    ]
+   },
+   "supported_tasks": [
+    "list models",
+    "register a model",
+    "read a training report"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "report/registry entry read back; no training is started by the Hub"
+   }
+  },
+  "voice_media": {
+   "approvals": {
+    "kinds": [
+     "spend",
+     "file_write"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.voice",
+     "operation": "POST /voice/adapter/tts"
+    },
+    {
+     "capability_id": "cap.voice_call",
+     "operation": "GET /voice/call/status"
+    },
+    {
+     "capability_id": "cap.voicetalk",
+     "operation": "POST /panel/voicetalk/turn"
+    },
+    {
+     "capability_id": "cap.stt",
+     "operation": "POST /voice/gpu/v1/audio/transcriptions"
+    },
+    {
+     "capability_id": "cap.record",
+     "operation": "POST /panel/record/engine/prepare"
+    },
+    {
+     "capability_id": "cap.media",
+     "operation": "POST /media/sync"
+    },
+    {
+     "capability_id": "cap.multimodal",
+     "operation": "POST /multimodal/scan"
+    },
+    {
+     "capability_id": "cap.meeting",
+     "operation": "POST /meetings"
+    },
+    {
+     "capability_id": "cap.generation",
+     "operation": "POST /generate/{kind}"
+    },
+    {
+     "capability_id": "cap.visual",
+     "operation": "POST /visual/render"
+    }
+   ],
+   "capabilities": [
+    "cap.voice",
+    "cap.voice_call",
+    "cap.voicetalk",
+    "cap.stt",
+    "cap.record",
+    "cap.media",
+    "cap.multimodal",
+    "cap.meeting",
+    "cap.generation",
+    "cap.visual",
+    "cap.module_image_generation",
+    "cap.module_meeting_assistant",
+    "cap.module_video_music_generation",
+    "cap.module_voice_language"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_gpu_manager",
+    "ext_limits",
+    "ext_media"
+   ],
+   "description": "Speech to text, voice talk, recording, generation and multimodal.",
+   "id": "voice_media",
+   "name": "Voice and media",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Submit one media job, poll its job record to a terminal state, store the output artifact.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "output artifact hash + job terminal state"
+    }
+   ],
+   "result_handling": "output artifact hash + job terminal state",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "partial",
+    "notes": [
+     "status PARTIAL (Master Architecture vocabulary)",
+     "media status only; generation remains an owner-controlled module workflow"
+    ]
+   },
+   "supported_tasks": [
+    "transcribe audio",
+    "generate media",
+    "analyse an image"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "output artifact hash + job terminal state"
+   }
+  },
+  "windows_control": {
+   "approvals": {
+    "kinds": [
+     "device"
+    ],
+    "rule": "every consequential operation passes the central approval boundary (ext_approvals / ext_security_boundary); the lane never bypasses it"
+   },
+   "authorised_tools": [
+    {
+     "capability_id": "cap.remote",
+     "operation": "POST /panel/rc/run"
+    },
+    {
+     "capability_id": "cap.remote_plus",
+     "operation": "POST /rc/hello"
+    },
+    {
+     "capability_id": "cap.lanes",
+     "operation": "POST /panel/lanes/approve"
+    },
+    {
+     "capability_id": "cap.library",
+     "operation": "POST /panel/lib/approve"
+    },
+    {
+     "capability_id": "cap.automations",
+     "operation": "POST /panel/auto/recordings"
+    },
+    {
+     "capability_id": "cap.deviceplane",
+     "operation": "POST /rc/v1/pair"
+    },
+    {
+     "capability_id": "cap.devices",
+     "operation": "POST /panel/devices/pair-code"
+    },
+    {
+     "capability_id": "cap.device_tools",
+     "operation": "POST /device-agent/grants"
+    },
+    {
+     "capability_id": "cap.wiring",
+     "operation": "POST /panel/estop"
+    }
+   ],
+   "capabilities": [
+    "cap.remote",
+    "cap.remote_plus",
+    "cap.lanes",
+    "cap.library",
+    "cap.automations",
+    "cap.deviceplane",
+    "cap.devices",
+    "cap.device_tools",
+    "cap.wiring",
+    "cap.module_device_control",
+    "cap.module_device_security"
+   ],
+   "dependencies": [
+    "ext_approvals",
+    "ext_bbplan",
+    "ext_channels",
+    "ext_deviceplane",
+    "ext_library",
+    "ext_remote"
+   ],
+   "description": "Control and record the owner's Windows laptop through the universal device plane and the laptop agent.",
+   "id": "windows_control",
+   "name": "Windows control",
+   "recipe": [
+    {
+     "action": "the Hub selects this lane from the request; the model does not browse the Hub",
+     "step": "select",
+     "verify": null
+    },
+    {
+     "action": "check availability, authentication and permissions of the chosen capability",
+     "step": "check",
+     "verify": "capability status is implemented and credentials present"
+    },
+    {
+     "action": "assemble a TaskPacket with only this lane's tools (budget <= 12)",
+     "step": "packet",
+     "verify": "packet validates against task_packet schema"
+    },
+    {
+     "action": "Resolve the device, check capabilities from its manifest, submit one normalized action, wait for the device result.",
+     "step": "execute",
+     "verify": "ExecutionResult.status is terminal and verification_status is set"
+    },
+    {
+     "action": "check the success criteria against the real result",
+     "step": "verify",
+     "verify": "device result + frame/evidence; unsupported_by_os/locked/offline are real errors, not successes"
+    }
+   ],
+   "result_handling": "device result + frame/evidence; unsupported_by_os/locked/offline are real errors, not successes",
+   "schema_version": "1",
+   "status": {
+    "definition": "defined",
+    "execution": "implemented",
+    "notes": [
+     "status TESTED_EXTERNAL_SIM (Master Architecture vocabulary)",
+     "real: universal device plane + controllers; only simulated devices were available to the tests (never physically verified)"
+    ]
+   },
+   "supported_tasks": [
+    "see the screen",
+    "click/type on the laptop",
+    "record or replay a task",
+    "run a command-library item"
+   ],
+   "tool_budget": 12,
+   "verification": {
+    "method": "device result + frame/evidence; unsupported_by_os/locked/offline are real errors, not successes"
+   }
+  }
+ },
+ "schema_version": "1",
+ "version": "0.1.0"
+}

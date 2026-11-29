@@ -1,0 +1,74 @@
+{
+ "id": "reasoning",
+ "version": 1,
+ "category": "reasoning",
+ "title": "Reasoning",
+ "description": "Short problems with one checkable final answer. The model is told to end with 'ANSWER: <value>'.",
+ "cases": [
+  {
+   "id": "pens",
+   "title": "unit price",
+   "max_tokens": 600,
+   "prompt": "A shop sells pens at 3 for 2 dollars. How many dollars do 12 pens cost? Think it through, then end with a line exactly like 'ANSWER: <number>'.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*\\$?8(\\.0+)?\\s*$",
+     "label": "answer is 8"
+    }
+   ]
+  },
+  {
+   "id": "trains",
+   "title": "meeting trains",
+   "max_tokens": 700,
+   "prompt": "Two trains start 300 km apart and drive toward each other, one at 70 km/h and one at 80 km/h. After how many hours do they meet? End with a line exactly like 'ANSWER: <number>'.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*2(\\.0+)?\\s*$",
+     "label": "answer is 2"
+    }
+   ]
+  },
+  {
+   "id": "ages",
+   "title": "age puzzle",
+   "max_tokens": 700,
+   "prompt": "Ana is twice as old as Ben. In 6 years the sum of their ages will be 54. How old is Ana now? End with a line exactly like 'ANSWER: <number>'.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*28(\\.0+)?\\s*$",
+     "label": "answer is 28"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": "ordering",
+   "max_tokens": 600,
+   "prompt": "Sam is taller than Lee. Lee is taller than Kim. Joe is shorter than Kim. Who is the second tallest? End with a line exactly like 'ANSWER: <name>'.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*Lee\\s*$",
+     "label": "answer is Lee"
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "title": "trap question",
+   "max_tokens": 600,
+   "prompt": "A bat and a ball cost 1.10 dollars together. The bat costs 1.00 dollar more than the ball. How many cents does the ball cost? End with a line exactly like 'ANSWER: <number>'.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "ANSWER:\\s*5(\\.0+)?\\s*$",
+     "label": "answer is 5"
+    }
+   ]
+  }
+ ]
+}
