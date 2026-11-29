@@ -1,0 +1,127 @@
+name: airx-env-readiness
+
+# Measures the real GitHub-hosted Windows runner BEFORE any qualification run.
+# Contains no AIRexploit source, credentials or models. Inference and browser
+# testing run as separate jobs, so each gets its own runner and resources.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [airx-env-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    outputs:
+      ram_gb: ${{ steps.m.outputs.ram_gb }}
+      free_ram_gb: ${{ steps.m.outputs.free_ram_gb }}
+      cores: ${{ steps.m.outputs.cores }}
+      free_disk_gb: ${{ steps.m.outputs.free_disk_gb }}
+      model: ${{ steps.m.outputs.model }}
+    steps:
+      - id: m
+        shell: pwsh
+        run: |
+          $os = Get-CimInstance Win32_OperatingSystem
+          $cs = Get-CimInstance Win32_ComputerSystem
+          $ram = [math]::Round($cs.TotalPhysicalMemory/1GB,1)
+          $free = [math]::Round($os.FreePhysicalMemory/1MB,1)
+          $cores = (Get-CimInstance Win32_Processor | Measure-Object NumberOfLogicalProcessors -Sum).Sum
+          $disk = [math]::Round((Get-PSDrive C).Free/1GB,1)
+          $gpu = (Get-CimInstance Win32_VideoController | Select-Object -ExpandProperty Name) -join '; '
+          # Model rule: 14B Q4 needs ~10 GB weights + headroom; CPU-only also needs cores.
+          if ($free -ge 14 -and $cores -ge 8 -and $disk -ge 30) { $model = 'qwen2.5-coder:14b' }
+          elseif ($free -ge 8 -and $disk -ge 15) { $model = 'qwen2.5-coder:7b' }
+          else { $model = 'qwen2.5-coder:3b' }
+          "ram_gb=$ram"        | Out-File $env:GITHUB_OUTPUT -Append
+          "free_ram_gb=$free"  | Out-File $env:GITHUB_OUTPUT -Append
+          "cores=$cores"       | Out-File $env:GITHUB_OUTPUT -Append
+          "free_disk_gb=$disk" | Out-File $env:GITHUB_OUTPUT -Append
+          "model=$model"       | Out-File $env:GITHUB_OUTPUT -Append
+          $os.Caption | Out-String
+          @"
+          ## Runner measurement
+          | Item | Value |
+          |---|---|
+          | OS | $($os.Caption) $($os.Version) |
+          | RAM total / free (GB) | $ram / $free |
+          | Logical CPUs | $cores |
+          | Free disk C: (GB) | $disk |
+          | GPU | $gpu |
+          | Chosen model | $model |
+          "@ | Out-File $env:GITHUB_STEP_SUMMARY -Append
+
+  inference:
+    needs: measure
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Install Ollama
+        shell: pwsh
+        run: |
+          choco install ollama -y --no-progress
+          $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')
+          Start-Process ollama -ArgumentList 'serve' -WindowStyle Hidden
+          for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
+      - name: Pull and time chosen model
+        shell: pwsh
+        env:
+          MODEL: ${{ needs.measure.outputs.model }}
+        run: |
+          ollama pull $env:MODEL
+          $body = @{ model=$env:MODEL; prompt='Write a JavaScript function that reverses a string.'; stream=$false } | ConvertTo-Json
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 900
+          $sw.Stop()
+          $tps = [math]::Round($r.eval_count / ($r.eval_duration/1e9), 2)
+          $peak = [math]::Round((Get-Process ollama* | Measure-Object WorkingSet64 -Sum).Sum/1GB,2)
+          @"
+          ## Inference ($env:MODEL)
+          | Item | Value |
+          |---|---|
+          | Tokens | $($r.eval_count) |
+          | Tokens/sec | $tps |
+          | Wall seconds | $([math]::Round($sw.Elapsed.TotalSeconds,1)) |
+          | Ollama RAM (GB) | $peak |
+          "@ | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          if (-not $r.response) { throw 'Model returned no output' }
+
+  browser:
+    needs: measure
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright browser launch and stability
+        shell: pwsh
+        run: |
+          mkdir pw; cd pw
+          npm init -y | Out-Null
+          npm i playwright | Out-Null
+          npx playwright install chromium
+          @'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const p = await b.newPage();
+            await p.setContent('<button id="x" onclick="document.title=\'ok\'">go</button>');
+            await p.click('#x');
+            const t = await p.title();
+            await p.screenshot({ path: 'probe.png' });
+            await b.close();
+            if (t !== 'ok') throw new Error('click did not take effect');
+            console.log('browser ok');
+          })();
+          '@ | Out-File probe.js -Encoding utf8
+          node probe.js
+          "## Browser`nChromium launched, clicked, screenshot taken." | Out-File $env:GITHUB_STEP_SUMMARY -Append
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-screenshot
+          path: pw/probe.png
