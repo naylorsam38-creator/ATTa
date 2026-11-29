@@ -50,8 +50,8 @@ jobs:
         shell: pwsh
         run: |
           choco install ollama -y --no-progress
-          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-          Start-Process ollama -ArgumentList 'serve' -WindowStyle Hidden
+          $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+          Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
           for ($i=0; $i -lt 40; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 3 } }
       - name: Pull and time model
         shell: pwsh
@@ -63,7 +63,7 @@ jobs:
           $res = [ordered]@{ job='inference'; model=$env:MODEL }
           try {
             $t0 = Get-Date
-            ollama pull $env:MODEL
+            & "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" pull $env:MODEL
             $res.pull_seconds = [math]::Round(((Get-Date)-$t0).TotalSeconds,1)
             $body = @{ model=$env:MODEL; prompt='Write a JavaScript function that reverses a string. Return only code.'; stream=$false; options=@{ num_predict=120 } } | ConvertTo-Json
             $sw = [Diagnostics.Stopwatch]::StartNew()
