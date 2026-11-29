@@ -1,0 +1,104 @@
+{
+ "id": "coding",
+ "version": 1,
+ "category": "coding",
+ "title": "Coding",
+ "description": "Write small Python functions. Unit-style assertions run only when code execution is switched on (CD_LAB_EXEC_CODE=1); otherwise the text checks decide and the assertions show as skipped.",
+ "cases": [
+  {
+   "id": "palindrome",
+   "title": "is_palindrome",
+   "max_tokens": 500,
+   "prompt": "Write a Python function is_palindrome(s) that returns True when s reads the same forwards and backwards, ignoring case and any character that is not a letter or digit. Reply with one python code block and nothing else.",
+   "checks": [
+    {
+     "type": "contains",
+     "value": "def is_palindrome",
+     "label": "defines is_palindrome"
+    },
+    {
+     "type": "python_assert",
+     "label": "unit assertions",
+     "code": "assert is_palindrome('A man, a plan, a canal: Panama')\nassert not is_palindrome('hello')\nassert is_palindrome('')\nassert is_palindrome('No lemon, no melon')"
+    }
+   ]
+  },
+  {
+   "id": "fizzbuzz",
+   "title": "fizzbuzz list",
+   "max_tokens": 500,
+   "prompt": "Write a Python function fizzbuzz(n) that returns a list of strings for 1..n: 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for both, otherwise the number as a string. One python code block only.",
+   "checks": [
+    {
+     "type": "contains",
+     "value": "def fizzbuzz",
+     "label": "defines fizzbuzz"
+    },
+    {
+     "type": "python_assert",
+     "label": "unit assertions",
+     "code": "r = fizzbuzz(15)\nassert r[2] == 'Fizz' and r[4] == 'Buzz' and r[14] == 'FizzBuzz' and r[0] == '1'\nassert len(r) == 15\nassert fizzbuzz(0) == []"
+    }
+   ]
+  },
+  {
+   "id": "merge_intervals",
+   "title": "merge intervals",
+   "max_tokens": 700,
+   "prompt": "Write a Python function merge_intervals(intervals) taking a list of [start, end] pairs (unsorted, may overlap or touch) and returning the merged list sorted by start, as lists. Touching intervals like [1,2] and [2,3] merge. One python code block only.",
+   "checks": [
+    {
+     "type": "contains",
+     "value": "def merge_intervals",
+     "label": "defines merge_intervals"
+    },
+    {
+     "type": "python_assert",
+     "label": "unit assertions",
+     "code": "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]\nassert merge_intervals([[1,2],[2,3]]) == [[1,3]]\nassert merge_intervals([]) == []\nassert merge_intervals([[5,6],[1,2]]) == [[1,2],[5,6]]"
+    }
+   ]
+  },
+  {
+   "id": "csv_line",
+   "title": "parse a CSV line",
+   "max_tokens": 700,
+   "prompt": "Write a Python function parse_csv_line(line) that splits ONE CSV line into a list of fields without using the csv module. Fields may be wrapped in double quotes, a quoted field may contain commas, and two double quotes inside a quoted field mean one literal quote. One python code block only.",
+   "checks": [
+    {
+     "type": "contains",
+     "value": "def parse_csv_line",
+     "label": "defines parse_csv_line"
+    },
+    {
+     "type": "python_assert",
+     "label": "unit assertions",
+     "code": "assert parse_csv_line('a,b,c') == ['a','b','c']\nassert parse_csv_line('\"x,y\",z') == ['x,y','z']\nassert parse_csv_line('\"say \"\"hi\"\"\",1') == ['say \"hi\"','1']\nassert parse_csv_line('a,,c') == ['a','','c']"
+    }
+   ]
+  },
+  {
+   "id": "sql_top3",
+   "title": "SQL top 3 per group",
+   "max_tokens": 400,
+   "prompt": "Table sales(region TEXT, rep TEXT, amount INTEGER). Write ONE SQL query (SQLite or PostgreSQL) returning the top 3 reps by total amount within each region, with columns region, rep, total. Reply with the query only.",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(?i)\\b(row_number|rank|dense_rank)\\s*\\(\\s*\\)\\s*over",
+     "label": "uses a window function"
+    },
+    {
+     "type": "regex",
+     "pattern": "(?i)partition\\s+by\\s+region",
+     "label": "partitions by region"
+    },
+    {
+     "type": "regex",
+     "pattern": "(?i)(<=|<)\\s*3|limit\\s+3",
+     "label": "keeps 3 per group"
+    }
+   ]
+  }
+ ]
+}

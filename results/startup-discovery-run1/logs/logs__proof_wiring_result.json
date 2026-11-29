@@ -1,0 +1,190 @@
+{
+ "at": "2026-11-29 23:34:03",
+ "counts": {
+  "PASS": 9,
+  "FAIL": 0,
+  "WAITING": 21
+ },
+ "rows": [
+  {
+   "group": "hub",
+   "name": "Hub health",
+   "status": "PASS",
+   "detail": "answers on http://localhost:5100"
+  },
+  {
+   "group": "security",
+   "name": "Hub refuses calls with no sign-in",
+   "status": "PASS",
+   "detail": "got HTTP 401 without credentials (want 401)"
+  },
+  {
+   "group": "security",
+   "name": "Desk security header allows pictures",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "security",
+   "name": "Desk blocks other sites framing it",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "security",
+   "name": "Wrong Host header refused",
+   "status": "PASS",
+   "detail": "HTTP 421 (want 421)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: briefing",
+   "status": "WAITING",
+   "detail": "add-on briefing (not installed in this build)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: browser",
+   "status": "WAITING",
+   "detail": "needs BROWSER_WORKER_URL + BROWSER_KEY (the browser-worker container)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: github",
+   "status": "WAITING",
+   "detail": "needs GITHUB_TOKEN"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: github_mcp",
+   "status": "WAITING",
+   "detail": "add-on github_mcp (not installed in this build)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: google",
+   "status": "WAITING",
+   "detail": "needs GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET (then sign in once)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: google_mcp",
+   "status": "WAITING",
+   "detail": "add-on google_mcp (not installed in this build)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: publish",
+   "status": "WAITING",
+   "detail": "needs PUBLISH_* settings (Websites)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: social",
+   "status": "WAITING",
+   "detail": "add-on social (not installed in this build)"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: telegram",
+   "status": "WAITING",
+   "detail": "needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID"
+  },
+  {
+   "group": "hub",
+   "name": "Connection: vault",
+   "status": "WAITING",
+   "detail": "needs VAULT_URL + VAULT_TOKEN (Vaultwarden)"
+  },
+  {
+   "group": "channels",
+   "name": "telegram",
+   "status": "WAITING",
+   "detail": "needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID saved in the channel card (Enter keys)"
+  },
+  {
+   "group": "channels",
+   "name": "whatsapp",
+   "status": "WAITING",
+   "detail": "needs WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID (+ app secret for the webhook) saved in the channel card (Enter keys)"
+  },
+  {
+   "group": "channels",
+   "name": "facebook",
+   "status": "WAITING",
+   "detail": "needs FACEBOOK_PAGE_TOKEN + FACEBOOK_PAGE_ID (+ app secret for the webhook) saved in the channel card (Enter keys)"
+  },
+  {
+   "group": "remote",
+   "name": "Laptop agent online",
+   "status": "WAITING",
+   "detail": "agent offline: START.bat starts it"
+  },
+  {
+   "group": "remote",
+   "name": "Live video stream (laptop)",
+   "status": "WAITING",
+   "detail": "starts once the agent is online"
+  },
+  {
+   "group": "models",
+   "name": "Ollama answers",
+   "status": "PASS",
+   "detail": "2 model(s)"
+  },
+  {
+   "group": "models",
+   "name": "Real reply from llama3.2:3b",
+   "status": "PASS",
+   "detail": "0.3s"
+  },
+  {
+   "group": "models",
+   "name": "Real reply from qwen2.5-coder:7b",
+   "status": "PASS",
+   "detail": "6.4s"
+  },
+  {
+   "group": "models",
+   "name": "Hub sees the models",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "group": "services",
+   "name": "LiteLLM",
+   "status": "WAITING",
+   "detail": "set LITELLM_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  },
+  {
+   "group": "services",
+   "name": "OpenHands",
+   "status": "WAITING",
+   "detail": "set OPENHANDS_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  },
+  {
+   "group": "services",
+   "name": "Browser worker",
+   "status": "WAITING",
+   "detail": "set BROWSER_WORKER_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  },
+  {
+   "group": "services",
+   "name": "Search (SearXNG)",
+   "status": "WAITING",
+   "detail": "set SEARXNG_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  },
+  {
+   "group": "services",
+   "name": "Vaultwarden",
+   "status": "WAITING",
+   "detail": "set VAULT_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  },
+  {
+   "group": "services",
+   "name": "Syncthing",
+   "status": "WAITING",
+   "detail": "set SYNCTHING_URL in C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\owner.txt"
+  }
+ ]
+}

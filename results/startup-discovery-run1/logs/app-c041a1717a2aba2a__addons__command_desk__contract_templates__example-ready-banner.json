@@ -1,0 +1,280 @@
+{
+ "id": "example-ready-banner",
+ "label": "Worked example: Ready banner on Home",
+ "kind": "ui",
+ "description": "A complete, valid contract used as the worked example in CONTRACT_ENGINE_REPORT.md. Copy it as a starting point.",
+ "guidance": "Shows every part: screens with controls mapped to a route or nav target, a journey with failure and not-configured states, checks of five types, and two slices with allowed files.",
+ "skeleton": {
+  "title": "Ready banner on Home",
+  "kind": "ui",
+  "template": "example-ready-banner",
+  "goal": "The owner sees one line at the top of Home that says Ready, Needs attention or Not ready, taken live from GET /api/ready, can open the Ready page from it, and can re-check on demand.",
+  "scope": [
+   "A banner line at the top of the Home view",
+   "A Re-check button that asks the gateway for a fresh result",
+   "Honest text when the ready check itself cannot be reached"
+  ],
+  "out_of_scope": [
+   "The Ready page itself (#ready)",
+   "Any change to the sidebar (a test asserts exactly 19 items)",
+   "Any change to gateway/app/ready_v2.py"
+  ],
+  "inputs_needed": [],
+  "screens": [
+   {
+    "id": "S1",
+    "name": "Home",
+    "route_hash": "#home",
+    "notes": "Illustration for the engine: ready2.js already draws a banner in this repo; a real contract drafted here would reuse it and say so.",
+    "controls": [
+     {
+      "id": "S1.C1",
+      "label": "Ready banner link",
+      "kind": "link",
+      "calls": null,
+      "nav": "#ready",
+      "static": false,
+      "states": [
+       "ready",
+       "needs attention",
+       "not ready",
+       "check unavailable"
+      ]
+     },
+     {
+      "id": "S1.C2",
+      "label": "Re-check",
+      "kind": "button",
+      "calls": {
+       "method": "GET",
+       "path": "/api/ready"
+      },
+      "nav": "",
+      "static": false,
+      "states": [
+       "loading",
+       "error"
+      ]
+     }
+    ]
+   }
+  ],
+  "routes": [
+   {
+    "id": "R1",
+    "method": "GET",
+    "path": "/api/ready",
+    "purpose": "Overall readiness: overall word plus the individual checks (optional ?fresh=1 skips the cache)",
+    "creates": false
+   }
+  ],
+  "journeys": [
+   {
+    "id": "J1",
+    "name": "The owner glances at readiness from Home",
+    "steps": [
+     "Open Home",
+     "Read the banner line",
+     "Click the banner to open the Ready page",
+     "Click Re-check and see the line update"
+    ],
+    "failure_states": [
+     "GET /api/ready fails or times out: the banner says 'Ready check unavailable' with the status text, in the warning colour, never green"
+    ],
+    "not_configured_states": [
+     "The Hub is not reachable: the banner says Not ready and names the Hub as the reason, taken from the route's own text"
+    ],
+    "screens": [
+     "S1"
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "api_check",
+    "title": "GET /api/ready answers 200 with an overall word",
+    "slice": "L1",
+    "covers": [
+     "R1"
+    ],
+    "blocking": true,
+    "spec": {
+     "method": "GET",
+     "path": "/api/ready",
+     "expect_status": 200,
+     "expect_shape": {
+      "overall": "str"
+     }
+    }
+   },
+   {
+    "id": "A2",
+    "type": "api_check",
+    "title": "GET /api/ready?fresh=1 answers 200 with an overall word",
+    "slice": "L1",
+    "covers": [
+     "R1",
+     "S1.C2"
+    ],
+    "blocking": true,
+    "spec": {
+     "method": "GET",
+     "path": "/api/ready?fresh=1",
+     "expect_status": 200,
+     "expect_shape": {
+      "overall": "str"
+     }
+    }
+   },
+   {
+    "id": "A3",
+    "type": "ui_click",
+    "title": "Clicking the banner link navigates to the Ready page",
+    "slice": "L2",
+    "covers": [
+     "S1.C1",
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "control": "S1.C1",
+     "outcome": "navigate",
+     "expect_text": "Ready"
+    }
+   },
+   {
+    "id": "A4",
+    "type": "ui_click",
+    "title": "Clicking Re-check sends GET /api/ready and updates the line",
+    "slice": "L2",
+    "covers": [
+     "S1.C2",
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "control": "S1.C2",
+     "outcome": "request",
+     "expect_request": {
+      "method": "GET",
+      "path": "/api/ready"
+     }
+    }
+   },
+   {
+    "id": "A5",
+    "type": "regex",
+    "title": "The banner script reads the route /api/ready",
+    "slice": "L2",
+    "covers": [
+     "S1.C2"
+    ],
+    "blocking": true,
+    "spec": {
+     "path": "gateway/app/web/pages/readybanner2.js",
+     "pattern": "/api/ready",
+     "min_matches": 1
+    }
+   },
+   {
+    "id": "A6",
+    "type": "regex",
+    "title": "The banner script builds DOM nodes and never assigns innerHTML",
+    "slice": "L2",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "gateway/app/web/pages/readybanner2.js",
+     "pattern": "innerHTML",
+     "min_matches": 0,
+     "max_matches": 0
+    }
+   },
+   {
+    "id": "A7",
+    "type": "manual",
+    "title": "With the route failing the owner sees 'Ready check unavailable' and not a green banner",
+    "slice": "L2",
+    "covers": [
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "instruction": "Stop the Hub (or block GET /api/ready in the browser dev tools), reload Home and read the banner: it must say 'Ready check unavailable' with the error text, in the warning colour, and must not say Ready."
+    }
+   },
+   {
+    "id": "A8",
+    "type": "model_judge",
+    "title": "An independent reader confirms the failure path never renders the word Ready",
+    "slice": "L2",
+    "covers": [
+     "J1"
+    ],
+    "blocking": true,
+    "spec": {
+     "rubric": "Read the diff of gateway/app/web/pages/readybanner2.js. Pass only if (1) the catch / error branch sets the text 'Ready check unavailable' and (2) no code path renders the exact word 'Ready' unless the response field overall equals 'green'. Quote the line numbers for both.",
+     "files": [
+      "gateway/app/web/pages/readybanner2.js"
+     ]
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "Route confirmed and covered by a test",
+    "goal": "Confirm GET /api/ready (with and without ?fresh=1) returns the overall word the banner needs, and add a test file that pins that shape.",
+    "owner_agent": "builder",
+    "depends_on": [],
+    "path": {
+     "screen": "S1",
+     "journey": "J1",
+     "route": "GET /api/ready",
+     "uses": "none (reads the cached readiness result)",
+     "data": "none"
+    },
+    "allowed_files": [
+     "tests/test_ready_banner.py"
+    ],
+    "check_ids": [],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 6,
+     "cost_usd": 0.3,
+     "time_s": 1800
+    }
+   },
+   {
+    "id": "L2",
+    "title": "Banner and Re-check on Home",
+    "goal": "Add the banner link and the Re-check button to Home, wire them to #ready and GET /api/ready, with the unavailable state on failure.",
+    "owner_agent": "builder",
+    "depends_on": [
+     "L1"
+    ],
+    "path": {
+     "screen": "S1",
+     "journey": "J1",
+     "route": "GET /api/ready",
+     "uses": "none",
+     "data": "none"
+    },
+    "allowed_files": [
+     "gateway/app/web/pages/readybanner2.js",
+     "gateway/app/web/readybanner2.css"
+    ],
+    "check_ids": [],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 12,
+     "cost_usd": 1.0,
+     "time_s": 3600
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "id": "device-task",
+ "label": "Device task",
+ "kind": "non_ui",
+ "description": "Something that happens on one of the owner's devices (laptop or phone). Device commands always go through an approval gate and the Hub's own device tier; this contract only plans and proves it.",
+ "guidance": "The engine never changes a device tier, grant or approval. Say which device and which command types are needed. Checks are manual (the owner ticks what they saw on the device), api_check on the device status route, and a judge over the command log. Keep the allowed files to the script that is sent, not the device agent itself.",
+ "skeleton": {
+  "title": "TODO device task",
+  "kind": "non_ui",
+  "goal": "TODO: what happens on which device, and how the owner sees that it happened.",
+  "scope": [
+   "TODO"
+  ],
+  "out_of_scope": [
+   "Changing device tiers, grants, folders or the kill switch",
+   "Any device command without an approval"
+  ],
+  "inputs_needed": [
+   "TODO device id (paired in the Devices page)"
+  ],
+  "screens": [],
+  "routes": [],
+  "journeys": [],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "unit_test",
+    "title": "The script that is sent to the device exists and compiles",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "command": "python3 -m py_compile TODO-device/TODO.py"
+    }
+   },
+   {
+    "id": "A2",
+    "type": "api_check",
+    "title": "The device shows as paired and not paused before the run",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "method": "GET",
+     "path": "/api/devices",
+     "expect_status": 200,
+     "expect_shape": {
+      "devices": "list"
+     }
+    }
+   },
+   {
+    "id": "A3",
+    "type": "manual",
+    "title": "On the device: TODO exactly what the owner must see",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "instruction": "TODO: on the device, open or look at the exact thing the task produced and say what it must show. Tick only if you saw it."
+    }
+   },
+   {
+    "id": "A4",
+    "type": "model_judge",
+    "title": "The command log shows an approved command and no refused one",
+    "slice": "L1",
+    "covers": [],
+    "blocking": false,
+    "spec": {
+     "rubric": "Pass only if the evidence shows each device command was approved by the owner and none was refused or expired. Quote the command ids.",
+     "files": []
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "The device task",
+    "goal": "TODO: prepare the script/commands; the run itself needs the owner's approvals.",
+    "owner_agent": "builder",
+    "depends_on": [],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "TODO-device/**"
+    ],
+    "check_ids": [
+     "A1",
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 10,
+     "cost_usd": 0.5,
+     "time_s": 3600
+    }
+   }
+  ]
+ }
+}

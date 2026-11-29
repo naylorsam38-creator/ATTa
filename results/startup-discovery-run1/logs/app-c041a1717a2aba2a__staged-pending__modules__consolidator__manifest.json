@@ -1,0 +1,17 @@
+{
+  "id": "consolidator",
+  "name": "Consolidator",
+  "version": "0.1.0",
+  "description": "Merge, de-duplicate and summarise many text sources into one consolidated document with per-line provenance and conflict flags; no model call",
+  "type": "instant",
+  "register_rows": ["X91"],
+  "registration_status": "registered",
+  "implementation_status": "implemented",
+  "schema_version": "1",
+  "cost": {"model": "free"},
+  "secrets": ["CONSOLIDATOR_ENABLE"],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 120
+}

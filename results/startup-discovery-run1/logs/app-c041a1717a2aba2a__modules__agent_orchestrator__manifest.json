@@ -1,0 +1,21 @@
+{
+  "id": "agent_orchestrator",
+  "name": "Agent orchestrator",
+  "version": "0.4.1",
+  "description": "Durable dependency-aware plans and recovery with optimistic revisions, Hub lifecycle, verified outcomes, and role routing",
+  "type": "instant",
+  "register_rows": [
+    "X29"
+  ],
+  "registration_status": "registered",
+  "implementation_status": "implemented",
+  "schema_version": "1",
+  "cost": {
+    "model": "free"
+  },
+  "secrets": [],
+  "max_retries": 0,
+  "dependencies": [],
+  "permissions": [],
+  "timeout_seconds": 60
+}

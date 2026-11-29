@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {"type": "string", "enum": ["forge_scaffold", "forge_validate", "mind_build", "mind_curate", "available"]},
+    "args": {"type": "object"}
+  },
+  "required": ["action"],
+  "additionalProperties": false
+}

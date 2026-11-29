@@ -1,0 +1,13 @@
+{
+  "valid_input": {
+    "action": "status",
+    "args": {}
+  },
+  "other_valid_input": {
+    "action": "catalogue",
+    "args": {}
+  },
+  "invalid_input": {
+    "action": "__not_an_action__"
+  }
+}

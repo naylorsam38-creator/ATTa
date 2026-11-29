@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "save_artifact",
+        "get_artifact",
+        "list_artifacts",
+        "restore_version",
+        "make_chart",
+        "undo",
+        "redo",
+        "checkpoint",
+        "list_versions",
+        "make_file",
+        "read_file",
+        "zip_member"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

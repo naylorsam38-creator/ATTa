@@ -1,0 +1,9 @@
+{
+ "pid": 6216,
+ "port": 5100,
+ "started": "2026-11-29T23:33:18",
+ "app": "C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\app-c041a1717a2aba2a",
+ "payload_sha": "c041a1717a2aba2ad3a15e13e113559efb4d616d1b01fac5112ef7540c6132f6",
+ "python": "C:\\Users\\runneradmin\\AppData\\Local\\airexploit-local\\venv\\Scripts\\python.exe",
+ "launcher_pid": 2028
+}

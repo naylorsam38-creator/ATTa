@@ -1,0 +1,3 @@
+AIRexploit Claude BFF listening on http://127.0.0.1:5200 -> Hub http://localhost:5100
+UI: D:\a\ATTa\ATTa\airexploit\hub-source\dist
+GET /api/health 200 46ms

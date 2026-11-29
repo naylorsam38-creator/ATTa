@@ -1,0 +1,40 @@
+PASS     hub        Hub health                         answers on http://localhost:5100
+PASS     security   Hub refuses calls with no sign-in  got HTTP 401 without credentials (want 401)
+PASS     security   Desk security header allows pictures 
+PASS     security   Desk blocks other sites framing it 
+PASS     security   Wrong Host header refused          HTTP 421 (want 421)
+WAITING  hub        Connection: briefing               add-on briefing (not installed in this build)
+WAITING  hub        Connection: browser                needs BROWSER_WORKER_URL + BROWSER_KEY (the browser-worker container)
+WAITING  hub        Connection: github                 needs GITHUB_TOKEN
+WAITING  hub        Connection: github_mcp             add-on github_mcp (not installed in this build)
+WAITING  hub        Connection: google                 needs GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET (then sign in once)
+WAITING  hub        Connection: google_mcp             add-on google_mcp (not installed in this build)
+WAITING  hub        Connection: publish                needs PUBLISH_* settings (Websites)
+WAITING  hub        Connection: social                 add-on social (not installed in this build)
+WAITING  hub        Connection: telegram               needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+WAITING  hub        Connection: vault                  needs VAULT_URL + VAULT_TOKEN (Vaultwarden)
+WAITING  channels   telegram                           needs TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID saved in the channel card (Enter keys)
+WAITING  channels   whatsapp                           needs WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID (+ app secret for the webhook) saved in the channel card (Enter keys)
+WAITING  channels   facebook                           needs FACEBOOK_PAGE_TOKEN + FACEBOOK_PAGE_ID (+ app secret for the webhook) saved in the channel card (Enter keys)
+WAITING  remote     Laptop agent online                agent offline: START.bat starts it
+WAITING  remote     Live video stream (laptop)         starts once the agent is online
+PASS     models     Ollama answers                     2 model(s)
+PASS     models     Real reply from llama3.2:3b        0.3s
+PASS     models     Real reply from qwen2.5-coder:7b   6.4s
+PASS     models     Hub sees the models                
+WAITING  services   LiteLLM                            set LITELLM_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+WAITING  services   OpenHands                          set OPENHANDS_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+WAITING  services   Browser worker                     set BROWSER_WORKER_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+WAITING  services   Search (SearXNG)                   set SEARXNG_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+WAITING  services   Vaultwarden                        set VAULT_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+WAITING  services   Syncthing                          set SYNCTHING_URL in C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt
+
+PASS 9   FAIL 0   WAITING 21
+AIRexploit status (nothing is changed)
+  data folder      : C:\Users\runneradmin\AppData\Local\airexploit-local (19.2 GB free)
+  Hub (port 5100)   : UP pid 6216 started 2026-11-29T23:33:18
+  Ollama           : UP, 2 model(s)
+  laptop agent     : not running
+  last start       : 2026-11-29T23:33:38  result=OK  steps ok/warn/fail = {'OK': 29, 'WARN': 2, 'FAIL': 0, 'INFO': 3, 'SKIP': 2}  log C:\Users\runneradmin\AppData\Local\airexploit-local\logs\startup-20261129-233255.log
+  health           : ok
+exit=0 

@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["action"],
+  "properties": {
+    "action": {"type": "string", "enum": ["run", "hold"]},
+    "args": {"type": "object", "additionalProperties": true}
+  },
+  "additionalProperties": false
+}

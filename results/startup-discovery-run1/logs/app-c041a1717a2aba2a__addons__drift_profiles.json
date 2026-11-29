@@ -1,0 +1,13 @@
+{
+  "default": "weak",
+  "profiles": {
+    "weak":     {"max_calls_per_turn": 4,  "repeat_limit": 1, "max_flags": 2, "confirm": "write", "ctx_floor": 8192,  "temperature": 0.1},
+    "standard": {"max_calls_per_turn": 6,  "repeat_limit": 2, "max_flags": 3, "confirm": "none",  "ctx_floor": 8192,  "temperature": 0.2},
+    "strong":   {"max_calls_per_turn": 12, "repeat_limit": 3, "max_flags": 4, "confirm": "none",  "ctx_floor": 16384, "temperature": 0.3}
+  },
+  "match": [
+    {"pattern": "(?<![0-9.])(32|72|110)b\\b|opus|sonnet|gpt-?4", "profile": "strong"},
+    {"pattern": "(?<![0-9.])(14|20|27)b\\b", "profile": "standard"},
+    {"pattern": "(?<![0-9.])(0\\.5|1\\.5|3|7|8)b\\b", "profile": "weak"}
+  ]
+}

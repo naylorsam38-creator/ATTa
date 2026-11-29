@@ -1,0 +1,120 @@
+{
+ "id": "research-report",
+ "label": "Research / report",
+ "kind": "non_ui",
+ "description": "A written finding with sources. No code: checks are about the file, its sections and its citations, plus an independent judge.",
+ "guidance": "State the exact question and the sections the report must have. Make citations checkable: regex for links, file_exists for the saved report, a judge that must quote the claim and its source. Mark uncertain findings as required text. Allowed files = the one output folder.",
+ "skeleton": {
+  "title": "TODO question",
+  "kind": "non_ui",
+  "goal": "TODO: the question to answer, who it is for and what decision it informs.",
+  "scope": [
+   "TODO sections"
+  ],
+  "out_of_scope": [
+   "Opinions without a source",
+   "Changing any system"
+  ],
+  "inputs_needed": [],
+  "screens": [],
+  "routes": [],
+  "journeys": [],
+  "checks": [
+   {
+    "id": "A1",
+    "type": "file_exists",
+    "title": "The report file exists",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "reports/TODO/report.md"
+    }
+   },
+   {
+    "id": "A2",
+    "type": "regex",
+    "title": "The report has the required sections",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "reports/TODO/report.md",
+     "pattern": "(?m)^## (Question|Findings|Uncertain|Sources)$",
+     "min_matches": 4
+    }
+   },
+   {
+    "id": "A3",
+    "type": "regex",
+    "title": "At least five sources are linked",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "path": "reports/TODO/report.md",
+     "pattern": "https?://[^\\s)]+",
+     "min_matches": 5
+    }
+   },
+   {
+    "id": "A4",
+    "type": "model_judge",
+    "title": "Each key claim is supported by the source it cites",
+    "slice": "L1",
+    "covers": [],
+    "blocking": true,
+    "spec": {
+     "rubric": "Pick the five most important claims in report.md. Pass only if for each one the cited source (as quoted in the evidence) says what the report says. Quote claim and source for every one; say uncertain if a source text is not in the evidence.",
+     "files": [
+      "reports/TODO/report.md"
+     ]
+    }
+   },
+   {
+    "id": "A5",
+    "type": "manual",
+    "title": "The owner agrees the answer is usable",
+    "slice": "L1",
+    "covers": [],
+    "blocking": false,
+    "spec": {
+     "instruction": "TODO: read the Findings section and tick only if it answers the question in the goal."
+    }
+   }
+  ],
+  "slices": [
+   {
+    "id": "L1",
+    "title": "The report",
+    "goal": "TODO: research and write the report.",
+    "owner_agent": "research",
+    "depends_on": [],
+    "path": {
+     "screen": "",
+     "journey": "",
+     "route": "",
+     "uses": "",
+     "data": ""
+    },
+    "allowed_files": [
+     "reports/TODO/**"
+    ],
+    "check_ids": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5"
+    ],
+    "creates_routes": [],
+    "max_repair": 2,
+    "budget": {
+     "steps": 20,
+     "cost_usd": 2.0,
+     "time_s": 7200
+    }
+   }
+  ]
+ }
+}

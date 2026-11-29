@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "action": {"type": "string", "enum": ["set_limit", "record", "check_budget", "summary", "get_limit"]},
+    "args": {"type": "object"}
+  },
+  "required": ["action"],
+  "additionalProperties": false
+}
