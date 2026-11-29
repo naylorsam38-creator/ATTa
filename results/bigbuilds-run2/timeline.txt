@@ -1,0 +1,7 @@
+23:44:02 hub reachable status=200
+23:44:04 slots before: 200 {"slots": {"planner": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}, "coder": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}, "tester": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}}, "loaded_models": ["llama3.2:3b", "qwen2.5-coder:7b"], "why_none": ""}
+23:44:06 slot planner -> qwen2.5-coder:7b : 403 null
+23:44:08 slot coder -> qwen2.5-coder:7b : 403 null
+23:44:11 slot tester -> llama3.2:3b : 403 null
+23:44:13 slots after: {"slots": {"planner": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}, "coder": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}, "tester": {"model": null, "status": "Not connected yet", "note": "Pick a loaded model to connect this slot."}}, "loaded_models": ["llama3.2:3b", "qwen2.5-coder:7b"], "why_none": ""}
+23:44:15 run rn-e87a3feeb0 state=None slices=[] stuck=False
