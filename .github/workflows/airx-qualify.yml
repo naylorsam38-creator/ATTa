@@ -1,0 +1,94 @@
+name: airx-qualify
+
+# Native Windows qualification of AIRexploit (checkpoint branch). Real Ollama, real Qwen + Llama,
+# real START.bat. Logs are pushed to branch airx-results so they can be read. No secrets are used.
+
+on:
+  push:
+    branches: [airx-qualify]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: airx-qualify
+  cancel-in-progress: true
+
+env:
+  AIRX_APPROVE_INSTALL: '1'
+  OLLAMA_MAX_LOADED_MODELS: '1'
+  OLLAMA_KEEP_ALIVE: '30m'
+
+jobs:
+  startup-discovery:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: airexploit-checkpoint
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resource snapshot
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          $os = Get-CimInstance Win32_OperatingSystem
+          "RAM_free_GB=$([math]::Round($os.FreePhysicalMemory/1MB,1)) disk_free_GB=$([math]::Round((Get-PSDrive C).Free/1GB,1)) cpus=$env:NUMBER_OF_PROCESSORS" | Tee-Object out/00-resources.txt
+      - name: Install Ollama and pull real Qwen and Llama models
+        shell: pwsh
+        run: |
+          choco install ollama -y --no-progress | Out-Null
+          $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+          Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
+          for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
+          & $exe pull qwen2.5-coder:7b
+          & $exe pull llama3.2:3b
+          & $exe list | Tee-Object out/01-ollama-list.txt
+      - name: Hub launcher - model discovery (real START.bat)
+        shell: cmd
+        continue-on-error: true
+        run: |
+          cd airexploit\hub-source\AIRexploit
+          call START.bat --ollama --yes --no-browser --no-agent --json > ..\..\..\out\02-hub-start.txt 2>&1
+          echo exit=%ERRORLEVEL% >> ..\..\..\out\02-hub-start.txt
+      - name: Hub status with wiring proof
+        shell: cmd
+        continue-on-error: true
+        run: |
+          cd airexploit\hub-source\AIRexploit
+          call START.bat --status --full > ..\..\..\out\03-status-full.txt 2>&1
+          echo exit=%ERRORLEVEL% >> ..\..\..\out\03-status-full.txt
+      - name: App launcher (root START.bat, adopts the running Hub)
+        shell: cmd
+        continue-on-error: true
+        run: |
+          cd airexploit\hub-source
+          call START.bat --no-browser > ..\..\out\04-app-start.txt 2>&1
+          echo exit=%ERRORLEVEL% >> ..\..\out\04-app-start.txt
+      - name: Collect logs
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out/logs | Out-Null
+          $d = "$env:LOCALAPPDATA\airexploit-local"
+          if (Test-Path $d) { Get-ChildItem $d -Recurse -Include *.log,*.txt,*.json -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 2MB -and $_.Name -notmatch 'owner|secret|token|key' } | ForEach-Object { Copy-Item $_.FullName ("out/logs/" + $_.FullName.Substring($d.Length).TrimStart('\').Replace('\','__')) } }
+          $r = "airexploit\hub-source\.airx-run"
+          if (Test-Path $r) { Get-ChildItem $r -Filter *.log -ErrorAction SilentlyContinue | Copy-Item -Destination out/logs }
+          Get-ChildItem out -Recurse -File | ForEach-Object { $_.FullName.Substring((Get-Location).Path.Length) + "  " + $_.Length } | Out-File out/INDEX.txt
+      - name: Publish results to branch airx-results
+        if: always()
+        shell: bash
+        run: |
+          D=results/startup-discovery-run${{ github.run_number }}
+          git config user.name airx-ci; git config user.email airx-ci@users.noreply.github.com
+          git fetch origin airx-results 2>/dev/null && git checkout airx-results || git checkout --orphan airx-results
+          git rm -rfq . 2>/dev/null || true
+          mkdir -p "$D"; cp -r out/. "$D"/ 2>/dev/null || true
+          git add "$D"; git commit -qm "results: startup-discovery run ${{ github.run_number }}" || true
+          git push origin HEAD:airx-results
