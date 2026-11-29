@@ -68,8 +68,8 @@ jobs:
           ping -n 6 127.0.0.1 >nul
           set D=%LOCALAPPDATA%\airexploit-local\data
           del /q "%D%\bbplan.db" "%D%\bbplan.db-wal" "%D%\bbplan.db-shm" 2>nul
-          copy /y ..\..\..\checkpoint\data\bbplan.db "%D%\bbplan.db"
-          xcopy /e /i /y ..\..\..\checkpoint\data\bbplan "%D%\bbplan"
+          copy /y ..\..\checkpoint\data\bbplan.db "%D%\bbplan.db" || exit /b 1
+          xcopy /e /i /y ..\..\checkpoint\data\bbplan "%D%\bbplan" || exit /b 1
       - name: Restart Hub with the Hub's own local coder
         shell: cmd
         continue-on-error: true

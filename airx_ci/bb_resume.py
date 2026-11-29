@@ -6,7 +6,7 @@ rid, fid, out, budget = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), int
 out.mkdir(parents=True, exist_ok=True)
 home = pathlib.Path(os.environ["LOCALAPPDATA"]) / "airexploit-local"
 cfg = dict(l.split("=", 1) for l in (home / "owner.txt").read_text().splitlines() if "=" in l and not l.startswith("#"))
-H = {"Authorization": "Basic " + base64.b64encode(("owner:" + cfg["PASSWORD"]).encode()).decode(), "X-Panel-Key": cfg["PANEL_KEY"], "Content-Type": "application/json"}
+H = {"Authorization": "Basic " + base64.b64encode(("owner:" + cfg["PASSWORD"]).encode()).decode(), "X-Panel-Key": cfg["PANEL_KEY"], "Origin": "http://localhost:5100", "Content-Type": "application/json"}
 BASE = "http://localhost:5100"
 log = open(out / "timeline.txt", "a", encoding="utf-8")
 def say(m):
@@ -27,6 +27,9 @@ for _ in range(60):
     if st: break
     time.sleep(2)
 say("hub reachable status=%s" % st)
+st0, rv0 = api("GET", "/panel/bbplan/runs/" + rid)
+if st0 != 200:
+    say("ABORT: run %s not found in the restored database (status %s %s)" % (rid, st0, json.dumps(rv0)[:200])); publish("bigbuilds abort"); sys.exit(2)
 st, slots = api("GET", "/panel/bbplan/slots"); say("slots before: %s %s" % (st, json.dumps(slots)[:600]))
 models = (slots or {}).get("loaded_models", [])
 pick = {"planner": next((m for m in models if "qwen" in m), None), "coder": next((m for m in models if "qwen" in m), None), "tester": next((m for m in models if "llama" in m), None)}
