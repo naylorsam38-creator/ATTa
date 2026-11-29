@@ -1,0 +1,93 @@
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-c041a1717a2aba2a\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_446c62779c6b42a18d9d", "level": "info", "module": "cost_budget", "ts": 1795995781.283}
+{"attempt": 1, "event": "job_started", "job_id": "job_295259e205cc49f88f64", "level": "info", "module": "model_gateway", "ts": 1795995782.607}
+{"attempt": 1, "event": "job_started", "job_id": "job_68e1ac0e47a44d2bb10f", "level": "info", "module": "model_gateway", "ts": 1795995783.16}
+{"attempt": 1, "event": "job_started", "job_id": "job_436ecc0148e54ea89c83", "level": "info", "module": "model_gateway", "ts": 1795995783.315}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-c041a1717a2aba2a\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_5cb686215c6b4cef8efa", "level": "info", "module": "audit_observability", "ts": 1795995783.825}
+{"attempt": 1, "event": "job_started", "job_id": "job_e3cc53e1d8c340399ea4", "level": "info", "module": "audit_observability", "ts": 1795995784.338}
+{"attempt": 1, "event": "job_started", "job_id": "job_1f8bd219289e42949001", "level": "info", "module": "audit_observability", "ts": 1795995784.406}
+{"attempt": 1, "event": "job_started", "job_id": "job_7bc0c1ef0cde4b2a8952", "level": "info", "module": "remote_desktop", "ts": 1795995785.994}
+INFO:     Started server process [1324]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-29T23:42:55 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_fa52169c2cc549b28757", "level": "info", "module": "model_gateway", "ts": 1795995795.673}
+{"attempt": 1, "event": "job_started", "job_id": "job_664654ad67fb467bb738", "level": "info", "module": "model_invoke", "ts": 1795995795.849}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_9a892fbe870b43fbb09e", "level": "info", "module": "job_console", "ts": 1795995800.642}
+{"attempt": 1, "event": "job_started", "job_id": "job_2d7a5bb729414760999c", "level": "info", "module": "file_knowledge", "ts": 1795995812.821}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-c041a1717a2aba2a\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_6d5ae651a16446f58195", "level": "info", "module": "cost_budget", "ts": 1795995824.978}
+{"attempt": 1, "event": "job_started", "job_id": "job_204ea5e36b4e4f3c90d1", "level": "info", "module": "model_gateway", "ts": 1795995825.488}
+{"attempt": 1, "event": "job_started", "job_id": "job_ec9848f14c71456c8ef6", "level": "info", "module": "model_gateway", "ts": 1795995825.817}
+{"attempt": 1, "event": "job_started", "job_id": "job_52aae2b4383e48399d47", "level": "info", "module": "model_gateway", "ts": 1795995825.964}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-c041a1717a2aba2a\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_3248f8c5777045c986c6", "level": "info", "module": "audit_observability", "ts": 1795995826.78}
+{"attempt": 1, "event": "job_started", "job_id": "job_b8ae69eb7197434c8f6f", "level": "info", "module": "remote_desktop", "ts": 1795995827.302}
+{"attempt": 1, "event": "job_started", "job_id": "job_a1ef1bf9f08b47889ff0", "level": "info", "module": "audit_observability", "ts": 1795995827.347}
+INFO:     Started server process [7524]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-29T23:43:41 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_5cd9450f53234717b54d", "level": "info", "module": "model_gateway", "ts": 1795995835.988}
+{"attempt": 1, "event": "job_started", "job_id": "job_55ae5ec8a78d4472abc0", "level": "info", "module": "model_invoke", "ts": 1795995836.161}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_a58b487fd9e447e9b6d1", "level": "info", "module": "job_console", "ts": 1795995845.333}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_ea2f5157a927464bbdb4", "level": "info", "module": "file_knowledge", "ts": 1795995855.666}
+{"attempt": 1, "event": "job_started", "job_id": "job_5a026d74410840fb853f", "level": "info", "module": "file_knowledge", "ts": 1795995885.804}
+{"attempt": 1, "event": "job_started", "job_id": "job_0be086dd91094d99a770", "level": "info", "module": "file_knowledge", "ts": 1795995915.855}
+{"attempt": 1, "event": "job_started", "job_id": "job_cbb92b8451bc410e94bc", "level": "info", "module": "file_knowledge", "ts": 1795995947.802}
+{"attempt": 1, "event": "job_started", "job_id": "job_853c40ab65d34dafb8bb", "level": "info", "module": "file_knowledge", "ts": 1795995980.98}
+{"attempt": 1, "event": "job_started", "job_id": "job_4a6d283d7d024b2f89e9", "level": "info", "module": "file_knowledge", "ts": 1795996011.294}
+{"attempt": 1, "event": "job_started", "job_id": "job_4194d31eca724921b122", "level": "info", "module": "file_knowledge", "ts": 1795996041.442}
+{"attempt": 1, "event": "job_started", "job_id": "job_460f96d222ae41b5964e", "level": "info", "module": "file_knowledge", "ts": 1795996071.532}
+{"attempt": 1, "event": "job_started", "job_id": "job_6d03b0b859804de882ab", "level": "info", "module": "file_knowledge", "ts": 1795996101.657}
+{"attempt": 1, "event": "job_started", "job_id": "job_98485e500fe24f778ed7", "level": "info", "module": "file_knowledge", "ts": 1795996131.76}
+{"attempt": 1, "event": "job_started", "job_id": "job_d07b608e0a464060b668", "level": "info", "module": "job_console", "ts": 1795996146.627}
+{"attempt": 1, "event": "job_started", "job_id": "job_0b2be8a7d2ed4b16b8e8", "level": "info", "module": "file_knowledge", "ts": 1795996161.884}
+{"attempt": 1, "event": "job_started", "job_id": "job_60fcd22a0b9f4b4197dc", "level": "info", "module": "file_knowledge", "ts": 1795996191.993}
+{"attempt": 1, "event": "job_started", "job_id": "job_06ef316afb9e490da8a0", "level": "info", "module": "file_knowledge", "ts": 1795996222.148}
+{"attempt": 1, "event": "job_started", "job_id": "job_6c907a4607104af4b574", "level": "info", "module": "file_knowledge", "ts": 1795996252.247}
+{"attempt": 1, "event": "job_started", "job_id": "job_e4fbadda8649476896fe", "level": "info", "module": "file_knowledge", "ts": 1795996282.387}
+{"attempt": 1, "event": "job_started", "job_id": "job_f2bcd99e09a045c0ad10", "level": "info", "module": "file_knowledge", "ts": 1795996312.49}
+{"attempt": 1, "event": "job_started", "job_id": "job_db281958a8304e4fab18", "level": "info", "module": "file_knowledge", "ts": 1795996342.54}
+{"attempt": 1, "event": "job_started", "job_id": "job_2bad26eada6040d68de2", "level": "info", "module": "file_knowledge", "ts": 1795996372.59}
+{"attempt": 1, "event": "job_started", "job_id": "job_2882c0009c204de7af03", "level": "info", "module": "file_knowledge", "ts": 1795996402.729}
+{"attempt": 1, "event": "job_started", "job_id": "job_0a2d6a4b0a164846ad02", "level": "info", "module": "file_knowledge", "ts": 1795996432.856}
+{"attempt": 1, "event": "job_started", "job_id": "job_b119945d3fec4f548fd6", "level": "info", "module": "job_console", "ts": 1795996446.912}
+{"attempt": 1, "event": "job_started", "job_id": "job_5c71d7179c3143c69b33", "level": "info", "module": "file_knowledge", "ts": 1795996462.967}
+{"attempt": 1, "event": "job_started", "job_id": "job_fbd8b27985e44c9989c5", "level": "info", "module": "file_knowledge", "ts": 1795996493.067}
+{"attempt": 1, "event": "job_started", "job_id": "job_272b366aa6d44210892b", "level": "info", "module": "file_knowledge", "ts": 1795996523.179}
+{"attempt": 1, "event": "job_started", "job_id": "job_9cf42c8d29cc4223972c", "level": "info", "module": "file_knowledge", "ts": 1795996553.328}
+{"attempt": 1, "event": "job_started", "job_id": "job_5d9b5458c58d4294af22", "level": "info", "module": "file_knowledge", "ts": 1795996583.477}
+{"attempt": 1, "event": "job_started", "job_id": "job_83d363e32b984a7a9060", "level": "info", "module": "file_knowledge", "ts": 1795996613.57}
+{"attempt": 1, "event": "job_started", "job_id": "job_7d4cfec9236a49cdb287", "level": "info", "module": "file_knowledge", "ts": 1795996643.685}
