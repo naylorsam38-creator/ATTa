@@ -42,7 +42,7 @@ jobs:
           "cores=$cores"       | Out-File $env:GITHUB_OUTPUT -Append
           "free_disk_gb=$disk" | Out-File $env:GITHUB_OUTPUT -Append
           "model=$model"       | Out-File $env:GITHUB_OUTPUT -Append
-          $os.Caption | Out-String
+          Write-Host "::notice title=RUNNER::OS=$($os.Caption) RAM_GB=$ram FREE_RAM_GB=$free CPUS=$cores FREE_DISK_GB=$disk GPU=$gpu MODEL=$model"
           @"
           ## Runner measurement
           | Item | Value |
@@ -60,35 +60,32 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
-      - name: Install Ollama
-        shell: pwsh
-        run: |
-          choco install ollama -y --no-progress
-          $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')
-          Start-Process ollama -ArgumentList 'serve' -WindowStyle Hidden
-          for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
-      - name: Pull and time chosen model
+      - name: Install Ollama, pull and time chosen model
         shell: pwsh
         env:
           MODEL: ${{ needs.measure.outputs.model }}
         run: |
-          ollama pull $env:MODEL
-          $body = @{ model=$env:MODEL; prompt='Write a JavaScript function that reverses a string.'; stream=$false } | ConvertTo-Json
-          $sw = [Diagnostics.Stopwatch]::StartNew()
-          $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 900
-          $sw.Stop()
-          $tps = [math]::Round($r.eval_count / ($r.eval_duration/1e9), 2)
-          $peak = [math]::Round((Get-Process ollama* | Measure-Object WorkingSet64 -Sum).Sum/1GB,2)
-          @"
-          ## Inference ($env:MODEL)
-          | Item | Value |
-          |---|---|
-          | Tokens | $($r.eval_count) |
-          | Tokens/sec | $tps |
-          | Wall seconds | $([math]::Round($sw.Elapsed.TotalSeconds,1)) |
-          | Ollama RAM (GB) | $peak |
-          "@ | Out-File $env:GITHUB_STEP_SUMMARY -Append
-          if (-not $r.response) { throw 'Model returned no output' }
+          try {
+            choco install ollama -y --no-progress
+            $exe = (Get-ChildItem "$env:LOCALAPPDATA\\Programs\\Ollama\\ollama.exe","C:\\Program Files\\Ollama\\ollama.exe","C:\\ProgramData\\chocolatey\\bin\\ollama.exe" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+            if (-not $exe) { $exe = (Get-Command ollama -ErrorAction SilentlyContinue).Source }
+            if (-not $exe) { throw "ollama.exe not found after install" }
+            Write-Host "::notice title=OLLAMA::exe=$exe"
+            Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
+            for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
+            & $exe pull $env:MODEL
+            if ($LASTEXITCODE -ne 0) { throw "ollama pull failed code $LASTEXITCODE" }
+            $body = @{ model=$env:MODEL; prompt='Write a JavaScript function that reverses a string.'; stream=$false } | ConvertTo-Json
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $body -ContentType 'application/json' -TimeoutSec 1200
+            $sw.Stop()
+            $tps = [math]::Round($r.eval_count / ($r.eval_duration/1e9), 2)
+            Write-Host "::notice title=INFERENCE::model=$($env:MODEL) tokens=$($r.eval_count) tok_per_sec=$tps wall_s=$([math]::Round($sw.Elapsed.TotalSeconds,1))"
+            if (-not $r.response) { throw 'Model returned no output' }
+          } catch {
+            Write-Host "::error title=INFERENCE_FAIL::$($_.Exception.Message)"
+            throw
+          }
 
   browser:
     needs: measure
