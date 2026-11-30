@@ -1,6 +1,6 @@
 // Full crawl: starting from the running app (after START.bat), sign in, visit every screen, and click/fill/select every control. One numbered screenshot per action.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const BASE = process.env.AIRX_BASE || 'http://localhost:5100', OUT = process.env.CRAWL_OUT || 'out\\crawl'; const PFX = process.env.CRAWL_PREFIX || 'S00'; fs.mkdirSync(OUT, { recursive: true });
+const BASE = process.env.AIRX_BASE || 'http://localhost:5100', OUT = process.env.CRAWL_OUT || 'out\\crawl'; const PFX = process.env.CRAWL_PREFIX || 'S00'; const NAV = process.env.CRAWL_NAV || ''; fs.mkdirSync(OUT, { recursive: true });
 const pwd = fs.readFileSync(process.env.LOCALAPPDATA + '\\airexploit-local\\owner.txt', 'utf8').split(/\r?\n/).find(l => l.startsWith('PASSWORD=')).slice(9);
 const SEL = 'button, a[href], [role=button], [role=tab], [role=menuitem], [role=switch], summary, select, textarea, input:not([type=hidden]), [data-ctl]';
 let curH = null; const only = process.argv.slice(2); const rows = []; let n = 0, errs = [], bad5 = [], cons = [];
@@ -35,6 +35,7 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
       const txt = ((e.innerText || e.getAttribute('aria-label') || e.title || e.placeholder || e.value || '') + '').trim().replace(/\s+/g, ' ').slice(0, 40);
       e.setAttribute('data-crawl-id', String(i)); const sig = e.tagName + '|' + (e.type || '') + '|' + (e.getAttribute('data-ctl') || '') + '|' + txt + '|' + (e.getAttribute('placeholder') || ''); seen[sig] = (seen[sig] || 0) + 1; out.push({ sig, occ: seen[sig], i, tag: e.tagName, type: e.type || '', ctl: e.getAttribute('data-ctl') || '', txt, href: e.getAttribute('href') || '', outside, target: e.getAttribute('target') || '', dis: !!e.disabled, ce: !!e.isContentEditable && e.tagName !== 'INPUT' && e.tagName !== 'TEXTAREA' }); }); return out; }, [SEL, scope]); };
   async function goScreen(href) { await pg.goto(BASE + '/', { waitUntil: 'load' }).catch(() => {}); await sleep(1800); const s = pg.getByRole('button', { name: 'Skip' }); if (await s.count()) await s.first().click().catch(() => {});
+    if (NAV) { const nb = pg.locator('aside button, nav button, aside a, nav a').filter({ hasText: NAV }).first(); await nb.click({ timeout: 8000 }).catch(() => {}); await sleep(2200); }
     if (href !== '/') { await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); await sleep(300); const a = pg.locator('nav a[href="' + href + '"]').first(); await a.click({ timeout: 8000 }).catch(() => {}); await sleep(2200); } }
   async function act(screen, d0, idx) { let d = d0; await pg.evaluate(() => document.querySelectorAll('details').forEach(x => { x.open = true; })); let cur = await list('main'); let mm = cur.find(x => x.sig === d.sig && x.occ === d.occ); if (!mm && curH) { await goScreen(curH); cur = await list('main'); mm = cur.find(x => x.sig === d.sig && x.occ === d.occ); } if (!mm) { await rec(screen, (d.ctl || d.txt || d.tag + d.type) + '', false, 'control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)'); return false; } const el = pg.locator('[data-crawl-id="' + (mm ? mm.i : d.i) + '"]').first(); if (mm) d = mm; const label = (d.ctl || d.txt || d.tag + d.type) + '';
     const before = await pg.evaluate(() => document.body.innerText.length + '|' + location.href); const e0 = errs.length, f0 = bad5.length;
@@ -57,13 +58,13 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
   await login(); const home = BASE + '/';
   // screens from the sidebar
   await goScreen('/'); await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); const hrefs = await pg.evaluate(() => [...new Set([...document.querySelectorAll('aside a[href], nav a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('/')))]);
-  if (process.env.CRAWL_LIST) { console.log('SCREENLIST ' + JSON.stringify(['/'].concat(hrefs.filter(h => h !== '/')))); await b.close(); process.exit(0); }
+  if (process.env.CRAWL_LIST) { const navs = await pg.evaluate(() => [...new Set([...document.querySelectorAll('aside button, nav button, aside a, nav a')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).map(e => (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)).filter(t => t && t.length > 1))]); console.log('NAVLIST ' + JSON.stringify(navs)); console.log('SCREENLIST ' + JSON.stringify(['/'].concat(hrefs.filter(h => h !== '/')))); await b.close(); process.exit(0); }
   console.log('SCREENS ' + hrefs.length + ': ' + hrefs.join(' '));
   const screens = ['/'].concat(hrefs.filter(h => h !== '/'));
   for (const h of screens) { if (only.length && !only.includes(h)) continue; const name = h === '/' ? 'chat' : h.replace(/^\//, '');
     await goScreen(h); const body = await pg.evaluate(() => document.body.innerText.trim().length);
     await rec(name, 'screen loads', body > 40 && !/Something went wrong|Cannot GET|Application error/i.test(await pg.evaluate(() => document.body.innerText)), 'text length ' + body);
-    curH = h; const els = await list('main'); const mine = els.filter(d => (h === '/' ? true : !d.outside)); const aside = h === '/' ? els : [];
+    curH = h; const els = await list('main'); const mine = els.filter(d => ((h === '/' && !NAV) ? true : !d.outside)); const aside = h === '/' ? els : [];
     const LASTRE = /\|(Close the menu|Collapse or open the menu|Close sidebar)\|/i; const todo0 = mine.filter(d => !(d.tag === 'A' && d.href && d.href.startsWith('/') && els.some(x => x.outside && x.href === d.href)));
     const todo = todo0.filter(d => !LASTRE.test(d.sig || '')).concat(todo0.filter(d => LASTRE.test(d.sig || '')));
     console.log('CONTROLS on ' + name + ': ' + todo.length);

@@ -87,6 +87,20 @@ jobs:
             node crawl.cjs $s 2>&1 | Tee-Object -FilePath "../out/crawl-$tag.txt" | Select-Object -Last 3
             python ../ci/airx_ci/publish.py ../out ui-run${{ github.run_number }} "ui crawl $tag $s"
           }
+          # every sidebar page of the Desk (single-page app: pages open from sidebar buttons)
+          $navLine = Get-Content ../out/03-list-raw.txt | Select-String 'NAVLIST' | Select-Object -First 1
+          $navs = ($navLine.ToString() -replace '^.*NAVLIST ','') | ConvertFrom-Json
+          "sidebar pages: $($navs -join ' | ')" | Tee-Object ../out/03-navs.txt
+          $j = 0
+          foreach ($nv in $navs) {
+            $j++
+            $tag = 'N{0:d2}' -f $j
+            $env:CRAWL_PREFIX = $tag; $env:CRAWL_NAV = $nv
+            $env:CRAWL_OUT = "../out/crawl/$tag"
+            node crawl.cjs / 2>&1 | Tee-Object -FilePath "../out/crawl-$tag.txt" | Select-Object -Last 2
+            python ../ci/airx_ci/publish.py ../out ui-run${{ github.run_number }} "ui crawl $tag $nv"
+          }
+          Remove-Item Env:CRAWL_NAV -ErrorAction SilentlyContinue
       - name: Publish final evidence
         if: always()
         shell: pwsh
