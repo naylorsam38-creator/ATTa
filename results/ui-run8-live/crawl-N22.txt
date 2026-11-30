@@ -5,3 +5,26 @@ CONTROLS on chat: 38
 N22-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
 N22-0003 PASS [chat] Day planner -- screen reacted
 N22-0004 PASS [chat] Calendar -- screen reacted
+N22-0005 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+N22-0006 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+N22-0007 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+N22-0008 PASS [chat] Summarise a document -- screen reacted
+N22-0009 PASS [chat] Explain something -- screen reacted
+N22-0010 PASS [chat] Plan my day -- screen reacted
+N22-0011 PASS [chat] Draft an email -- screen reacted
+N22-0012 PASS [chat] Research -- no visible change
+N22-0013 PASS [chat] Cowork -- no visible change
+N22-0014 PASS [chat] Code -- no visible change
+N22-0015 PASS [chat] Big Builds -- no visible change
+N22-0016 PASS [chat] Projects -- no visible change
+N22-0017 PASS [chat] Improve -- no visible change
+N22-0018 PASS [chat] Routing: Auto -- screen reacted
+N22-0019 PASS [chat] No project -- single option
+N22-0020 PASS [chat] Voice --  (waited 6s for the Hub/model)
+N22-0021 PASS [chat] Private -- screen reacted
+N22-0022 PASS [chat] Message -- screen reacted
+N22-0023 PASS [chat] More tools for this message -- screen reacted
+N22-0024 PASS [chat] Attach files -- no visible change
+N22-0025 PASS [chat] Open the script panel -- screen reacted
+N22-0026 PASS [chat] Dictate: speak and the text goes in the  -- screen reacted
+N22-0027 PASS [chat] Record audio to Files -- screen reacted
