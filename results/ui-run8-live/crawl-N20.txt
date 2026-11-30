@@ -33,3 +33,12 @@ N20-0029 PASS [chat] Model -- screen reacted
 N20-0030 PASS [chat] Tools -- screen reacted
 N20-0031 PASS [chat] Send -- no visible change
 N20-0032 PASS [chat] Choose an agent --  (waited 6s for the Hub/model)
+N20-0033 PASS [chat] Laptop -- screen reacted
+N20-0034 PASS [chat] Phone -- screen reacted
+N20-0035 PASS [chat] WhatsApp -- screen reacted
+N20-0036 PASS [chat] Telegram -- screen reacted
+N20-0037 PASS [chat] Facebook -- screen reacted
+N20-0038 PASS [chat] ✦ -- screen reacted
+N20-0039 PASS [chat] Collapse or open the menu -- screen reacted
+N20-0040 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 40 / 40  pageerrors=0 server5xx=0 consoleErrors=14
