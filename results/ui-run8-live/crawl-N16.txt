@@ -12,3 +12,5 @@ N16-0008 PASS [chat] Telegram -- screen reacted
 N16-0009 PASS [chat] Facebook -- screen reacted
 N16-0010 PASS [chat] ✦ -- screen reacted
 N16-0011 PASS [chat] Collapse or open the menu -- screen reacted
+N16-0012 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 12 / 12  pageerrors=0 server5xx=0 consoleErrors=14
