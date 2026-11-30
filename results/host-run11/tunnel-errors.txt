@@ -1,0 +1,2 @@
+localhost.run candidate https://app.lhr.life did not answer
+cloudflare candidate https://airport-funeral-complexity-zoning.trycloudflare.com did not answer
