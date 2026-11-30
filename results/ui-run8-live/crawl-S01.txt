@@ -1,0 +1,47 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 1 Behind the scenes Settings Dark Mode ? 1:33 AM Monday, 30 November 2026 2 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+S01-0001 PASS [chat] screen loads -- text length 1047
+CONTROLS on chat: 72
+S01-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+S01-0003 PASS [chat] command desk. --  (waited 5s for the Hub/model)
+S01-0004 PASS [chat] Personal (default) -- single option
+S01-0005 PASS [chat] New workspace -- screen reacted
+S01-0006 PASS [chat] New chat -- no visible change
+S01-0007 PASS [chat] Search your chats -- screen reacted
+S01-0008 PASS [chat] Tasks -- screen reacted
+S01-0009 PASS [chat] Projects -- screen reacted
+S01-0010 PASS [chat] Project context -- screen reacted
+S01-0011 PASS [chat] Files -- screen reacted
+S01-0012 PASS [chat] Artifacts -- screen reacted
+S01-0013 PASS [chat] Documents -- screen reacted
+S01-0014 PASS [chat] Spreadsheets -- screen reacted
+S01-0015 PASS [chat] Presentations -- screen reacted
+S01-0016 PASS [chat] GPU -- screen reacted
+S01-0017 PASS [chat] Approvals -- screen reacted
+S01-0018 PASS [chat] Research Not connected yet -- screen reacted
+S01-0019 PASS [chat] Memory -- screen reacted
+S01-0020 PASS [chat] Notifications 1 -- screen reacted
+S01-0021 PASS [chat] Behind the scenes -- screen reacted
+S01-0022 PASS [chat] Settings -- screen reacted
+S01-0023 PASS [chat] Dark Mode -- screen reacted
+S01-0024 PASS [chat] ? -- screen reacted
+S01-0025 PASS [chat] 2 new notifications -- screen reacted
+S01-0026 PASS [chat] Devices -- screen reacted
+S01-0027 PASS [chat] Big builds -- screen reacted
+S01-0028 PASS [chat] Automation -- screen reacted
+S01-0029 PASS [chat] Scripts -- screen reacted
+S01-0030 PASS [chat] Stop -- screen reacted
+S01-0031 PASS [chat] Notifications -- screen reacted
+S01-0032 PASS [chat] CHAT -- no visible change
+S01-0033 PASS [chat] BIG BUILDS -- screen reacted
+S01-0034 PASS [chat] LIVE IMPROVEMENT -- screen reacted
+S01-0035 PASS [chat] Execution settings -- screen reacted
+S01-0036 PASS [chat] Day planner -- screen reacted
+S01-0037 PASS [chat] Calendar -- screen reacted
+S01-0038 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+S01-0039 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+S01-0040 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+S01-0041 PASS [chat] Summarise a document -- screen reacted
+S01-0042 PASS [chat] Explain something -- screen reacted
+S01-0043 PASS [chat] Plan my day -- screen reacted
+S01-0044 PASS [chat] Draft an email -- screen reacted
