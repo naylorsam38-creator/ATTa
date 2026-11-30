@@ -31,3 +31,14 @@ N15-0027 PASS [chat] Record audio to Files -- screen reacted
 N15-0028 PASS [chat] Record screen video to Files -- screen reacted
 N15-0029 PASS [chat] Model -- screen reacted
 N15-0030 PASS [chat] Tools -- screen reacted
+N15-0031 PASS [chat] Send -- no visible change
+N15-0032 PASS [chat] Choose an agent -- screen reacted
+N15-0033 PASS [chat] Laptop -- screen reacted
+N15-0034 PASS [chat] Phone -- screen reacted
+N15-0035 PASS [chat] WhatsApp -- screen reacted
+N15-0036 PASS [chat] Telegram -- screen reacted
+N15-0037 PASS [chat] Facebook -- screen reacted
+N15-0038 PASS [chat] ✦ -- screen reacted
+N15-0039 PASS [chat] Collapse or open the menu -- screen reacted
+N15-0040 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 40 / 40  pageerrors=0 server5xx=0 consoleErrors=14
