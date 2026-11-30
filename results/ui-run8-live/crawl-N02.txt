@@ -23,3 +23,20 @@ N02-0019 PASS [chat] No project -- single option
 N02-0020 PASS [chat] Voice --  (waited 6s for the Hub/model)
 N02-0021 PASS [chat] Private -- screen reacted
 N02-0022 PASS [chat] Message -- screen reacted
+N02-0023 PASS [chat] More tools for this message -- screen reacted
+N02-0024 PASS [chat] Attach files -- no visible change
+N02-0025 PASS [chat] Open the script panel --  (waited 6s for the Hub/model)
+N02-0026 PASS [chat] Dictate: speak and the text goes in the  -- screen reacted
+N02-0027 PASS [chat] Record audio to Files -- screen reacted
+N02-0028 PASS [chat] Record screen video to Files -- screen reacted
+N02-0029 PASS [chat] Model -- screen reacted
+N02-0030 PASS [chat] Tools -- screen reacted
+N02-0031 PASS [chat] Send -- no visible change
+N02-0032 PASS [chat] Choose an agent -- screen reacted
+N02-0033 PASS [chat] Laptop -- screen reacted
+N02-0034 PASS [chat] Phone -- screen reacted
+N02-0035 PASS [chat] WhatsApp -- screen reacted
+N02-0036 PASS [chat] Telegram -- screen reacted
+N02-0037 PASS [chat] Facebook -- screen reacted
+N02-0038 PASS [chat] ✦ -- screen reacted
+N02-0039 PASS [chat] Collapse or open the menu -- screen reacted
