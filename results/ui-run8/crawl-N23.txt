@@ -1,0 +1,28 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 3:18 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N23-0001 PASS [chat] screen loads -- text length 1334
+CONTROLS on chat: 22
+N23-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N23-0003 PASS [chat] ← Back -- screen reacted
+N23-0004 PASS [chat] ⓘ -- screen reacted
+N23-0005 PASS [chat] Execution settings -- screen reacted
+N23-0006 PASS [chat] Code / feature improvement (isolated cop -- no visible change
+N23-0007 PASS [chat] Describe the improvement in your own wor -- no visible change
+N23-0008 PASS [chat] Attachments -- file picker present (not opened)
+N23-0009 PASS [chat] Optional: files you expect to change, co -- no visible change
+N23-0010 PASS [chat] your name (a person, not an agent) -- no visible change
+N23-0011 PASS [chat] Submit request -- screen reacted
+N23-0012 PASS [chat] Current values -- screen reacted
+N23-0013 PASS [chat] {"setting": "value"} — a JSON patch merg -- no visible change
+N23-0014 PASS [chat] Note -- no visible change
+N23-0015 PASS [chat] Apply change -- screen reacted
+N23-0016 PASS [chat] Roll back one version -- no visible change
+N23-0017 PASS [chat] Laptop -- screen reacted
+N23-0018 PASS [chat] Phone -- screen reacted
+N23-0019 PASS [chat] WhatsApp -- screen reacted
+N23-0020 PASS [chat] Telegram -- screen reacted
+N23-0021 PASS [chat] Facebook -- screen reacted
+N23-0022 PASS [chat] ✦ -- screen reacted
+N23-0023 PASS [chat] Collapse or open the menu -- screen reacted
+N23-0024 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 24 / 24  pageerrors=0 server5xx=0 consoleErrors=13
