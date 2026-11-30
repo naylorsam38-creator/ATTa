@@ -45,6 +45,7 @@ jobs:
         run: |
           choco install ollama -y --no-progress | Out-Null
           $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+          Get-Process -Name 'ollama*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 4   # choco's installer auto-starts a loopback-only server
           $env:OLLAMA_HOST = '0.0.0.0:11434'
           Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
           for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
@@ -67,7 +68,7 @@ jobs:
             for ($try=1; $try -le 4 -and -not $url; $try++) {
               Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force
               Remove-Item cf.log -ErrorAction SilentlyContinue
-              Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
+              Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--http-host-header','localhost:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
               for ($i=0; $i -lt 20 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
               Copy-Item cf.log "out/cloudflared-try$try.log" -ErrorAction SilentlyContinue
               if ($url -and -not (Test-Tunnel $url)) { "cloudflare candidate $url did not answer" | Out-File out/tunnel-errors.txt -Append; $url = $null }
