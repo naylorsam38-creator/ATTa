@@ -1,0 +1,109 @@
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-ebb4a2591d9dfd64\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_0ae8a6eeb53f43bfa321", "level": "info", "module": "cost_budget", "ts": 1796002888.278}
+{"attempt": 1, "event": "job_started", "job_id": "job_3c82716dea524e828c37", "level": "info", "module": "model_gateway", "ts": 1796002889.374}
+{"attempt": 1, "event": "job_started", "job_id": "job_f01d8c927da84a618373", "level": "info", "module": "model_gateway", "ts": 1796002889.842}
+{"attempt": 1, "event": "job_started", "job_id": "job_9f846ef87e5e459d85da", "level": "info", "module": "model_gateway", "ts": 1796002889.981}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-ebb4a2591d9dfd64\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_13d653aed95041668010", "level": "info", "module": "audit_observability", "ts": 1796002890.562}
+{"attempt": 1, "event": "job_started", "job_id": "job_ba0c4380e24f48b4b85a", "level": "info", "module": "remote_desktop", "ts": 1796002891.896}
+INFO:     Started server process [7280]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-30T01:41:24 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_1a30d9160c86431893bd", "level": "info", "module": "model_gateway", "ts": 1796002896.848}
+{"attempt": 1, "event": "job_started", "job_id": "job_4fc491bf80204a899cd9", "level": "info", "module": "model_invoke", "ts": 1796002896.92}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_f2dda8da87d94c04b05e", "level": "info", "module": "job_console", "ts": 1796002907.541}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-ebb4a2591d9dfd64\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_10e6f6d38e104653adb3", "level": "info", "module": "cost_budget", "ts": 1796002927.182}
+{"attempt": 1, "event": "job_started", "job_id": "job_7d069f33b19e47c9921f", "level": "info", "module": "model_gateway", "ts": 1796002927.406}
+{"attempt": 1, "event": "job_started", "job_id": "job_6df73513e93940b193b3", "level": "info", "module": "model_gateway", "ts": 1796002927.564}
+{"attempt": 1, "event": "job_started", "job_id": "job_696dc69c6a66428b9c1d", "level": "info", "module": "model_gateway", "ts": 1796002927.596}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-ebb4a2591d9dfd64\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_1de41352b3f14d559d12", "level": "info", "module": "remote_desktop", "ts": 1796002928.243}
+INFO:     Started server process [8456]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-30T01:42:05 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_f072799c4a68438381e4", "level": "info", "module": "model_gateway", "ts": 1796002932.331}
+{"attempt": 1, "event": "job_started", "job_id": "job_44981a4b633b4d6a9500", "level": "info", "module": "model_invoke", "ts": 1796002932.38}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_6d4bbb6f198d43eb86ee", "level": "info", "module": "job_console", "ts": 1796002946.838}
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_617b095b21fa490790c8", "level": "info", "module": "file_knowledge", "ts": 1796002957.457}
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_007f29e9096f4ddab4e8", "level": "info", "module": "file_knowledge", "ts": 1796002987.636}
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_4e5b2f7bfb174af9ab7d", "level": "info", "module": "file_knowledge", "ts": 1796003017.673}
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+{"attempt": 1, "event": "job_started", "job_id": "job_e0226506cefb4b6ca6d2", "level": "info", "module": "file_knowledge", "ts": 1796003047.724}
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"
+HTTP Request: GET https://7c0780207dd602.app.lhr.life/v1/models "HTTP/1.0 502 Bad Gateway"

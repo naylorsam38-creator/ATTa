@@ -1,0 +1,35 @@
+01:42:01 S01  OK    operating system - Windows 2025Server (AMD64), launcher python 3.13.17
+01:42:01 S02  OK    python - 3.13 is supported (3.11-3.13)
+01:42:01 S03  OK    node runtime - found C:\hostedtoolcache\windows\node\22.23.5\x64\node.EXE; not required: the Desk is served as prebuilt static files (no frontend build at start-up)
+01:42:01 S04  OK    storage - data folder C:\Users\runneradmin\AppData\Local\airexploit-local (chosen by default), 28.3 GB free on that drive
+01:42:01 S05  INFO  system-drive use - data is on C:; to keep it off the system drive run START.bat --on-d (other drives found: D:)
+01:42:01 S06  OK    hub python environment - existing environment -> C:\Users\runneradmin\AppData\Local\airexploit-local\venv\Scripts\python.exe (python 3.13.17)
+01:42:01 S07  OK    required packages - all 5 pinned packages present at their pinned versions
+01:42:01 S08  WARN  optional packages missing - unavailable until installed: pillow (images), cryptography (encryption), reportlab (PDF creation), python-docx (Word documents), openpyxl (spreadsheets), python-pptx (presentations), pypdf (PDF reading), playwright (browser automation). Everything else runs. Install with START.bat --install-optional (asks first).
+01:42:01 preparing source payload without deleting any previous installation
+01:42:03 S09  OK    application payload - reusing unpacked application app-ebb4a2591d9dfd64
+01:42:03 S10  OK    packaged components - device companions, gateway, Hub and Desk present in the payload
+01:42:03 S11  OK    owner credentials - existing credentials kept unchanged (file: C:\Users\runneradmin\AppData\Local\airexploit-local\owner.txt)
+01:42:03 S12  OK    databases - 44 existing database(s) pass the integrity check
+01:42:03 S13  OK    migration safety snapshot - application version unchanged: no migration expected
+01:42:05 S14  INFO  ollama (local models) - not installed; not running
+01:42:05 S16  INFO  configured model endpoint - https://7c0780207dd602.app.lhr.life (from D:\a\ATTa\ATTa\cp\airexploit\hub-source\AIRexploit\models.local.env)
+01:42:05 Hub process 1808 started on port 5100 (log: C:\Users\runneradmin\AppData\Local\airexploit-local\logs\hub.log)
+01:42:09 S20  OK    hub started - pid 1808 on http://localhost:5100/ (detached; log C:\Users\runneradmin\AppData\Local\airexploit-local\logs\hub.log)
+01:42:09 S30  WARN  model connectivity [NO_MODEL_LIST] - the endpoint is up but did not return a model list; trying a completion
+01:42:09 V01  OK    login service - answers on port 5100
+01:42:09 V02  OK    application health (/health, authenticated) - ok
+01:42:09 V03  OK    homepage (Command Desk) - served, 906604 bytes
+01:42:09 V04  OK    extensions loaded by hub_main - 133 loaded, 12 recovered-optional left disabled by design, 0 failed
+01:42:09 V05  OK    Big Builds / Live Improvement core (attabb) connected - 16/16 modules loaded, database ready
+01:42:12 V06  OK    controller + capability registry - 26 capabilities registered (21 ready), controller wired drift_hook,finalizer,middleware,provider,temperature_hook, mode enforce
+01:42:12 V07  OK    capability list endpoint - 152 registered entries
+01:42:12 V08  OK    tool registry availability - 26 tools discoverable, 25 available; unavailable: code_run_python (no code runner: the sandbox container is not ready)
+01:42:12 V09  OK    Big Builds (/panel/bigbuild/status) - connected
+01:42:12 V10  OK    Big Builds planner (/panel/bbplan/status) - connected
+01:42:12 V11  OK    Big Builds intake (/attabb/intake/health) - connected
+01:42:12 V12  OK    Live Improvement (/attabb/li/status) - connected, config checksum 44136fa355b3
+01:42:13 V13  WARN  model reachable from the Hub - no: the model gateway answered 502
+01:42:13 V14  OK    security: unauthenticated request refused - HTTP 401 without credentials (want 401)
+01:42:13 S40  SKIP  laptop/phone agent - skipped (--no-agent)
+01:42:13 S50  SKIP  open the application - browser opening is off; open http://localhost:5100/
