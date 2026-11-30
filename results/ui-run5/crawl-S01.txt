@@ -1,0 +1,9 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 1 Behind the scenes Settings Dark Mode ? 12:53 AM Monday, 30 November 2026 2 new notifications READY Devices Big builds Automation
+SCREENS 0: 
+S01-0001 PASS [chat] screen loads -- text length 1048
+CONTROLS on chat: 72
+S01-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+S01-0003 PASS [chat] command desk. -- no visible change
+S01-0004 PASS [chat] Personal (default) -- single option
+S01-0005 PASS [chat] New workspace --  (waited 121s for the Hub/model)
+S01-0006 PASS [chat] New chat --  (waited 121s for the Hub/model)
