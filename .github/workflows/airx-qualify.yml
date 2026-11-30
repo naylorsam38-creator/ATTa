@@ -59,6 +59,8 @@ jobs:
           Start-Process ssh -ArgumentList '-o','StrictHostKeyChecking=no','-o','ServerAliveInterval=30','-R','80:127.0.0.1:11434','nokey@localhost.run','--','--output','json' -RedirectStandardOutput lhr.log -RedirectStandardError lhr.err -WindowStyle Hidden
           for ($i=0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern '[a-z0-9]+\.lhr\.life' | Select-Object -First 1; if ($m) { $url = 'https://' + $m.Matches[0].Value } } } }
           Copy-Item lhr.log,lhr.err out/ -ErrorAction SilentlyContinue
+          function Test-Tunnel($u) { for ($k=0; $k -lt 10; $k++) { try { $t = Invoke-RestMethod "$u/api/tags" -TimeoutSec 10; if ($t.models) { return $true } } catch {}; Start-Sleep 3 }; return $false }
+          if ($url -and -not (Test-Tunnel $url)) { "localhost.run candidate $url did not answer" | Out-File out/tunnel-errors.txt -Append; $url = $null }
           # 2) fallback: Cloudflare quick tunnel, retried (shared runner IPs are sometimes rate limited with HTTP 429)
           if (-not $url) {
             Invoke-WebRequest https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
@@ -68,12 +70,12 @@ jobs:
               Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
               for ($i=0; $i -lt 20 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
               Copy-Item cf.log "out/cloudflared-try$try.log" -ErrorAction SilentlyContinue
+              if ($url -and -not (Test-Tunnel $url)) { "cloudflare candidate $url did not answer" | Out-File out/tunnel-errors.txt -Append; $url = $null }
               if (-not $url) { Start-Sleep 20 }
             }
           }
           if (-not $url) { throw 'no tunnel url from cloudflared or localhost.run (see out/ logs)' }
           "tunnel: $url" | Tee-Object out/tunnel.txt
-          for ($i=0; $i -lt 30; $i++) { try { $t = Invoke-RestMethod "$url/api/tags" -TimeoutSec 10; "tunnel answers: $($t.models.name -join ', ')"; break } catch { Start-Sleep 3 } }
           python ci/airx_ci/bridge.py publish $url
       - name: Warm the coder (after the endpoint is published; a failure here is recorded, not fatal)
         shell: pwsh
@@ -82,6 +84,11 @@ jobs:
           $b = @{ model='qwen2.5-coder:14b'; prompt='Say ready.'; stream=$false; options=@{ num_predict=5 } } | ConvertTo-Json
           $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $b -ContentType 'application/json' -TimeoutSec 900
           "warm: $($r.response)" | Tee-Object out/host-warm.txt
+      - name: Live host evidence
+        shell: pwsh
+        run: |
+          $cmd = '$env:RUNNER_TEMP = Join-Path $env:RUNNER_TEMP "hostlive"; New-Item -ItemType Directory -Force $env:RUNNER_TEMP | Out-Null; while ($true) { Start-Sleep 180; python ci/airx_ci/publish.py out host-run${{ github.run_number }}-live "host live" }'
+          Start-Process pwsh -ArgumentList '-NoProfile','-Command',$cmd -WindowStyle Hidden
       - name: Hold until the app runner is finished
         shell: pwsh
         run: python ci/airx_ci/bridge.py hold
