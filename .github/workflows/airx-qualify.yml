@@ -55,18 +55,21 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
           $url = $null
-          # 1) Cloudflare quick tunnel
-          try {
-            Invoke-WebRequest https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
-            Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
-            for ($i=0; $i -lt 45 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
-          } catch { "cloudflared failed: $_" | Out-File out/tunnel-errors.txt -Append }
-          Copy-Item cf.log out/cloudflared.log -ErrorAction SilentlyContinue
-          # 2) fallback: SSH reverse tunnel (localhost.run)
+          # 1) localhost.run over SSH (machine-readable output; no account needed)
+          Start-Process ssh -ArgumentList '-o','StrictHostKeyChecking=no','-o','ServerAliveInterval=30','-R','80:127.0.0.1:11434','nokey@localhost.run','--','--output','json' -RedirectStandardOutput lhr.log -RedirectStandardError lhr.err -WindowStyle Hidden
+          for ($i=0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern '[a-z0-9]+\.lhr\.life' | Select-Object -First 1; if ($m) { $url = 'https://' + $m.Matches[0].Value } } } }
+          Copy-Item lhr.log,lhr.err out/ -ErrorAction SilentlyContinue
+          # 2) fallback: Cloudflare quick tunnel, retried (shared runner IPs are sometimes rate limited with HTTP 429)
           if (-not $url) {
-            Start-Process ssh -ArgumentList '-o','StrictHostKeyChecking=no','-o','ServerAliveInterval=30','-R','80:127.0.0.1:11434','nokey@localhost.run' -RedirectStandardOutput lhr.log -RedirectStandardError lhr.err -WindowStyle Hidden
-            for ($i=0; $i -lt 45 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern 'https://[a-z0-9]+\.lhr\.life' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } } }
-            Copy-Item lhr.log,lhr.err out/ -ErrorAction SilentlyContinue
+            Invoke-WebRequest https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
+            for ($try=1; $try -le 4 -and -not $url; $try++) {
+              Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force
+              Remove-Item cf.log -ErrorAction SilentlyContinue
+              Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
+              for ($i=0; $i -lt 20 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
+              Copy-Item cf.log "out/cloudflared-try$try.log" -ErrorAction SilentlyContinue
+              if (-not $url) { Start-Sleep 20 }
+            }
           }
           if (-not $url) { throw 'no tunnel url from cloudflared or localhost.run (see out/ logs)' }
           "tunnel: $url" | Tee-Object out/tunnel.txt
