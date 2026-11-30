@@ -49,3 +49,7 @@ S01-0045 PASS [chat] Research -- no visible change
 S01-0046 PASS [chat] Cowork -- screen reacted
 S01-0047 PASS [chat] Code -- no visible change
 S01-0048 PASS [chat] Big Builds -- no visible change
+S01-0049 PASS [chat] Projects --  FRESH /auth/me=200 in 3ms PENDING[GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://l] (waited 120s for the Hub/model)
+S01-0050 PASS [chat] Improve --  FRESH /auth/me=200 in 4ms PENDING[GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://localhost:5100/auth/me | GET http://l] (waited 120s for the Hub/model)
+S01-0051 PASS [chat] Routing: Auto -- screen reacted
+S01-0052 PASS [chat] No project -- single option
