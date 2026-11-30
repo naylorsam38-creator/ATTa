@@ -61,6 +61,12 @@ jobs:
           npm i playwright | Out-Null
           npx playwright install chromium
           Copy-Item ../ci/airx_ci/crawl.cjs .
+      - name: Start resource sampler and live evidence publisher
+        shell: pwsh
+        run: |
+          Start-Process pwsh -ArgumentList '-NoProfile','-File','ci/airx_ci/sample.ps1','out/resources.csv' -WindowStyle Hidden
+          $cmd = '$env:RUNNER_TEMP = Join-Path $env:RUNNER_TEMP "publoop"; New-Item -ItemType Directory -Force $env:RUNNER_TEMP | Out-Null; while ($true) { Start-Sleep 240; python ci/airx_ci/publish.py out ui-run${{ github.run_number }}-live "ui live" }'
+          Start-Process pwsh -ArgumentList '-NoProfile','-Command',$cmd -WindowStyle Hidden
       - name: Numbered Playwright crawl, one screen per process
         shell: pwsh
         continue-on-error: true
