@@ -14,6 +14,7 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
   const pending = new Set(); const LONG = /(stream|events|sse|poll|subscribe|notifications\/live|\/ws)/i;   // long-lived streams are never "pending work"
   let inflight = 0; const sync = () => { inflight = pending.size; };
   pg.on('request', r => { if (['fetch', 'xhr'].includes(r.resourceType()) && !LONG.test(r.url())) { pending.add(r); sync(); } });
+  pg.on('framenavigated', f => { if (f === pg.mainFrame()) { pending.clear(); sync(); } });   // requests of a document that was navigated away are dead
   pg.on('requestfinished', r => { pending.delete(r); sync(); }); pg.on('requestfailed', r => { pending.delete(r); sync(); });
   pg.on('dialog', d => d.dismiss().catch(() => {}));
   const rec = async (screen, label, ok, note, shot) => { n++; const id = PFX + '-' + String(n).padStart(4, '0'); const f = id + '-' + (ok ? 'PASS' : 'FAIL') + '-' + safe(screen) + '-' + safe(label) + '.png';
@@ -49,7 +50,7 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
       else if (/skip-link/.test(await el.getAttribute('class').catch(() => '') || '')) { await el.focus(); await pg.keyboard.press('Enter'); note = 'skip link activated by keyboard focus + Enter'; }
       else { await el.click({ timeout: 5000 }); }
     } catch (e) { ok = false; note = e.message.split('\n')[0].slice(0, 100) + ' :: ' + (await el.evaluate(x => x.outerHTML.slice(0, 160)).catch(() => '?')); }
-    await sleep(700); { const t0 = Date.now(); let quiet = 0; while (Date.now() - t0 < 120000 && quiet < 3) { quiet = inflight === 0 ? quiet + 1 : 0; await sleep(700); } if (Date.now() - t0 > 20000 && pending.size) note += ' PENDING[' + [...pending].map(r => r.method() + ' ' + r.url().slice(0, 90)).join(' | ').slice(0, 300) + ']'; if (Date.now() - t0 > 4000) note += ' (waited ' + Math.round((Date.now() - t0) / 1000) + 's for the Hub/model)'; } const after = await pg.evaluate(() => document.body.innerText.length + '|' + location.href).catch(() => before);
+    await sleep(700); { const t0 = Date.now(); let quiet = 0; while (Date.now() - t0 < 120000 && quiet < 3) { quiet = inflight === 0 ? quiet + 1 : 0; await sleep(700); } if (Date.now() - t0 > 20000 && pending.size) { const probe = await pg.evaluate(async () => { const t = performance.now(); try { const r = await fetch('/auth/me', { credentials: 'same-origin' }); return r.status + ' in ' + Math.round(performance.now() - t) + 'ms'; } catch (e) { return 'ERR ' + e; } }).catch(e => 'probe failed ' + e); note += ' FRESH /auth/me=' + probe; } if (Date.now() - t0 > 20000 && pending.size) note += ' PENDING[' + [...pending].map(r => r.method() + ' ' + r.url().slice(0, 90)).join(' | ').slice(0, 300) + ']'; if (Date.now() - t0 > 4000) note += ' (waited ' + Math.round((Date.now() - t0) / 1000) + 's for the Hub/model)'; } const after = await pg.evaluate(() => document.body.innerText.length + '|' + location.href).catch(() => before);
     if (errs.length > e0) { ok = false; note += ' PAGEERROR ' + errs[errs.length - 1]; } if (bad5.length > f0) { ok = false; note += ' SERVER5xx ' + bad5[bad5.length - 1]; }
     const changed = before !== after; if (ok && !note) note = changed ? 'screen reacted' : 'no visible change';
     await rec(screen, label, ok, note); return changed || /^[#/]/.test(d.href); }
