@@ -16,8 +16,13 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
   const rec = async (screen, label, ok, note, shot) => { n++; const id = PFX + '-' + String(n).padStart(4, '0'); const f = id + '-' + (ok ? 'PASS' : 'FAIL') + '-' + safe(screen) + '-' + safe(label) + '.png';
     if (shot !== false) await pg.screenshot({ path: path.join(OUT, f) }).catch(() => {});
     rows.push({ n, screen, label, ok, note }); console.log(id + ' ' + (ok ? 'PASS' : 'FAIL') + ' [' + screen + '] ' + label + (note ? ' -- ' + note : '')); };
-  async function login() { await pg.goto(BASE, { waitUntil: 'load' }); await sleep(1200);
-    if (await pg.locator('input[type=password]').count()) { await pg.locator('input[type=password]').first().fill(pwd); await pg.getByRole('button', { name: 'Sign in' }).first().click(); await sleep(4000); }
+  async function login() { await pg.goto(BASE, { waitUntil: 'load' }); await sleep(1500);
+    if (await pg.locator('input[type=password]').count()) {
+      if (await pg.locator('#email').count()) await pg.locator('#email').first().fill(process.env.AIRX_USER || 'owner');
+      await pg.locator('input[type=password]').first().fill(pwd);
+      const btn = (await pg.locator('#authSubmit').count()) ? pg.locator('#authSubmit').first() : pg.getByRole('button', { name: /Sign in|Create account/ }).first();
+      await btn.click({ timeout: 10000 }).catch(() => {}); await sleep(5000);
+      if (await pg.locator('input[type=password]').count()) { await pg.screenshot({ path: path.join(OUT, 'login-failed.png') }).catch(() => {}); console.log('LOGIN-STILL-SHOWING: ' + (await pg.evaluate(() => document.body.innerText)).slice(0, 400).replace(/\s+/g, ' ')); } }
     const s = pg.getByRole('button', { name: 'Skip' }); if (await s.count()) await s.first().click().catch(() => {}); await sleep(1000); }
   const list = async (scope) => { await pg.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); await sleep(400); return pg.evaluate(([sel, scope]) => { const root = scope === 'main' ? (document.querySelector('main') || document.body) : document.body;
     const all = [...document.querySelectorAll(sel)]; const out = []; const seen = {};
