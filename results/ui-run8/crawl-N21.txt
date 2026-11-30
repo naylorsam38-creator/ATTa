@@ -1,0 +1,44 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 3:04 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N21-0001 PASS [chat] screen loads -- text length 1047
+CONTROLS on chat: 38
+N21-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N21-0003 PASS [chat] Day planner -- screen reacted
+N21-0004 PASS [chat] Calendar -- screen reacted
+N21-0005 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+N21-0006 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+N21-0007 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+N21-0008 PASS [chat] Summarise a document -- screen reacted
+N21-0009 PASS [chat] Explain something -- screen reacted
+N21-0010 PASS [chat] Plan my day -- screen reacted
+N21-0011 PASS [chat] Draft an email -- screen reacted
+N21-0012 PASS [chat] Research -- no visible change
+N21-0013 PASS [chat] Cowork -- no visible change
+N21-0014 PASS [chat] Code -- no visible change
+N21-0015 PASS [chat] Big Builds -- no visible change
+N21-0016 PASS [chat] Projects -- no visible change
+N21-0017 PASS [chat] Improve -- no visible change
+N21-0018 PASS [chat] Routing: Auto -- screen reacted
+N21-0019 PASS [chat] No project -- single option
+N21-0020 PASS [chat] Voice --  (waited 5s for the Hub/model)
+N21-0021 PASS [chat] Private -- screen reacted
+N21-0022 PASS [chat] Message -- screen reacted
+N21-0023 PASS [chat] More tools for this message -- screen reacted
+N21-0024 PASS [chat] Attach files -- no visible change
+N21-0025 PASS [chat] Open the script panel -- screen reacted
+N21-0026 PASS [chat] Dictate: speak and the text goes in the  -- screen reacted
+N21-0027 PASS [chat] Record audio to Files -- screen reacted
+N21-0028 PASS [chat] Record screen video to Files -- screen reacted
+N21-0029 PASS [chat] Model -- screen reacted
+N21-0030 PASS [chat] Tools -- screen reacted
+N21-0031 PASS [chat] Send -- no visible change
+N21-0032 PASS [chat] Choose an agent -- screen reacted
+N21-0033 PASS [chat] Laptop -- screen reacted
+N21-0034 PASS [chat] Phone -- screen reacted
+N21-0035 PASS [chat] WhatsApp -- screen reacted
+N21-0036 PASS [chat] Telegram -- screen reacted
+N21-0037 PASS [chat] Facebook -- screen reacted
+N21-0038 PASS [chat] ✦ -- screen reacted
+N21-0039 PASS [chat] Collapse or open the menu -- screen reacted
+N21-0040 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 40 / 40  pageerrors=0 server5xx=0 consoleErrors=14
