@@ -58,7 +58,7 @@ jobs:
           $url = $null
           # 1) localhost.run over SSH (machine-readable output; no account needed)
           Start-Process ssh -ArgumentList '-o','StrictHostKeyChecking=no','-o','ServerAliveInterval=30','-R','80:127.0.0.1:11434','nokey@localhost.run','--','--output','json' -RedirectStandardOutput lhr.log -RedirectStandardError lhr.err -WindowStyle Hidden
-          for ($i=0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern '[a-z0-9]+\.lhr\.life' | Select-Object -First 1; if ($m) { $url = 'https://' + $m.Matches[0].Value } } } }
+          for ($i=0; $i -lt 40 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern '[a-z0-9]{8,}\.app\.lhr\.life|[a-z0-9]{8,}\.lhr\.life' | Select-Object -First 1; if ($m) { $url = 'https://' + $m.Matches[0].Value } } } }
           Copy-Item lhr.log,lhr.err out/ -ErrorAction SilentlyContinue
           function Test-Tunnel($u) { for ($k=0; $k -lt 10; $k++) { try { $t = Invoke-RestMethod "$u/api/tags" -TimeoutSec 10; if ($t.models) { return $true } } catch {}; Start-Sleep 3 }; return $false }
           if ($url -and -not (Test-Tunnel $url)) { "localhost.run candidate $url did not answer" | Out-File out/tunnel-errors.txt -Append; $url = $null }
