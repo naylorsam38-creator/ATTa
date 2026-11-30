@@ -1,0 +1,1 @@
+sidebar pages: command desk. | Close the menu | New workspace | New chat | Tasks | Projects | Project context | Files | Artifacts | Documents | Spreadsheets | Presentations | GPU | Approvals | Research Not connected yet | Memory | Notifications 1 | Behind the scenes | Settings | Dark Mode | CHAT | BIG BUILDS | LIVE IMPROVEMENT | Execution settings
