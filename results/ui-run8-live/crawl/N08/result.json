@@ -1,0 +1,106 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "screen": "chat",
+   "label": "screen loads",
+   "ok": true,
+   "note": "text length 535"
+  },
+  {
+   "n": 2,
+   "screen": "chat",
+   "label": "Skip to the message box",
+   "ok": true,
+   "note": "skip link activated by keyboard focus + Enter"
+  },
+  {
+   "n": 3,
+   "screen": "chat",
+   "label": "← Back",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 4,
+   "screen": "chat",
+   "label": "ⓘ",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 5,
+   "screen": "chat",
+   "label": "Laptop",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 6,
+   "screen": "chat",
+   "label": "Phone",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 7,
+   "screen": "chat",
+   "label": "WhatsApp",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 8,
+   "screen": "chat",
+   "label": "Telegram",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 9,
+   "screen": "chat",
+   "label": "Facebook",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 10,
+   "screen": "chat",
+   "label": "✦",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 11,
+   "screen": "chat",
+   "label": "Collapse or open the menu",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 12,
+   "screen": "shell",
+   "label": "Sign out",
+   "ok": true,
+   "note": "no sign-out on chat screen"
+  }
+ ],
+ "errs": [],
+ "bad5": [],
+ "cons": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ]
+}
