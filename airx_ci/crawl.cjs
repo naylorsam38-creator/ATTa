@@ -11,7 +11,7 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const pg = await ctx.newPage();
   pg.on('pageerror', e => errs.push(String(e).slice(0, 150))); pg.on('console', m => { if (m.type() === 'error') cons.push(m.text().slice(0, 150)); });
   pg.on('response', r => { if (r.status() >= 500) bad5.push(r.status() + ' ' + r.url().slice(0, 100)); });
-  const pending = new Set(); const LONG = /(stream|events|sse|poll|subscribe|notifications\/live|\/ws)/i;   // long-lived streams are never "pending work"
+  const pending = new Set(); const LONG = /(stream|events|sse|poll|subscribe|notifications\/live|\/ws|\/auth\/me)/i;   // long-lived streams are never "pending work"
   let inflight = 0; const sync = () => { inflight = pending.size; };
   pg.on('request', r => { if (['fetch', 'xhr'].includes(r.resourceType()) && !LONG.test(r.url())) { pending.add(r); sync(); } });
   pg.on('framenavigated', f => { if (f === pg.mainFrame()) { pending.clear(); sync(); } });   // requests of a document that was navigated away are dead
