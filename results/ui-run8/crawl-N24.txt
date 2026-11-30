@@ -1,0 +1,33 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks 1 Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 3:21 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automatio
+SCREENS 0: 
+N24-0001 PASS [chat] screen loads -- text length 1370
+CONTROLS on chat: 27
+N24-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N24-0003 PASS [chat] ← Back -- screen reacted
+N24-0004 PASS [chat] ⓘ -- screen reacted
+N24-0005 PASS [chat] Settings -- no visible change
+N24-0006 PASS [chat] {} -- no visible change
+N24-0007 PASS [chat] Save changes -- screen reacted
+N24-0008 PASS [chat] Save as a copy -- no visible change
+N24-0009 PASS [chat] Settings -- no visible change
+N24-0010 PASS [chat] {} -- no visible change
+N24-0011 PASS [chat] Save changes -- screen reacted
+N24-0012 PASS [chat] Save as a copy -- no visible change
+N24-0013 PASS [chat] Make active -- no visible change
+N24-0014 PASS [chat] Settings -- no visible change
+N24-0015 PASS [chat] {} -- no visible change
+N24-0016 PASS [chat] Save changes --  (waited 4s for the Hub/model)
+N24-0017 PASS [chat] Save as a copy -- no visible change
+N24-0018 PASS [chat] Make active -- no visible change
+N24-0019 PASS [chat] BALANCED CONTROLLED FLEXIBLE -- no visible change
+N24-0020 PASS [chat] BALANCED CONTROLLED FLEXIBLE -- no visible change
+N24-0021 PASS [chat] Compare -- screen reacted
+N24-0022 PASS [chat] Laptop -- screen reacted
+N24-0023 PASS [chat] Phone -- screen reacted
+N24-0024 PASS [chat] WhatsApp -- screen reacted
+N24-0025 PASS [chat] Telegram -- screen reacted
+N24-0026 PASS [chat] Facebook -- screen reacted
+N24-0027 PASS [chat] ✦ -- screen reacted
+N24-0028 PASS [chat] Collapse or open the menu -- screen reacted
+N24-0029 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 29 / 29  pageerrors=0 server5xx=0 consoleErrors=13
