@@ -1,0 +1,10 @@
+00:27:27 hub reachable status=200
+00:27:32 slots before: 200 {"slots": {"planner": {"model": null, "status": "Not connected yet", "note": "The model you picked is no longer loaded."}, "coder": {"model": null, "status": "Not connected yet", "note": "The model you picked is no longer loaded."}, "tester": {"model": null, "status": "Not connected yet", "note": "The model you picked is no longer loaded."}}, "loaded_models": ["llama3.2:3b", "qwen2.5-coder:14b"], "why_none": ""}
+00:27:34 slot planner -> qwen2.5-coder:14b : 200 {"slots": {"planner": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-coder:14b", "note": ""}, "coder": {"model": null, "status": "Not connected yet", "note":
+00:27:36 slot coder -> qwen2.5-coder:14b : 200 {"slots": {"planner": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-coder:14b", "note": ""}, "coder": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-code
+00:27:38 slot tester -> llama3.2:3b : 200 {"slots": {"planner": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-coder:14b", "note": ""}, "coder": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-code
+00:27:40 slots after: {"slots": {"planner": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-coder:14b", "note": ""}, "coder": {"model": "qwen2.5-coder:14b", "status": "qwen2.5-coder:14b", "note": ""}, "tester": {"model": "llama3.2:3b", "status": "llama3.2:3b", "note": ""}}, "loaded_models": ["llama3.2:3b", "qwen2.5-coder:14b"], "why_none": ""}
+00:27:42 run rn-e87a3feeb0 state=RUNNING slices=[('S1', 'PASSED'), ('S2', 'FAILED'), ('S3', 'PENDING')] stuck=False
+00:30:33 run rn-e87a3feeb0 state=None slices=[] stuck=False
+00:31:13 run rn-e87a3feeb0 state=RUNNING slices=[('S1', 'PASSED'), ('S2', 'FAILED'), ('S3', 'PENDING')] stuck=False
+00:36:01 run rn-e87a3feeb0 state=None slices=[] stuck=False
