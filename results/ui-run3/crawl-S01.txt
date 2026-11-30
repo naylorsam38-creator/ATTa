@@ -1,0 +1,73 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 1 Behind the scenes Settings Dark Mode ? 12:24 AM Monday, 30 November 2026 2 new notifications READY Devices Big builds Automation
+SCREENS 0: 
+S01-0001 PASS [chat] screen loads -- text length 1048
+CONTROLS on chat: 72
+S01-0002 FAIL [chat] Skip to the message box -- locator.click: Timeout 5000ms exceeded. :: <a class="skip-link" href="#in" data-crawl-id="0">Skip to the message box</a> (waited 121s for the Hub/model)
+S01-0003 PASS [chat] command desk. -- no visible change
+S01-0004 PASS [chat] Close the menu --  (waited 121s for the Hub/model)
+S01-0005 FAIL [chat] Personal (default) -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0006 FAIL [chat] New workspace -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0007 FAIL [chat] New chat -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0008 FAIL [chat] Search your chats -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0009 FAIL [chat] Tasks -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0010 PASS [chat] Projects -- no visible change
+S01-0011 FAIL [chat] Project context -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0012 FAIL [chat] Files -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0013 FAIL [chat] Artifacts -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0014 FAIL [chat] Documents -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0015 FAIL [chat] Spreadsheets -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0016 FAIL [chat] Presentations -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0017 FAIL [chat] GPU -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0018 FAIL [chat] Approvals -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0019 FAIL [chat] Research Not connected yet -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0020 FAIL [chat] Memory -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0021 FAIL [chat] Notifications 1 -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0022 FAIL [chat] Behind the scenes -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0023 FAIL [chat] Settings -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0024 FAIL [chat] Dark Mode -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0025 FAIL [chat] ? -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+S01-0026 PASS [chat] Collapse or open the menu -- screen reacted
+S01-0027 PASS [chat] 2 new notifications -- screen reacted
+S01-0028 PASS [chat] Devices -- screen reacted
+S01-0029 PASS [chat] Big builds -- screen reacted
+S01-0030 PASS [chat] Automation -- screen reacted
+S01-0031 PASS [chat] Scripts -- screen reacted
+S01-0032 PASS [chat] Stop -- screen reacted
+S01-0033 PASS [chat] Notifications -- screen reacted
+S01-0034 PASS [chat] CHAT -- no visible change
+S01-0035 PASS [chat] BIG BUILDS -- screen reacted
+S01-0036 PASS [chat] LIVE IMPROVEMENT -- screen reacted
+S01-0037 PASS [chat] Execution settings -- screen reacted
+S01-0038 PASS [chat] Day planner -- screen reacted
+S01-0039 PASS [chat] Calendar -- screen reacted
+S01-0040 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+S01-0041 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+S01-0042 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+S01-0043 PASS [chat] Summarise a document -- screen reacted
+S01-0044 PASS [chat] Explain something -- screen reacted
+S01-0045 PASS [chat] Plan my day -- screen reacted
+S01-0046 PASS [chat] Draft an email -- screen reacted
+S01-0047 PASS [chat] Research -- no visible change
+S01-0048 PASS [chat] Cowork -- no visible change
+S01-0049 PASS [chat] Code --  (waited 120s for the Hub/model)
+S01-0050 PASS [chat] Big Builds --  (waited 120s for the Hub/model)
+S01-0051 PASS [chat] Projects -- no visible change
+S01-0052 PASS [chat] Improve -- no visible change
+S01-0053 PASS [chat] Routing: Auto --  (waited 120s for the Hub/model)
+S01-0054 PASS [chat] No project -- single option
+S01-0055 PASS [chat] Voice --  (waited 120s for the Hub/model)
+S01-0056 PASS [chat] Private -- screen reacted
+S01-0057 PASS [chat] Message -- screen reacted
+S01-0058 PASS [chat] More tools for this message -- screen reacted
+S01-0059 PASS [chat] Attach files -- no visible change
+S01-0060 PASS [chat] Open the script panel -- screen reacted
+S01-0061 PASS [chat] Dictate: speak and the text goes in the  -- screen reacted
+S01-0062 PASS [chat] Record audio to Files -- screen reacted
+S01-0063 PASS [chat] Record screen video to Files -- screen reacted
+S01-0064 PASS [chat] Model -- screen reacted
+S01-0065 PASS [chat] Tools -- screen reacted
+S01-0066 PASS [chat] Send -- no visible change
+S01-0067 PASS [chat] Choose an agent -- screen reacted
+S01-0068 PASS [chat] Laptop --  (waited 121s for the Hub/model)
+S01-0069 PASS [chat] Phone --  (waited 121s for the Hub/model)
+S01-0070 PASS [chat] WhatsApp --  (waited 121s for the Hub/model)
