@@ -11,7 +11,10 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
   const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const pg = await ctx.newPage();
   pg.on('pageerror', e => errs.push(String(e).slice(0, 150))); pg.on('console', m => { if (m.type() === 'error') cons.push(m.text().slice(0, 150)); });
   pg.on('response', r => { if (r.status() >= 500) bad5.push(r.status() + ' ' + r.url().slice(0, 100)); });
-  let inflight = 0; pg.on('request', () => { inflight++; }); pg.on('requestfinished', () => { inflight = Math.max(0, inflight - 1); }); pg.on('requestfailed', () => { inflight = Math.max(0, inflight - 1); });
+  const pending = new Set(); const LONG = /(stream|events|sse|poll|subscribe|notifications\/live|\/ws)/i;   // long-lived streams are never "pending work"
+  let inflight = 0; const sync = () => { inflight = pending.size; };
+  pg.on('request', r => { if (['fetch', 'xhr'].includes(r.resourceType()) && !LONG.test(r.url())) { pending.add(r); sync(); } });
+  pg.on('requestfinished', r => { pending.delete(r); sync(); }); pg.on('requestfailed', r => { pending.delete(r); sync(); });
   pg.on('dialog', d => d.dismiss().catch(() => {}));
   const rec = async (screen, label, ok, note, shot) => { n++; const id = PFX + '-' + String(n).padStart(4, '0'); const f = id + '-' + (ok ? 'PASS' : 'FAIL') + '-' + safe(screen) + '-' + safe(label) + '.png';
     if (shot !== false) await pg.screenshot({ path: path.join(OUT, f) }).catch(() => {});
@@ -43,6 +46,7 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
       else if (d.tag === 'INPUT' && /^(checkbox|radio)$/.test(d.type)) { await el.click({ timeout: 4000 }); }
       else if (d.dis) { note = 'disabled (correct state unless it should be enabled)'; }
       else if (d.target === '_blank' || /^https?:\/\//.test(d.href) && !d.href.startsWith(BASE)) { note = 'external link not followed'; }
+      else if (/skip-link/.test(await el.getAttribute('class').catch(() => '') || '')) { await el.focus(); await pg.keyboard.press('Enter'); note = 'skip link activated by keyboard focus + Enter'; }
       else { await el.click({ timeout: 5000 }); }
     } catch (e) { ok = false; note = e.message.split('\n')[0].slice(0, 100) + ' :: ' + (await el.evaluate(x => x.outerHTML.slice(0, 160)).catch(() => '?')); }
     await sleep(700); { const t0 = Date.now(); let quiet = 0; while (Date.now() - t0 < 120000 && quiet < 3) { quiet = inflight === 0 ? quiet + 1 : 0; await sleep(700); } if (Date.now() - t0 > 4000) note += ' (waited ' + Math.round((Date.now() - t0) / 1000) + 's for the Hub/model)'; } const after = await pg.evaluate(() => document.body.innerText.length + '|' + location.href).catch(() => before);
@@ -59,7 +63,8 @@ function safe(s) { return String(s).replace(/[^A-Za-z0-9]+/g, '_').slice(0, 28);
     await goScreen(h); const body = await pg.evaluate(() => document.body.innerText.trim().length);
     await rec(name, 'screen loads', body > 40 && !/Something went wrong|Cannot GET|Application error/i.test(await pg.evaluate(() => document.body.innerText)), 'text length ' + body);
     curH = h; const els = await list('main'); const mine = els.filter(d => (h === '/' ? true : !d.outside)); const aside = h === '/' ? els : [];
-    const todo = mine.filter(d => !(d.tag === 'A' && d.href && d.href.startsWith('/') && els.some(x => x.outside && x.href === d.href)));
+    const LASTRE = /\|(Close the menu|Collapse or open the menu|Close sidebar)\|/i; const todo0 = mine.filter(d => !(d.tag === 'A' && d.href && d.href.startsWith('/') && els.some(x => x.outside && x.href === d.href)));
+    const todo = todo0.filter(d => !LASTRE.test(d.sig || '')).concat(todo0.filter(d => LASTRE.test(d.sig || '')));
     console.log('CONTROLS on ' + name + ': ' + todo.length);
     let k = 0; for (const d of todo) { k++; const before = pg.url();
       const dirty = await act(name, d, k);
