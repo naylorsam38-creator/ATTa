@@ -1,0 +1,17 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 2:11 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N07-0001 PASS [chat] screen loads -- text length 704
+CONTROLS on chat: 11
+N07-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N07-0003 PASS [chat] ← Back -- screen reacted
+N07-0004 PASS [chat] ⓘ -- screen reacted
+N07-0005 PASS [chat] Open Projects -- screen reacted
+N07-0006 PASS [chat] Laptop -- screen reacted
+N07-0007 PASS [chat] Phone -- screen reacted
+N07-0008 PASS [chat] WhatsApp -- screen reacted
+N07-0009 PASS [chat] Telegram -- screen reacted
+N07-0010 PASS [chat] Facebook -- screen reacted
+N07-0011 PASS [chat] ✦ -- screen reacted
+N07-0012 PASS [chat] Collapse or open the menu -- screen reacted
+N07-0013 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 13 / 13  pageerrors=0 server5xx=0 consoleErrors=14
