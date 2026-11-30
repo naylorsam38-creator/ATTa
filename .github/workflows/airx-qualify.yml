@@ -45,6 +45,7 @@ jobs:
         run: |
           choco install ollama -y --no-progress | Out-Null
           $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+          $env:OLLAMA_HOST = '0.0.0.0:11434'
           Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
           for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
           & $exe pull qwen2.5-coder:14b
@@ -52,13 +53,24 @@ jobs:
       - name: Open the tunnel and publish the endpoint
         shell: pwsh
         run: |
-          Invoke-WebRequest https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
-          Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--http-host-header','127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -WindowStyle Hidden
+          New-Item -ItemType Directory -Force out | Out-Null
           $url = $null
-          for ($i=0; $i -lt 60 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
-          if (-not $url) { Get-Content cf.log -Tail 20; throw 'no tunnel url' }
+          # 1) Cloudflare quick tunnel
+          try {
+            Invoke-WebRequest https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
+            Start-Process .\cloudflared.exe -ArgumentList 'tunnel','--url','http://127.0.0.1:11434','--no-autoupdate' -RedirectStandardError cf.log -RedirectStandardOutput cf.out -WindowStyle Hidden
+            for ($i=0; $i -lt 45 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
+          } catch { "cloudflared failed: $_" | Out-File out/tunnel-errors.txt -Append }
+          Copy-Item cf.log out/cloudflared.log -ErrorAction SilentlyContinue
+          # 2) fallback: SSH reverse tunnel (localhost.run)
+          if (-not $url) {
+            Start-Process ssh -ArgumentList '-o','StrictHostKeyChecking=no','-o','ServerAliveInterval=30','-R','80:127.0.0.1:11434','nokey@localhost.run' -RedirectStandardOutput lhr.log -RedirectStandardError lhr.err -WindowStyle Hidden
+            for ($i=0; $i -lt 45 -and -not $url; $i++) { Start-Sleep 2; foreach ($f in 'lhr.log','lhr.err') { if (Test-Path $f) { $m = Select-String -Path $f -Pattern 'https://[a-z0-9]+\.lhr\.life' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } } }
+            Copy-Item lhr.log,lhr.err out/ -ErrorAction SilentlyContinue
+          }
+          if (-not $url) { throw 'no tunnel url from cloudflared or localhost.run (see out/ logs)' }
+          "tunnel: $url" | Tee-Object out/tunnel.txt
           for ($i=0; $i -lt 30; $i++) { try { $t = Invoke-RestMethod "$url/api/tags" -TimeoutSec 10; "tunnel answers: $($t.models.name -join ', ')"; break } catch { Start-Sleep 3 } }
-          New-Item -ItemType Directory -Force out | Out-Null; Copy-Item cf.log out/cloudflared.log -ErrorAction SilentlyContinue
           python ci/airx_ci/bridge.py publish $url
       - name: Warm the coder (after the endpoint is published; a failure here is recorded, not fatal)
         shell: pwsh
