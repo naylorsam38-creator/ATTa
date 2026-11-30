@@ -27,8 +27,11 @@ jobs:
     timeout-minutes: 355
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      OLLAMA_MAX_LOADED_MODELS: '2'
-      OLLAMA_KEEP_ALIVE: '-1'
+      OLLAMA_MAX_LOADED_MODELS: '1'      # measured: 14B alone takes ~9.7 GB of a 16 GB runner; one resident model, the 3B tester swaps in on demand
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_FLASH_ATTENTION: '1'
+      OLLAMA_KV_CACHE_TYPE: 'q8_0'
+      OLLAMA_KEEP_ALIVE: '10m'
     steps:
       - uses: actions/checkout@v4
         with: { path: ci }
@@ -46,11 +49,6 @@ jobs:
           for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
           & $exe pull qwen2.5-coder:14b
           & $exe pull llama3.2:3b
-          foreach ($m in 'qwen2.5-coder:14b','llama3.2:3b') {
-            $b = @{ model=$m; prompt='Say ready.'; stream=$false; options=@{ num_predict=5 } } | ConvertTo-Json
-            $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $b -ContentType 'application/json' -TimeoutSec 900
-            "$m warm: $($r.response)"
-          }
       - name: Open the tunnel and publish the endpoint
         shell: pwsh
         run: |
@@ -60,7 +58,15 @@ jobs:
           for ($i=0; $i -lt 60 -and -not $url; $i++) { Start-Sleep 2; if (Test-Path cf.log) { $m = Select-String -Path cf.log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if ($m) { $url = $m.Matches[0].Value } } }
           if (-not $url) { Get-Content cf.log -Tail 20; throw 'no tunnel url' }
           for ($i=0; $i -lt 30; $i++) { try { $t = Invoke-RestMethod "$url/api/tags" -TimeoutSec 10; "tunnel answers: $($t.models.name -join ', ')"; break } catch { Start-Sleep 3 } }
+          New-Item -ItemType Directory -Force out | Out-Null; Copy-Item cf.log out/cloudflared.log -ErrorAction SilentlyContinue
           python ci/airx_ci/bridge.py publish $url
+      - name: Warm the coder (after the endpoint is published; a failure here is recorded, not fatal)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $b = @{ model='qwen2.5-coder:14b'; prompt='Say ready.'; stream=$false; options=@{ num_predict=5 } } | ConvertTo-Json
+          $r = Invoke-RestMethod -Uri http://127.0.0.1:11434/api/generate -Method Post -Body $b -ContentType 'application/json' -TimeoutSec 900
+          "warm: $($r.response)" | Tee-Object out/host-warm.txt
       - name: Hold until the app runner is finished
         shell: pwsh
         run: python ci/airx_ci/bridge.py hold
