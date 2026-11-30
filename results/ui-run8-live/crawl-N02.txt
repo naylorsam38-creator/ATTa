@@ -1,1 +1,25 @@
 LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 1:45 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N02-0001 PASS [chat] screen loads -- text length 1047
+CONTROLS on chat: 38
+N02-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N02-0003 PASS [chat] Day planner -- screen reacted
+N02-0004 PASS [chat] Calendar -- screen reacted
+N02-0005 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+N02-0006 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+N02-0007 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+N02-0008 PASS [chat] Summarise a document -- screen reacted
+N02-0009 PASS [chat] Explain something -- screen reacted
+N02-0010 PASS [chat] Plan my day -- screen reacted
+N02-0011 PASS [chat] Draft an email -- screen reacted
+N02-0012 PASS [chat] Research -- no visible change
+N02-0013 PASS [chat] Cowork -- no visible change
+N02-0014 PASS [chat] Code -- no visible change
+N02-0015 PASS [chat] Big Builds -- no visible change
+N02-0016 PASS [chat] Projects -- no visible change
+N02-0017 PASS [chat] Improve -- no visible change
+N02-0018 PASS [chat] Routing: Auto -- screen reacted
+N02-0019 PASS [chat] No project -- single option
+N02-0020 PASS [chat] Voice --  (waited 6s for the Hub/model)
+N02-0021 PASS [chat] Private -- screen reacted
+N02-0022 PASS [chat] Message -- screen reacted
