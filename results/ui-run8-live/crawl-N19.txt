@@ -19,3 +19,14 @@ N19-0015 FAIL [chat] Light -- control was not on the screen when its turn came (
 N19-0016 FAIL [chat] Match my device -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
 N19-0017 FAIL [chat] Small -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
 N19-0018 FAIL [chat] Normal -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+N19-0019 FAIL [chat] Large -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+N19-0020 FAIL [chat] Extra large -- control was not on the screen when its turn came (it disappeared after an earlier action and a fresh reload did not bring it back)
+N19-0021 PASS [chat] Laptop -- screen reacted
+N19-0022 PASS [chat] Phone -- screen reacted
+N19-0023 PASS [chat] WhatsApp -- screen reacted
+N19-0024 PASS [chat] Telegram -- screen reacted
+N19-0025 PASS [chat] Facebook -- screen reacted
+N19-0026 PASS [chat] ✦ -- screen reacted
+N19-0027 PASS [chat] Collapse or open the menu -- screen reacted
+N19-0028 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 21 / 28  pageerrors=0 server5xx=0 consoleErrors=13
