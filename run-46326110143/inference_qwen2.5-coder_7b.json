@@ -1,0 +1,12 @@
+{
+  "job": "inference",
+  "model": "qwen2.5-coder:7b",
+  "pull_seconds": 33.7,
+  "tokens": 33,
+  "tokens_per_sec": 4.81,
+  "load_seconds": 5.7,
+  "wall_seconds": 14.8,
+  "ram_ollama_gb": 0.08,
+  "response_head": "Here is a simple JavaScript function that reverses a string:\n\n```javascript\nfunction reverseString(str) {\n    return str.split(\"\").reverse().join(\"\");\n}\n```",
+  "ok": true
+}

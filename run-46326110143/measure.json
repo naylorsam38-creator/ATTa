@@ -1,0 +1,27 @@
+{
+  "job": "measure",
+  "os": "Microsoft Windows Server 2025 Datacenter 10.0.26100",
+  "ram_total_gb": 16.0,
+  "ram_free_gb": 13.4,
+  "logical_cpus": 4,
+  "cpu_name": "AMD EPYC 7763 64-Core Processor                ",
+  "drives": [
+    {
+      "free_gb": 29.3,
+      "name": "C",
+      "used_gb": 120.6
+    },
+    {
+      "free_gb": 147.0,
+      "name": "D",
+      "used_gb": 3.0
+    },
+    {
+      "free_gb": 29.3,
+      "name": "Temp",
+      "used_gb": 120.6
+    }
+  ],
+  "gpu": "Microsoft Hyper-V Video",
+  "avx2": null
+}

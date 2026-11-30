@@ -1,0 +1,12 @@
+{
+  "job": "inference",
+  "model": "qwen2.5-coder:14b",
+  "pull_seconds": 68.2,
+  "tokens": 21,
+  "tokens_per_sec": 5.05,
+  "load_seconds": 25.7,
+  "wall_seconds": 31.8,
+  "ram_ollama_gb": 0.06,
+  "response_head": "```javascript\nfunction reverseString(str) {\n    return str.split('').reverse().join('');\n}\n```",
+  "ok": true
+}
