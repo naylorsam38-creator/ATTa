@@ -31,7 +31,7 @@ st0, rv0 = api("GET", "/panel/bbplan/runs/" + rid)
 if st0 != 200:
     say("ABORT: run %s not found in the restored database (status %s %s)" % (rid, st0, json.dumps(rv0)[:200])); publish("bigbuilds abort"); sys.exit(2)
 st, slots = api("GET", "/panel/bbplan/slots"); say("slots before: %s %s" % (st, json.dumps(slots)[:600]))
-models = (slots or {}).get("loaded_models", [])
+models = sorted((slots or {}).get("loaded_models", []), key=lambda m: (0 if "14b" in m else 1, m))  # strongest first
 pick = {"planner": next((m for m in models if "qwen" in m), None), "coder": next((m for m in models if "qwen" in m), None), "tester": next((m for m in models if "llama" in m), None)}
 for role, m in pick.items():
     if m: st, b = api("PUT", "/panel/bbplan/slots/" + role, {"model": m}); say("slot %s -> %s : %s %s" % (role, m, st, json.dumps(b)[:160]))

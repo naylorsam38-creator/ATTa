@@ -49,7 +49,7 @@ jobs:
           $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
           Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
           for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
-          & $exe pull qwen2.5-coder:7b
+          & $exe pull qwen2.5-coder:14b
           & $exe pull llama3.2:3b
           & $exe list | Tee-Object out/01-ollama-list.txt
       - name: First start (model discovery) - real START.bat
