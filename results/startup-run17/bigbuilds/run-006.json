@@ -1,0 +1,70 @@
+{
+ "id": "rn-e87a3feeb0",
+ "state": "STUCK",
+ "slices": [
+  {
+   "id": "S1",
+   "title": "Shared pieces and inputs",
+   "state": "PASSED"
+  },
+  {
+   "id": "S2",
+   "title": "Results, validation and reset",
+   "state": "FAILED"
+  },
+  {
+   "id": "S3",
+   "title": "Wiring and end-to-end check",
+   "state": "PENDING"
+  }
+ ],
+ "controls": [
+  {
+   "number": "C1",
+   "label": "Enter Bill Subtotal (2 decimal places)",
+   "does": "Type a number with two decimal places",
+   "slice": "S1"
+  },
+  {
+   "number": "C2",
+   "label": "Reset",
+   "does": "Clear all inputs and results",
+   "slice": "S1"
+  },
+  {
+   "number": "C3",
+   "label": "Tax Amount",
+   "does": "Type or select the tax amount as a separate number",
+   "slice": "S1"
+  },
+  {
+   "number": "C4",
+   "label": "Tip Percentage (10%, 15%, 18%, 20%)",
+   "does": "Select from buttons for 10%, 15%, 18%, 20% or type custom percentage",
+   "slice": "S2"
+  },
+  {
+   "number": "C5",
+   "label": "Number of People",
+   "does": "Type a whole number between 1 and 20",
+   "slice": "S2"
+  }
+ ],
+ "stuck": {
+  "kind": "SLICE_FAILED_REPEATEDLY",
+  "detail": "Slice S2: D1 FAIL: The page does not return to its initial state with all fields cleared after the user confirms the calculation results.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Change the slice: edit its Done when list or its shapes, then rebuild just that slice."
+   },
+   {
+    "id": "B",
+    "text": "Skip this slice for now and build the slices after it that do not depend on it."
+   }
+  ]
+ },
+ "next": "S2",
+ "executable": true,
+ "qualification": "NOT_QUALIFIED"
+}

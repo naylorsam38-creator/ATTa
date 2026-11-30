@@ -1,0 +1,3 @@
+ollama runtime cached and runnable: False (cache-hit=)
+real inference check qwen2.5-coder:7b -> ready
+real inference check llama3.2:3b -> ready
