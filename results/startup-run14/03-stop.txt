@@ -1,0 +1,2 @@
+[airexploit] stopping our Hub (pid 1704)
+[airexploit] Ollama and every other program were left running
