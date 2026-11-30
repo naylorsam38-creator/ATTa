@@ -67,7 +67,8 @@ jobs:
         run: |
           cd pw
           $env:CRAWL_LIST = '1'
-          $line = node crawl.cjs | Select-String 'SCREENLIST'
+          $line = node crawl.cjs 2>&1 | Tee-Object -FilePath ../out/03-list-raw.txt | Select-String 'SCREENLIST'
+          if (-not $line) { Get-Content ../out/03-list-raw.txt -Tail 30; throw 'screen listing failed' }
           $screens = ($line.ToString() -replace '^.*SCREENLIST ','') | ConvertFrom-Json
           Remove-Item Env:CRAWL_LIST
           "screens: $($screens -join ' ')" | Tee-Object ../out/03-screens.txt
