@@ -46,7 +46,18 @@ while time.time() - t0 < budget * 60:
         (out / ("run-%03d.json" % n)).write_text(json.dumps(rv, indent=1)); last = snap
     sl = [s["state"] for s in (rv or {}).get("slices", [])]
     if sl and all(s == "PASSED" for s in sl): say("ALL SLICES PASSED"); break
-    if (rv or {}).get("stuck"): say("RUN STUCK: %s" % json.dumps(rv["stuck"])[:600]); break
+    stk = (rv or {}).get("stuck")
+    if stk:
+        say("RUN STUCK: %s" % json.dumps(stk)[:600])
+        recoveries = globals().get("recoveries", 0)
+        if stk.get("kind") == "MODEL_NOT_CONNECTED" and recoveries < 5:
+            # the Hub's own documented recovery (option A): load the models into the slots again and press Continue
+            globals()["recoveries"] = recoveries + 1
+            for role, m in pick.items():
+                if m: say("re-connect %s -> %s : %s" % (role, m, api("PUT", "/panel/bbplan/slots/" + role, {"model": m})[0]))
+            st, b = api("POST", "/panel/bbplan/runs/" + rid + "/stuck/choose", {"option": "A"}); say("stuck choose A: %s %s" % (st, json.dumps(b)[:200]))
+            time.sleep(20); continue
+        break
     if time.time() - lastpub > 420: publish("bigbuilds progress"); lastpub = time.time()
     time.sleep(20)
 # evidence: events and the generated workspace
