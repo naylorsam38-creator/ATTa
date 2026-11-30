@@ -6,6 +6,7 @@ name: airx-qualify
 on:
   push:
     branches: [airx-qualify]
+    paths: ['trigger/bigbuilds.txt', '.github/workflows/airx-qualify.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,17 +42,48 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Ollama and pull real Qwen and Llama models
+      - name: Restore caches (Ollama runtime, Qwen+Llama weights, pip wheels, npm, Playwright browsers)
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~\.ollama\models
+            ~\AppData\Local\Programs\Ollama
+            ~\AppData\Local\pip\Cache
+            ~\AppData\Local\npm-cache
+            ~\AppData\Local\ms-playwright
+          key: airx-win-v1-qwen2.5-coder-7b-llama3.2-3b-pw
+      - name: Ollama runtime, real Qwen and Llama (cached files are verified, never trusted)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          choco install ollama -y --no-progress | Out-Null
           $exe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+          $ok = $false
+          if (Test-Path $exe) { try { & $exe --version | Out-Null; $ok = ($LASTEXITCODE -eq 0) } catch {} }
+          "ollama runtime cached and runnable: $ok (cache-hit=${{ steps.cache.outputs.cache-hit }})" | Tee-Object out/00-cache.txt -Append
+          if (-not $ok) { choco install ollama -y --no-progress | Out-Null }
           Start-Process $exe -ArgumentList 'serve' -WindowStyle Hidden
           for ($i=0; $i -lt 30; $i++) { try { Invoke-RestMethod http://127.0.0.1:11434/api/tags | Out-Null; break } catch { Start-Sleep 2 } }
+          # pull verifies the cached manifests and blobs and downloads only what is missing or corrupt
           & $exe pull qwen2.5-coder:7b
           & $exe pull llama3.2:3b
+          foreach ($m in 'qwen2.5-coder:7b','llama3.2:3b') {
+            $b = @{ model=$m; prompt='Reply with the single word: ready'; stream=$false; options=@{ num_predict=8 } } | ConvertTo-Json
+            $r = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:11434/api/generate -Body $b -ContentType 'application/json' -TimeoutSec 600
+            "real inference check $m -> $($r.response.Trim())" | Tee-Object out/00-cache.txt -Append
+          }
           & $exe list | Tee-Object out/01-ollama-list.txt
+      - name: Save caches
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~\.ollama\models
+            ~\AppData\Local\Programs\Ollama
+            ~\AppData\Local\pip\Cache
+            ~\AppData\Local\npm-cache
+            ~\AppData\Local\ms-playwright
+          key: airx-win-v1-qwen2.5-coder-7b-llama3.2-3b-pw
       - name: First start (model discovery) - real START.bat
         shell: cmd
         continue-on-error: true

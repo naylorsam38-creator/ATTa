@@ -57,6 +57,11 @@ while time.time() - t0 < budget * 60:
                 if m: say("re-connect %s -> %s : %s" % (role, m, api("PUT", "/panel/bbplan/slots/" + role, {"model": m})[0]))
             st, b = api("POST", "/panel/bbplan/runs/" + rid + "/stuck/choose", {"option": "A"}); say("stuck choose A: %s %s" % (st, json.dumps(b)[:200]))
             time.sleep(20); continue
+        if stk.get("kind") == "SLICE_FAILED_REPEATEDLY" and globals().get("slice_cycles", 0) < 2:
+            # bounded: at most two further owner-A cycles (a fresh set of tries, each given the tester's exact rejection reasons)
+            globals()["slice_cycles"] = globals().get("slice_cycles", 0) + 1
+            st, b = api("POST", "/panel/bbplan/runs/" + rid + "/stuck/choose", {"option": "A"}); say("slice cycle %d: stuck choose A: %s" % (globals()["slice_cycles"], st))
+            time.sleep(20); continue
         break
     if time.time() - lastpub > 420: publish("bigbuilds progress"); lastpub = time.time()
     time.sleep(20)
