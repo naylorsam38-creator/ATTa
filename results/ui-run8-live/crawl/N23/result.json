@@ -1,0 +1,189 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "screen": "chat",
+   "label": "screen loads",
+   "ok": true,
+   "note": "text length 1334"
+  },
+  {
+   "n": 2,
+   "screen": "chat",
+   "label": "Skip to the message box",
+   "ok": true,
+   "note": "skip link activated by keyboard focus + Enter"
+  },
+  {
+   "n": 3,
+   "screen": "chat",
+   "label": "← Back",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 4,
+   "screen": "chat",
+   "label": "ⓘ",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 5,
+   "screen": "chat",
+   "label": "Execution settings",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 6,
+   "screen": "chat",
+   "label": "Code / feature improvement (isolated cop",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 7,
+   "screen": "chat",
+   "label": "Describe the improvement in your own wor",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 8,
+   "screen": "chat",
+   "label": "Attachments",
+   "ok": true,
+   "note": "file picker present (not opened)"
+  },
+  {
+   "n": 9,
+   "screen": "chat",
+   "label": "Optional: files you expect to change, co",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 10,
+   "screen": "chat",
+   "label": "your name (a person, not an agent)",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 11,
+   "screen": "chat",
+   "label": "Submit request",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 12,
+   "screen": "chat",
+   "label": "Current values",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 13,
+   "screen": "chat",
+   "label": "{\"setting\": \"value\"} — a JSON patch merg",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 14,
+   "screen": "chat",
+   "label": "Note",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 15,
+   "screen": "chat",
+   "label": "Apply change",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 16,
+   "screen": "chat",
+   "label": "Roll back one version",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 17,
+   "screen": "chat",
+   "label": "Laptop",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 18,
+   "screen": "chat",
+   "label": "Phone",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 19,
+   "screen": "chat",
+   "label": "WhatsApp",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 20,
+   "screen": "chat",
+   "label": "Telegram",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 21,
+   "screen": "chat",
+   "label": "Facebook",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 22,
+   "screen": "chat",
+   "label": "✦",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 23,
+   "screen": "chat",
+   "label": "Collapse or open the menu",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 24,
+   "screen": "shell",
+   "label": "Sign out",
+   "ok": true,
+   "note": "no sign-out on chat screen"
+  }
+ ],
+ "errs": [],
+ "bad5": [],
+ "cons": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ]
+}
