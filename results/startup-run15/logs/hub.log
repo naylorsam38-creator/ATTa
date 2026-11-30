@@ -1,0 +1,112 @@
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-06088e810510157f\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_8edf693adf0a4f98b78a", "level": "info", "module": "cost_budget", "ts": 1796004114.49}
+{"attempt": 1, "event": "job_started", "job_id": "job_3443c1f3838048d5ab35", "level": "info", "module": "model_gateway", "ts": 1796004115.873}
+{"attempt": 1, "event": "job_started", "job_id": "job_21b465b6eb2049c19074", "level": "info", "module": "model_gateway", "ts": 1796004116.436}
+{"attempt": 1, "event": "job_started", "job_id": "job_1ee2130a6fce4ea289eb", "level": "info", "module": "model_gateway", "ts": 1796004116.609}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-06088e810510157f\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_6844c5ce106c42cdaf12", "level": "info", "module": "audit_observability", "ts": 1796004117.154}
+{"attempt": 1, "event": "job_started", "job_id": "job_94c0a81fa1de417392e8", "level": "info", "module": "audit_observability", "ts": 1796004117.761}
+{"attempt": 1, "event": "job_started", "job_id": "job_74d8ea8133aa4326ab8e", "level": "info", "module": "audit_observability", "ts": 1796004117.821}
+{"attempt": 1, "event": "job_started", "job_id": "job_03e79d33cec34700be93", "level": "info", "module": "remote_desktop", "ts": 1796004119.56}
+INFO:     Started server process [8136]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-30T02:01:48 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_f36f40ce71a140578a59", "level": "info", "module": "model_gateway", "ts": 1796004130.653}
+{"attempt": 1, "event": "job_started", "job_id": "job_1152d537546343e68e9c", "level": "info", "module": "model_invoke", "ts": 1796004130.812}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_387c57e7b3ec4cb5bee3", "level": "info", "module": "job_console", "ts": 1796004133.658}
+{"attempt": 1, "event": "job_started", "job_id": "job_9319a9f34ce4454991a8", "level": "info", "module": "file_knowledge", "ts": 1796004146.132}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-06088e810510157f\addons\ext_artifacts.py:68: SyntaxWarning: invalid escape sequence '\/'
+  location.href=location.pathname.replace(/\/panel\/(?:p\/)?artifacts.*$/,'')+'/panel/ui#sharing';}
+{"attempt": 1, "event": "job_started", "job_id": "job_06a4ca2e846b42b69406", "level": "info", "module": "cost_budget", "ts": 1796004160.168}
+{"attempt": 1, "event": "job_started", "job_id": "job_899a88afb8d747afb2c7", "level": "info", "module": "model_gateway", "ts": 1796004160.648}
+{"attempt": 1, "event": "job_started", "job_id": "job_25064759fcc54099aa42", "level": "info", "module": "model_gateway", "ts": 1796004161.128}
+{"attempt": 1, "event": "job_started", "job_id": "job_a45007165dce49f081cf", "level": "info", "module": "model_gateway", "ts": 1796004161.341}
+C:\Users\runneradmin\AppData\Local\airexploit-local\app-06088e810510157f\addons\ext_mobile.py:46: SyntaxWarning: invalid escape sequence '\/'
+  <script>let K=sessionStorage.getItem('airxKey')||'';const B=location.pathname.replace(/\/panel\/mobile.*$/,'');let CODE='';
+{"attempt": 1, "event": "job_started", "job_id": "job_a5dd697d437846949226", "level": "info", "module": "audit_observability", "ts": 1796004161.872}
+{"attempt": 1, "event": "job_started", "job_id": "job_232f613c4f004520ac62", "level": "info", "module": "audit_observability", "ts": 1796004162.618}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_c14fa555f10245879f2f", "level": "info", "module": "remote_desktop", "ts": 1796004163.011}
+INFO:     Started server process [8792]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:5100 (Press CTRL+C to quit)
+
+=== start 2026-11-30T02:02:36 port 5100 ===
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/panel/rc/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://hub.internal/sandbox/status "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_d65e3ad701c047f489ff", "level": "info", "module": "model_gateway", "ts": 1796004169.037}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_b40322a8100745079780", "level": "info", "module": "model_invoke", "ts": 1796004169.343}
+HTTP Request: GET http://hub.internal/models/availability "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_83bf06fc8c38460d9042", "level": "info", "module": "job_console", "ts": 1796004179.776}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_e97e645c71c0430183c7", "level": "info", "module": "file_knowledge", "ts": 1796004194.001}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_f1670ad2d6a24339aae0", "level": "info", "module": "file_knowledge", "ts": 1796004286.525}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_0d7413cef1064937be7a", "level": "info", "module": "file_knowledge", "ts": 1796004326.04}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_84d42730646141aca8df", "level": "info", "module": "file_knowledge", "ts": 1796004356.194}
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+HTTP Request: GET http://127.0.0.1:11434/v1/models "HTTP/1.1 200 OK"
+{"attempt": 1, "event": "job_started", "job_id": "job_96df1a8b2dc240ca981f", "level": "info", "module": "file_knowledge", "ts": 1796004386.343}
