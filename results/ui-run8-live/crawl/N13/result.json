@@ -1,0 +1,168 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "screen": "chat",
+   "label": "screen loads",
+   "ok": true,
+   "note": "text length 672"
+  },
+  {
+   "n": 2,
+   "screen": "chat",
+   "label": "Skip to the message box",
+   "ok": true,
+   "note": "skip link activated by keyboard focus + Enter"
+  },
+  {
+   "n": 3,
+   "screen": "chat",
+   "label": "← Back",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 4,
+   "screen": "chat",
+   "label": "ⓘ",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 5,
+   "screen": "chat",
+   "label": "ⓘ Info",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 6,
+   "screen": "chat",
+   "label": "ⓘ Info",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 7,
+   "screen": "chat",
+   "label": "Hook up GPU",
+   "ok": true,
+   "note": "disabled (correct state unless it should be enabled)"
+  },
+  {
+   "n": 8,
+   "screen": "chat",
+   "label": "Launch GPU",
+   "ok": true,
+   "note": "disabled (correct state unless it should be enabled)"
+  },
+  {
+   "n": 9,
+   "screen": "chat",
+   "label": "Stop GPU",
+   "ok": true,
+   "note": "disabled (correct state unless it should be enabled)"
+  },
+  {
+   "n": 10,
+   "screen": "chat",
+   "label": "Ask for quote",
+   "ok": true,
+   "note": "disabled (correct state unless it should be enabled)"
+  },
+  {
+   "n": 11,
+   "screen": "chat",
+   "label": "GPU status",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 12,
+   "screen": "chat",
+   "label": "Models & GPU control",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 13,
+   "screen": "chat",
+   "label": "GPU task queue",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 14,
+   "screen": "chat",
+   "label": "Laptop",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 15,
+   "screen": "chat",
+   "label": "Phone",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 16,
+   "screen": "chat",
+   "label": "WhatsApp",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 17,
+   "screen": "chat",
+   "label": "Telegram",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 18,
+   "screen": "chat",
+   "label": "Facebook",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 19,
+   "screen": "chat",
+   "label": "✦",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 20,
+   "screen": "chat",
+   "label": "Collapse or open the menu",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 21,
+   "screen": "shell",
+   "label": "Sign out",
+   "ok": true,
+   "note": "no sign-out on chat screen"
+  }
+ ],
+ "errs": [],
+ "bad5": [],
+ "cons": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ]
+}

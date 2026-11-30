@@ -1,0 +1,25 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 2:23 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N13-0001 PASS [chat] screen loads -- text length 672
+CONTROLS on chat: 19
+N13-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N13-0003 PASS [chat] ← Back -- screen reacted
+N13-0004 PASS [chat] ⓘ -- screen reacted
+N13-0005 PASS [chat] ⓘ Info -- screen reacted
+N13-0006 PASS [chat] ⓘ Info -- screen reacted
+N13-0007 PASS [chat] Hook up GPU -- disabled (correct state unless it should be enabled)
+N13-0008 PASS [chat] Launch GPU -- disabled (correct state unless it should be enabled)
+N13-0009 PASS [chat] Stop GPU -- disabled (correct state unless it should be enabled)
+N13-0010 PASS [chat] Ask for quote -- disabled (correct state unless it should be enabled)
+N13-0011 PASS [chat] GPU status -- screen reacted
+N13-0012 PASS [chat] Models & GPU control -- screen reacted
+N13-0013 PASS [chat] GPU task queue -- screen reacted
+N13-0014 PASS [chat] Laptop -- screen reacted
+N13-0015 PASS [chat] Phone -- screen reacted
+N13-0016 PASS [chat] WhatsApp -- screen reacted
+N13-0017 PASS [chat] Telegram -- screen reacted
+N13-0018 PASS [chat] Facebook -- screen reacted
+N13-0019 PASS [chat] ✦ -- screen reacted
+N13-0020 PASS [chat] Collapse or open the menu -- screen reacted
+N13-0021 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 21 / 21  pageerrors=0 server5xx=0 consoleErrors=13
