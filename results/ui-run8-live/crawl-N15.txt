@@ -1,0 +1,11 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 2:28 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N15-0001 PASS [chat] screen loads -- text length 1047
+CONTROLS on chat: 38
+N15-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N15-0003 PASS [chat] Day planner -- screen reacted
+N15-0004 PASS [chat] Calendar -- screen reacted
+N15-0005 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+N15-0006 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+N15-0007 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+N15-0008 PASS [chat] Summarise a document -- screen reacted
