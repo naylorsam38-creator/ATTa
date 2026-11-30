@@ -1,0 +1,302 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "screen": "chat",
+   "label": "screen loads",
+   "ok": true,
+   "note": "text length 1047"
+  },
+  {
+   "n": 2,
+   "screen": "chat",
+   "label": "Skip to the message box",
+   "ok": true,
+   "note": "skip link activated by keyboard focus + Enter"
+  },
+  {
+   "n": 3,
+   "screen": "chat",
+   "label": "Day planner",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 4,
+   "screen": "chat",
+   "label": "Calendar",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 5,
+   "screen": "chat",
+   "label": "Chat Ask anything. Attach files, pick a ",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 6,
+   "screen": "chat",
+   "label": "Big Builds Give a full blueprint; the Hu",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 7,
+   "screen": "chat",
+   "label": "Live Improvement Propose, validate and s",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 8,
+   "screen": "chat",
+   "label": "Summarise a document",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 9,
+   "screen": "chat",
+   "label": "Explain something",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 10,
+   "screen": "chat",
+   "label": "Plan my day",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 11,
+   "screen": "chat",
+   "label": "Draft an email",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 12,
+   "screen": "chat",
+   "label": "Research",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 13,
+   "screen": "chat",
+   "label": "Cowork",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 14,
+   "screen": "chat",
+   "label": "Code",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 15,
+   "screen": "chat",
+   "label": "Big Builds",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 16,
+   "screen": "chat",
+   "label": "Projects",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 17,
+   "screen": "chat",
+   "label": "Improve",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 18,
+   "screen": "chat",
+   "label": "Routing: Auto",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 19,
+   "screen": "chat",
+   "label": "No project",
+   "ok": true,
+   "note": "single option"
+  },
+  {
+   "n": 20,
+   "screen": "chat",
+   "label": "Voice",
+   "ok": true,
+   "note": " (waited 5s for the Hub/model)"
+  },
+  {
+   "n": 21,
+   "screen": "chat",
+   "label": "Private",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 22,
+   "screen": "chat",
+   "label": "Message",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 23,
+   "screen": "chat",
+   "label": "More tools for this message",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 24,
+   "screen": "chat",
+   "label": "Attach files",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 25,
+   "screen": "chat",
+   "label": "Open the script panel",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 26,
+   "screen": "chat",
+   "label": "Dictate: speak and the text goes in the ",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 27,
+   "screen": "chat",
+   "label": "Record audio to Files",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 28,
+   "screen": "chat",
+   "label": "Record screen video to Files",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 29,
+   "screen": "chat",
+   "label": "Model",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 30,
+   "screen": "chat",
+   "label": "Tools",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 31,
+   "screen": "chat",
+   "label": "Send",
+   "ok": true,
+   "note": "no visible change"
+  },
+  {
+   "n": 32,
+   "screen": "chat",
+   "label": "Choose an agent",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 33,
+   "screen": "chat",
+   "label": "Laptop",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 34,
+   "screen": "chat",
+   "label": "Phone",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 35,
+   "screen": "chat",
+   "label": "WhatsApp",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 36,
+   "screen": "chat",
+   "label": "Telegram",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 37,
+   "screen": "chat",
+   "label": "Facebook",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 38,
+   "screen": "chat",
+   "label": "✦",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 39,
+   "screen": "chat",
+   "label": "Collapse or open the menu",
+   "ok": true,
+   "note": "screen reacted"
+  },
+  {
+   "n": 40,
+   "screen": "shell",
+   "label": "Sign out",
+   "ok": true,
+   "note": "no sign-out on chat screen"
+  }
+ ],
+ "errs": [],
+ "bad5": [],
+ "cons": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "Failed to load resource: the server responded with a status of 409 (Conflict)"
+ ]
+}
