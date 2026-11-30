@@ -38,3 +38,7 @@ N17-0034 PASS [chat] Phone -- screen reacted
 N17-0035 PASS [chat] WhatsApp -- screen reacted
 N17-0036 PASS [chat] Telegram -- screen reacted
 N17-0037 PASS [chat] Facebook -- screen reacted
+N17-0038 PASS [chat] ✦ -- screen reacted
+N17-0039 PASS [chat] Collapse or open the menu -- screen reacted
+N17-0040 PASS [shell] Sign out -- no sign-out on chat screen
+TOTAL 40 / 40  pageerrors=0 server5xx=0 consoleErrors=14

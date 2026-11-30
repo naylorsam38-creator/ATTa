@@ -1,0 +1,30 @@
+LOGIN-STILL-SHOWING: Skip to the message box command desk. Personal (default) New chat No saved chats yet. Chats you start are saved on the Hub. Tasks Projects Project context Files Artifacts Documents Spreadsheets Presentations GPU Approvals Research Not connected yet Memory Notifications 2 Behind the scenes Settings Dark Mode ? 2:47 AM Monday, 30 November 2026 3 new notifications READY Devices Big builds Automation 
+SCREENS 0: 
+N18-0001 PASS [chat] screen loads -- text length 1047
+CONTROLS on chat: 38
+N18-0002 PASS [chat] Skip to the message box -- skip link activated by keyboard focus + Enter
+N18-0003 PASS [chat] Day planner -- screen reacted
+N18-0004 PASS [chat] Calendar -- screen reacted
+N18-0005 PASS [chat] Chat Ask anything. Attach files, pick a  -- no visible change
+N18-0006 PASS [chat] Big Builds Give a full blueprint; the Hu -- screen reacted
+N18-0007 PASS [chat] Live Improvement Propose, validate and s -- screen reacted
+N18-0008 PASS [chat] Summarise a document -- screen reacted
+N18-0009 PASS [chat] Explain something -- screen reacted
+N18-0010 PASS [chat] Plan my day -- screen reacted
+N18-0011 PASS [chat] Draft an email -- screen reacted
+N18-0012 PASS [chat] Research -- no visible change
+N18-0013 PASS [chat] Cowork -- screen reacted
+N18-0014 PASS [chat] Code -- no visible change
+N18-0015 PASS [chat] Big Builds -- no visible change
+N18-0016 PASS [chat] Projects -- no visible change
+N18-0017 PASS [chat] Improve -- no visible change
+N18-0018 PASS [chat] Routing: Auto -- screen reacted
+N18-0019 PASS [chat] No project -- single option
+N18-0020 PASS [chat] Voice --  (waited 5s for the Hub/model)
+N18-0021 PASS [chat] Private -- screen reacted
+N18-0022 PASS [chat] Message -- screen reacted
+N18-0023 PASS [chat] More tools for this message -- screen reacted
+N18-0024 PASS [chat] Attach files -- no visible change
+N18-0025 PASS [chat] Open the script panel -- screen reacted
+N18-0026 PASS [chat] Dictate: speak and the text goes in the  -- screen reacted
+N18-0027 PASS [chat] Record audio to Files -- screen reacted
